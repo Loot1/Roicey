@@ -36,10 +36,18 @@
   }
 }
 
+/*
+ * daisyUI parts allowed into the build. Tailwind already drops the components
+ * whose classes never appear in the source, but it scans plain words too:
+ * `table`, `status`, `loading`, `filter`, `tab`, `radio`, `drawer` or `chat`
+ * in TS code, comments or translations were enough to pull in the full
+ * component. Using a component not listed here means adding it below
+ * (names: node_modules/daisyui/components, utilities and base).
+ */
 @plugin "daisyui" {
   themes: voicey --default, voicey-dark --prefersdark;
   root: ":root";
-  include: ;
+  include: alert, avatar, badge, button, card, checkbox, collapse, diff, dropdown, footer, hero, hover3d, input, label, link, list, menu, navbar, range, select, skeleton, stat, steps, table, timeline, join, radius, properties, reset, rootcolor, rootscrollgutter, rootscrolllock, scrollbar, svg;
   exclude: ;
   prefix: ;
   logs: true;
