@@ -28,13 +28,10 @@ export function DemoRecordingsPage() {
             const streamPath = demoRecordingUserTrackPaths[group.userId]
 
             return streamPath
-                ? [[group.userId, {
-                    label: `${group.username} • ${t('demo.recordings.demoLabel')} #${recording.id}`,
-                    objectUrl: streamPath,
-                } satisfies PreparedAudioSource] as const]
+                ? [[group.userId, { objectUrl: streamPath } satisfies PreparedAudioSource] as const]
                 : []
         }))
-    }, [recording.id, tracksPrepared, userGroups])
+    }, [tracksPrepared, userGroups])
     const areTracksPrepared = userGroups.length > 0 && userGroups.every((group) => Boolean(userSources[group.userId]))
     const allParticipants: DashboardRecordingParticipant[] = recording.participants?.length
         ? recording.participants

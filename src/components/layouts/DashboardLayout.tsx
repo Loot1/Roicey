@@ -58,8 +58,9 @@ export function DashboardLayout({ user, guilds, errorKey }: DashboardLayoutProps
     const selectedGuildId = searchParams.get(GUILD_PARAM)
     const selectedGuild = useMemo(() => guilds.find((guild) => guild.id === selectedGuildId) ?? null, [guilds, selectedGuildId])
 
-    // Loaders run before the next page renders, so the current one stays on
-    // screen meanwhile: dim it, so a click visibly did something.
+    // Until the next page's code is in and its loader returns (its data then
+    // loads behind a skeleton, see src/utils/pageData.ts), the current page
+    // stays on screen: dim it, so a click visibly did something.
     const isLoadingPage = navigation.state === 'loading' && navigation.location.pathname.startsWith('/dashboard')
 
     const selectGuild = (guildId: string) => {
@@ -110,7 +111,7 @@ export function DashboardLayout({ user, guilds, errorKey }: DashboardLayoutProps
                             void startDiscordLogin(`${location.pathname}`)
                         }}
                     >
-                        Reconnecter Discord
+                        {t('dashboard.layout.reconnectButton')}
                     </button>
                 </div>
             </div>

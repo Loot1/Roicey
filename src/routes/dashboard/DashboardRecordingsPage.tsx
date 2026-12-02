@@ -17,7 +17,7 @@ export function DashboardRecordingsPage() {
     const [source, setSource] = useState(() => searchParams.get('source') ?? '')
     const [error, setError] = useState<string | null>(null)
     const hasSource = source.trim().length > 0
-    // The detail page's loader downloads the archive before the page shows: until then, the wait is shown here.
+    // Until the detail page's code is in, the wait is shown here; that page then shows a skeleton while the archive downloads.
     const isOpening = navigation.state === 'loading' && navigation.location.pathname === DETAIL_PATH
 
     const handleSearch = () => {

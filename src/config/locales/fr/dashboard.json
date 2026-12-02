@@ -23,7 +23,8 @@
             "navSection": "Navigation",
             "selectServer": "Sélectionne un serveur dans la sidebar pour accéder à cette section du dashboard.",
             "mobileTitle": "Dashboard",
-            "noGuild": "Aucun serveur"
+            "noGuild": "Aucun serveur",
+            "reconnectButton": "Reconnecter Discord"
         },
         "overview": {
             "title": "Vue d'ensemble",
@@ -103,7 +104,8 @@
             "deleteButton": "Supprimer la sanction",
             "filteredCount_one": "{{count}} résultat pour l'ID recherché",
             "filteredCount_other": "{{count}} résultats pour l'ID recherché",
-            "thisServer": "ce serveur"
+            "thisServer": "ce serveur",
+            "matchBadge": "Correspondance"
         },
         "recordings": {
             "title": "Recherche d'enregistrement",
@@ -141,7 +143,9 @@
             "stopDisconnected": "Déconnexion",
             "approximateSync": "Certains segments ne possèdent pas encore d'offset exact. La timeline reste lisible, mais la synchronisation peut être approximative sur les anciens enregistrements.",
             "processingFailed": "Échec de traitement"
-        }
+        },
+        "avatarAlt": "Avatar de {{name}}",
+        "dateUnavailable": "Pas encore disponible"
     },
     "demo": {
         "layout": {
@@ -151,7 +155,6 @@
             "navSection": "Navigation"
         },
         "recordings": {
-            "demoLabel": "Démo",
             "notice": "Cette démo lit uniquement des fichiers audio statiques stockés dans le site. Le téléchargement du mix récupère le master public de référence."
         }
     },

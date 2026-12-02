@@ -125,7 +125,8 @@ export function RecordingSessionParticipantCard({
     onToggleUserMute,
     onDownloadUserTrack,
 }: RecordingSessionParticipantCardProps) {
-    const { t } = useTranslation()
+    const { t, i18n } = useTranslation()
+    const intlLocale = i18n.language.startsWith('fr') ? 'fr-FR' : 'en-US'
     const opacityWave = isMuted ? 0.30 : isActive ? 1 : 0.72
     const { waveColor, progressColor } = getLaneWaveColors(index)
 
@@ -138,7 +139,7 @@ export function RecordingSessionParticipantCard({
                             <div className="avatar">
                                 <div className="h-10 w-10 rounded-full border border-base-300 bg-base-200 text-base-content/60 shadow-sm">
                                     {group.avatarUrl ? (
-                                        <img src={group.avatarUrl} alt={`Avatar de ${group.username}`} loading="lazy" crossOrigin="anonymous" />
+                                        <img src={group.avatarUrl} alt={t('dashboard.avatarAlt', { name: group.username })} loading="lazy" crossOrigin="anonymous" />
                                     ) : (
                                         <div className="flex h-full w-full items-center justify-center text-xs font-black uppercase tracking-[0.12em]">
                                             {getInitials(group.username)}
@@ -185,7 +186,7 @@ export function RecordingSessionParticipantCard({
 
                 <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-base-content/55">
                     <span>{t('recordingParticipantCard.speakingTime')}: <span className="font-semibold text-base-content/75">{formatPlaybackClock(metrics?.speakingDurationSeconds ?? 0)}</span></span>
-                    <span>{t('recordingParticipantCard.sizeLabel')}: <span className="font-semibold text-base-content/75">{formatSize(metrics?.totalSizeBytes ?? 0)}</span></span>
+                    <span>{t('recordingParticipantCard.sizeLabel')}: <span className="font-semibold text-base-content/75">{formatSize(metrics?.totalSizeBytes ?? 0, intlLocale)}</span></span>
                     <span>{t('recordingParticipantCard.segmentsLabel', { count: metrics?.segmentsCount ?? 0 })}</span>
                 </div>
             </article>

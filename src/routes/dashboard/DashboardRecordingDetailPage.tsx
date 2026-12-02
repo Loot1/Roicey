@@ -1,7 +1,7 @@
 import { ArrowDownTrayIcon, ArrowLeftIcon, ExclamationTriangleIcon, XCircleIcon } from '@heroicons/react/24/outline'
 import type { TFunction } from 'i18next'
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { Link, useLoaderData, useSearchParams, type ClientLoaderFunctionArgs, type ShouldRevalidateFunctionArgs } from 'react-router'
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import { Await, Link, useLoaderData, useSearchParams, type ClientLoaderFunctionArgs, type ShouldRevalidateFunctionArgs } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { downloadRecordingSourceMix, downloadRecordingSourceUserMix, getDiscordSession, resolveDashboardRecordingSource } from '../../api/discordAuth'
 import { ButtonOne } from '../../components/ButtonOne'
@@ -11,6 +11,7 @@ import type { DashboardRecording, DashboardRecordingParticipant, RecordingStopRe
 import { useFormatDateTime } from '../../hooks/useFormatDateTime'
 import { useDashboardPath } from '../../hooks/useDashboardPath'
 import { formatDuration, getActualRecordingDurationSeconds, groupFilesByUser, type PreparedAudioSource } from '../../utils'
+import { pageData, type PageData } from '../../utils/pageData'
 
 function formatStopReason(reason: RecordingStopReason | null, t: TFunction): string {
     switch (reason) {
@@ -40,13 +41,17 @@ type RecordingDetailData = {
     errorKey: 'dashboard.recordingDetail.noSource' | 'dashboard.recordingDetail.loadError' | null
 }
 
-export async function clientLoader({ request }: ClientLoaderFunctionArgs): Promise<RecordingDetailData> {
+export async function clientLoader({ request }: ClientLoaderFunctionArgs): Promise<PageData<RecordingDetailData>> {
     const source = sourceFromUrl(new URL(request.url))
 
     if (!source) {
-        return { source, recording: null, errorKey: 'dashboard.recordingDetail.noSource' }
+        return { data: { source, recording: null, errorKey: 'dashboard.recordingDetail.noSource' } }
     }
 
+    return pageData(request, loadRecording(source))
+}
+
+async function loadRecording(source: string): Promise<RecordingDetailData> {
     // Signed out, the dashboard route is redirecting to Discord: nothing to resolve.
     if (!await getDiscordSession().catch(() => null)) {
         return { source, recording: null, errorKey: null }
@@ -69,16 +74,65 @@ export function shouldRevalidate({ currentUrl, nextUrl, defaultShouldRevalidate 
 
 export function DashboardRecordingDetailPage() {
     const [searchParams] = useSearchParams()
+    const { data } = useLoaderData<typeof clientLoader>()
 
-    // Keyed by source: another recording starts from a clean state, and the
-    // audio prepared for the previous one is released when its view unmounts.
-    return <RecordingDetailView key={searchParams.get('source')?.trim() ?? ''} />
+    // Keyed by source: another recording starts from a clean state, with the
+    // skeleton while it loads, and the audio prepared for the previous one is
+    // released when its view unmounts.
+    return (
+        <Suspense key={searchParams.get('source')?.trim() ?? ''} fallback={<RecordingDetailSkeleton />}>
+            <Await resolve={data}>
+                {(detail) => <RecordingDetailView {...detail} />}
+            </Await>
+        </Suspense>
+    )
 }
 
-function RecordingDetailView() {
-    const { source, recording, errorKey } = useLoaderData<typeof clientLoader>()
+function BackToRecordingsLink({ className = '' }: { className?: string }) {
     const { t } = useTranslation()
     const dashboardPath = useDashboardPath()
+
+    return (
+        <Link to={dashboardPath('/dashboard/recordings')} className={`btn btn-ghost btn-sm ${className}`}>
+            <ArrowLeftIcon className="h-4 w-4" />{t('dashboard.recordingDetail.backButton')}
+        </Link>
+    )
+}
+
+/** The page's layout while the archive downloads and is read. */
+function RecordingDetailSkeleton() {
+    const { t } = useTranslation()
+
+    return (
+        <section className="space-y-0 bg-base-100" aria-busy="true">
+            <DashboardPageHeader
+                backButton={<BackToRecordingsLink />}
+                title={(
+                    <>
+                        <span className="sr-only">{t('dashboard.recordingDetail.loading')}</span>
+                        <span className="skeleton block h-10 w-72 max-w-full" aria-hidden="true" />
+                    </>
+                )}
+                description={(
+                    <div className="space-y-3" aria-hidden="true">
+                        <div className="skeleton h-4 w-full max-w-2xl" />
+                        <div className="flex flex-wrap gap-3">
+                            {Array.from({ length: 5 }, (_, index) => <div key={index} className="skeleton h-10 w-32 rounded-full" />)}
+                        </div>
+                    </div>
+                )}
+                actions={<ButtonOne label={t('dashboard.recordingDetail.loadTracks')} variant="outline" Icon={ArrowDownTrayIcon} disabled />}
+            />
+
+            <div className="px-6 py-5 lg:px-8" aria-hidden="true">
+                <div className="skeleton h-64 w-full rounded-[1.5rem]" />
+            </div>
+        </section>
+    )
+}
+
+function RecordingDetailView({ source, recording, errorKey }: RecordingDetailData) {
+    const { t } = useTranslation()
     const formatDateTime = useFormatDateTime()
     const [error, setError] = useState<string | null>(null)
     const [preparedSources, setPreparedSources] = useState<Record<string, PreparedAudioSource>>({})
@@ -106,7 +160,7 @@ function RecordingDetailView() {
 
     const ensureUserMixBlob = async (userId: string): Promise<Blob> => {
         if (!source || !recording) {
-            throw new Error('Aucune source d\'archive disponible.')
+            throw new Error('No archive source to download from.')
         }
 
         return downloadRecordingSourceUserMix(source, userId)
@@ -135,10 +189,7 @@ function RecordingDetailView() {
                 createdUrls.push(objectUrl)
                 const sourceKey = `user:${recording.id}:${group.userId}`
 
-                return [sourceKey, {
-                    label: `${group.username} • Demande #${recording.id}`,
-                    objectUrl,
-                } satisfies PreparedAudioSource] as const
+                return [sourceKey, { objectUrl } satisfies PreparedAudioSource] as const
             }))
 
             setPreparedSources((currentSources) => ({
@@ -155,7 +206,7 @@ function RecordingDetailView() {
 
     const ensureUserSource = async (userId: string): Promise<PreparedAudioSource> => {
         if (!recording) {
-            throw new Error('Enregistrement introuvable.')
+            throw new Error('Recording not loaded.')
         }
 
         const sourceKey = `user:${recording.id}:${userId}`
@@ -166,15 +217,12 @@ function RecordingDetailView() {
 
         const group = userGroups.find((entry) => entry.userId === userId)
         if (!group) {
-            throw new Error('Participant introuvable.')
+            throw new Error(`No track for participant ${userId}.`)
         }
 
         const mixedAudioBlob = await ensureUserMixBlob(userId)
         const objectUrl = URL.createObjectURL(mixedAudioBlob)
-        const source = {
-            label: `${group.username} • Demande #${recording.id}`,
-            objectUrl,
-        } satisfies PreparedAudioSource
+        const source = { objectUrl } satisfies PreparedAudioSource
 
         setPreparedSources((currentSources) => ({
             ...currentSources,
@@ -238,7 +286,7 @@ function RecordingDetailView() {
     if (!recording) {
         return (
             <section className="space-y-4 bg-base-100 px-6 py-8 lg:px-8">
-                <Link to={dashboardPath('/dashboard/recordings')} className="btn btn-ghost btn-sm self-start"><ArrowLeftIcon className="h-4 w-4" />{t('dashboard.recordingDetail.backButton')}</Link>
+                <BackToRecordingsLink className="self-start" />
                 <DashboardStateCard className="text-base-content/70"><div className="flex items-start gap-3 text-base-content/70"><ExclamationTriangleIcon className="mt-0.5 h-5 w-5 text-warning" /><span>{displayedError ?? t('dashboard.recordingDetail.notFound')}</span></div></DashboardStateCard>
             </section>
         )
@@ -322,9 +370,7 @@ function RecordingDetailView() {
                         </div>
                     </div>
                 }
-                backButton={
-                    <Link to={dashboardPath('/dashboard/recordings')} className="btn btn-ghost btn-sm"><ArrowLeftIcon className="h-4 w-4" />{t('dashboard.recordingDetail.backButton')}</Link>
-                }
+                backButton={<BackToRecordingsLink />}
                 actions={
                     <ButtonOne
                         label={areTracksPrepared ? t('dashboard.recordingDetail.tracksLoaded') : t('dashboard.recordingDetail.loadTracks')}
