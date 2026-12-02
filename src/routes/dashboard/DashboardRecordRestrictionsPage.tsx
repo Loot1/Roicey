@@ -165,7 +165,7 @@ function RecordRestrictionsView() {
                                         <div className="avatar">
                                             <div className="h-14 w-14 rounded-full border border-base-300 bg-base-200 text-base-content/60 shadow-sm">
                                                 {restriction.userAvatarUrl ? (
-                                                    <img src={restriction.userAvatarUrl} alt={`Avatar de ${restriction.userName ?? restriction.userId}`} loading="lazy" crossOrigin="anonymous" />
+                                                    <img src={restriction.userAvatarUrl} alt={t('dashboard.avatarAlt', { name: restriction.userName ?? restriction.userId })} loading="lazy" crossOrigin="anonymous" />
                                                 ) : (
                                                     <div className="flex h-full w-full items-center justify-center text-sm font-black uppercase tracking-[0.12em]">
                                                         {getInitials(restriction.userName ?? restriction.userId)}
@@ -178,7 +178,7 @@ function RecordRestrictionsView() {
                                             <div>
                                                 <div className="flex flex-wrap items-center gap-2">
                                                     <h2 className="text-xl font-black tracking-tight">{restriction.userName ?? restriction.userId} <span className="text-base-content/45">({restriction.userId})</span></h2>
-                                                    {searchUserId ? <span className="rounded-full border border-primary/20 bg-primary/8 px-3 py-1 text-[11px] font-black uppercase tracking-[0.16em] text-primary">Correspondance</span> : null}
+                                                    {searchUserId ? <span className="rounded-full border border-primary/20 bg-primary/8 px-3 py-1 text-[11px] font-black uppercase tracking-[0.16em] text-primary">{t('dashboard.restrictions.matchBadge')}</span> : null}
                                                 </div>
                                                 <p className="mt-1 text-sm text-base-content/60">{t('dashboard.restrictions.addedBy', { executor: restriction.executorName ?? restriction.executorId, executorId: restriction.executorId, date: formatDateTime(restriction.createdAt), reason: restriction.reason ?? t('dashboard.restrictions.noReason') })}</p>
                                             </div>

@@ -1,7 +1,6 @@
 import type { DashboardRecording, DashboardRecordingFile, DashboardRecordingParticipant } from '../types'
 
 export type PreparedAudioSource = {
-    label: string
     objectUrl: string
 }
 
@@ -19,13 +18,9 @@ function getParticipantByUserId(recording: DashboardRecording, userId: string): 
 /**
  * Formats in the visitor's timezone with the browser's Intl data, so the result
  * differs from one machine to the next: on prerendered markup, go through
- * `useFormatDateTime` instead.
+ * `useFormatDateTime` instead, which also handles a missing date.
  */
-export function formatDateTime(value: string | null, locale = 'fr-FR'): string {
-    if (!value) {
-        return 'Pas encore disponible'
-    }
-
+export function formatDateTime(value: string, locale: string): string {
     return new Intl.DateTimeFormat(locale, {
         dateStyle: 'medium',
         timeStyle: 'short',
@@ -47,12 +42,12 @@ export function formatDuration(seconds: number): string {
     return `${minutes} min ${remainingSeconds}s`
 }
 
-export function formatSize(bytes: number): string {
-    if (bytes < 1024) {
-        return `${bytes} o`
-    }
-
-    const units = ['Ko', 'Mo', 'Go']
+/**
+ * `1,5 Mo` in French, `1.5 MB` in English. Starts at the kilobyte: Intl has no
+ * short English form for bytes (`512 byte`), and a track is never that small.
+ */
+export function formatSize(bytes: number, locale: string): string {
+    const units = ['kilobyte', 'megabyte', 'gigabyte'] as const
     let value = bytes / 1024
     let unitIndex = 0
 
@@ -61,7 +56,11 @@ export function formatSize(bytes: number): string {
         unitIndex += 1
     }
 
-    return `${value.toFixed(value >= 10 ? 0 : 1)} ${units[unitIndex]}`
+    return new Intl.NumberFormat(locale, {
+        style: 'unit',
+        unit: units[unitIndex],
+        maximumFractionDigits: value >= 10 ? 0 : 1,
+    }).format(value)
 }
 
 export function getActualRecordingDurationSeconds(recording: DashboardRecording): number | null {

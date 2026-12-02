@@ -12,10 +12,14 @@ import { useHydrated } from './useHydrated'
  */
 export function useFormatDateTime() {
     const hydrated = useHydrated()
-    const { i18n } = useTranslation()
+    const { t, i18n } = useTranslation()
     const locale = i18n.language.startsWith('fr') ? 'fr-FR' : 'en-US'
 
-    return useCallback((value: string | null) => (
-        hydrated || !value ? formatDateTime(value, locale) : value.slice(0, 10)
-    ), [hydrated, locale])
+    return useCallback((value: string | null) => {
+        if (!value) {
+            return t('dashboard.dateUnavailable')
+        }
+
+        return hydrated ? formatDateTime(value, locale) : value.slice(0, 10)
+    }, [hydrated, locale, t])
 }

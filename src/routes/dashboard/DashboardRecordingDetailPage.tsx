@@ -106,7 +106,7 @@ function RecordingDetailView() {
 
     const ensureUserMixBlob = async (userId: string): Promise<Blob> => {
         if (!source || !recording) {
-            throw new Error('Aucune source d\'archive disponible.')
+            throw new Error('No archive source to download from.')
         }
 
         return downloadRecordingSourceUserMix(source, userId)
@@ -135,10 +135,7 @@ function RecordingDetailView() {
                 createdUrls.push(objectUrl)
                 const sourceKey = `user:${recording.id}:${group.userId}`
 
-                return [sourceKey, {
-                    label: `${group.username} • Demande #${recording.id}`,
-                    objectUrl,
-                } satisfies PreparedAudioSource] as const
+                return [sourceKey, { objectUrl } satisfies PreparedAudioSource] as const
             }))
 
             setPreparedSources((currentSources) => ({
@@ -155,7 +152,7 @@ function RecordingDetailView() {
 
     const ensureUserSource = async (userId: string): Promise<PreparedAudioSource> => {
         if (!recording) {
-            throw new Error('Enregistrement introuvable.')
+            throw new Error('Recording not loaded.')
         }
 
         const sourceKey = `user:${recording.id}:${userId}`
@@ -166,15 +163,12 @@ function RecordingDetailView() {
 
         const group = userGroups.find((entry) => entry.userId === userId)
         if (!group) {
-            throw new Error('Participant introuvable.')
+            throw new Error(`No track for participant ${userId}.`)
         }
 
         const mixedAudioBlob = await ensureUserMixBlob(userId)
         const objectUrl = URL.createObjectURL(mixedAudioBlob)
-        const source = {
-            label: `${group.username} • Demande #${recording.id}`,
-            objectUrl,
-        } satisfies PreparedAudioSource
+        const source = { objectUrl } satisfies PreparedAudioSource
 
         setPreparedSources((currentSources) => ({
             ...currentSources,

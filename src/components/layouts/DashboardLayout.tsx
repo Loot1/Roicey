@@ -110,7 +110,7 @@ export function DashboardLayout({ user, guilds, errorKey }: DashboardLayoutProps
                             void startDiscordLogin(`${location.pathname}`)
                         }}
                     >
-                        Reconnecter Discord
+                        {t('dashboard.layout.reconnectButton')}
                     </button>
                 </div>
             </div>
