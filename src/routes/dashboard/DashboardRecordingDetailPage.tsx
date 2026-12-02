@@ -1,14 +1,15 @@
-import { ArrowDownTrayIcon, ArrowLeftIcon, ArrowPathIcon, ExclamationTriangleIcon, XCircleIcon } from '@heroicons/react/24/outline'
+import { ArrowDownTrayIcon, ArrowLeftIcon, ExclamationTriangleIcon, XCircleIcon } from '@heroicons/react/24/outline'
 import type { TFunction } from 'i18next'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Link, useSearchParams } from 'react-router'
+import { Link, useLoaderData, useSearchParams, type ClientLoaderFunctionArgs, type ShouldRevalidateFunctionArgs } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { downloadRecordingSourceMix, downloadRecordingSourceUserMix, resolveDashboardRecordingSource } from '../../api/discordAuth'
+import { downloadRecordingSourceMix, downloadRecordingSourceUserMix, getDiscordSession, resolveDashboardRecordingSource } from '../../api/discordAuth'
 import { ButtonOne } from '../../components/ButtonOne'
 import { DashboardAlert, DashboardPageHeader, DashboardStateCard, RecordingMetaChip } from '../../components/dashboard'
 import { RecordingSessionTracksPlayer } from '../../components/dashboard/RecordingSessionTracksPlayer'
 import type { DashboardRecording, DashboardRecordingParticipant, RecordingStopReason } from '../../types'
 import { useFormatDateTime } from '../../hooks/useFormatDateTime'
+import { useDashboardPath } from '../../hooks/useDashboardPath'
 import { formatDuration, getActualRecordingDurationSeconds, groupFilesByUser, type PreparedAudioSource } from '../../utils'
 
 function formatStopReason(reason: RecordingStopReason | null, t: TFunction): string {
@@ -31,78 +32,75 @@ function stopReasonToneClassName(reason: RecordingStopReason | null): string {
     }
 }
 
+const sourceFromUrl = (url: URL) => url.searchParams.get('source')?.trim() ?? ''
+
+type RecordingDetailData = {
+    source: string
+    recording: DashboardRecording | null
+    errorKey: 'dashboard.recordingDetail.noSource' | 'dashboard.recordingDetail.loadError' | null
+}
+
+export async function clientLoader({ request }: ClientLoaderFunctionArgs): Promise<RecordingDetailData> {
+    const source = sourceFromUrl(new URL(request.url))
+
+    if (!source) {
+        return { source, recording: null, errorKey: 'dashboard.recordingDetail.noSource' }
+    }
+
+    // Signed out, the dashboard route is redirecting to Discord: nothing to resolve.
+    if (!await getDiscordSession().catch(() => null)) {
+        return { source, recording: null, errorKey: null }
+    }
+
+    try {
+        return { source, recording: await resolveDashboardRecordingSource(source), errorKey: null }
+    } catch {
+        return { source, recording: null, errorKey: 'dashboard.recordingDetail.loadError' }
+    }
+}
+
+/**
+ * The recording only depends on `?source=`. Resolving it goes through a
+ * rate-limited endpoint, so switching servers does not resolve it again.
+ */
+export function shouldRevalidate({ currentUrl, nextUrl, defaultShouldRevalidate }: ShouldRevalidateFunctionArgs) {
+    return sourceFromUrl(currentUrl) !== sourceFromUrl(nextUrl) && defaultShouldRevalidate
+}
+
 export function DashboardRecordingDetailPage() {
     const [searchParams] = useSearchParams()
+
+    // Keyed by source: another recording starts from a clean state, and the
+    // audio prepared for the previous one is released when its view unmounts.
+    return <RecordingDetailView key={searchParams.get('source')?.trim() ?? ''} />
+}
+
+function RecordingDetailView() {
+    const { source, recording, errorKey } = useLoaderData<typeof clientLoader>()
     const { t } = useTranslation()
+    const dashboardPath = useDashboardPath()
     const formatDateTime = useFormatDateTime()
-    const source = searchParams.get('source')?.trim() ?? ''
-    const [recording, setRecording] = useState<DashboardRecording | null>(null)
-    const [loading, setLoading] = useState(() => Boolean(source))
     const [error, setError] = useState<string | null>(null)
     const [preparedSources, setPreparedSources] = useState<Record<string, PreparedAudioSource>>({})
     const [audioLoadingKey, setAudioLoadingKey] = useState<string | null>(null)
     const [downloadLoadingKey, setDownloadLoadingKey] = useState<string | null>(null)
     const [globalMixDownloadLoading, setGlobalMixDownloadLoading] = useState(false)
-    const [currentSource, setCurrentSource] = useState(source)
     const preparedSourcesRef = useRef<Record<string, PreparedAudioSource>>({})
 
-    // Reset the page state during render when the source changes, instead of in an effect.
-    if (currentSource !== source) {
-        setCurrentSource(source)
-        setRecording(null)
-        setError(null)
-        setLoading(Boolean(source))
-        setPreparedSources({})
-    }
-
-    const displayedError = source ? error : t('dashboard.recordingDetail.noSource')
+    const displayedError = error ?? (errorKey ? t(errorKey) : null)
 
     useEffect(() => {
         preparedSourcesRef.current = preparedSources
     }, [preparedSources])
 
-    // Revoke the object URLs of the previous source when it changes or on unmount.
-    // React runs every effect cleanup before the new setups, so the ref still holds the old entries here.
+    // Revoke the object URLs on unmount, which is also when the source changes (see the key above).
     useEffect(() => {
         return () => {
             Object.values(preparedSourcesRef.current).forEach((entry) => {
                 URL.revokeObjectURL(entry.objectUrl)
             })
         }
-    }, [source])
-
-    useEffect(() => {
-        if (!source) {
-            return
-        }
-
-        let ignore = false
-
-        void (async () => {
-            try {
-                setLoading(true)
-                setError(null)
-                const nextRecording = await resolveDashboardRecordingSource(source)
-
-                if (!ignore) {
-                    setRecording(nextRecording)
-                }
-            } catch {
-                if (!ignore) {
-                    setRecording(null)
-                    setError(t('dashboard.recordingDetail.loadError'))
-                }
-            } finally {
-                if (!ignore) {
-                    setLoading(false)
-                }
-            }
-        })()
-
-        return () => {
-            ignore = true
-        }
-    }, [source])
+    }, [])
 
     const userGroups = useMemo(() => (recording ? groupFilesByUser(recording) : []), [recording])
 
@@ -237,20 +235,10 @@ export function DashboardRecordingDetailPage() {
         }
     }
 
-    if (loading) {
-        return (
-            <section className="bg-base-100 px-6 py-8 lg:px-8">
-                <DashboardStateCard className="text-base-content/70">
-                    <div className="flex items-center gap-3 text-base-content/70"><ArrowPathIcon className="h-5 w-5 animate-spin text-primary" /><span>{t('dashboard.recordingDetail.loading')}</span></div>
-                </DashboardStateCard>
-            </section>
-        )
-    }
-
     if (!recording) {
         return (
             <section className="space-y-4 bg-base-100 px-6 py-8 lg:px-8">
-                <Link to="/dashboard/recordings" className="btn btn-ghost btn-sm self-start"><ArrowLeftIcon className="h-4 w-4" />{t('dashboard.recordingDetail.backButton')}</Link>
+                <Link to={dashboardPath('/dashboard/recordings')} className="btn btn-ghost btn-sm self-start"><ArrowLeftIcon className="h-4 w-4" />{t('dashboard.recordingDetail.backButton')}</Link>
                 <DashboardStateCard className="text-base-content/70"><div className="flex items-start gap-3 text-base-content/70"><ExclamationTriangleIcon className="mt-0.5 h-5 w-5 text-warning" /><span>{displayedError ?? t('dashboard.recordingDetail.notFound')}</span></div></DashboardStateCard>
             </section>
         )
@@ -335,7 +323,7 @@ export function DashboardRecordingDetailPage() {
                     </div>
                 }
                 backButton={
-                    <Link to="/dashboard/recordings" className="btn btn-ghost btn-sm"><ArrowLeftIcon className="h-4 w-4" />{t('dashboard.recordingDetail.backButton')}</Link>
+                    <Link to={dashboardPath('/dashboard/recordings')} className="btn btn-ghost btn-sm"><ArrowLeftIcon className="h-4 w-4" />{t('dashboard.recordingDetail.backButton')}</Link>
                 }
                 actions={
                     <ButtonOne

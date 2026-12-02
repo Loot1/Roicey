@@ -16,7 +16,7 @@ interface GuildConfigResponse {
     config: GuildDashboardConfig
 }
 
-interface GuildDashboardConfig {
+export interface GuildDashboardConfig {
     guildId: string
     categoryId: string | null
     createChannelId: string | null
@@ -122,25 +122,62 @@ async function requestBlob(path: string, options?: RequestOptions): Promise<Blob
     return await (await request(path, options)).blob()
 }
 
-export async function startDiscordLogin(returnTo?: string): Promise<void> {
+/** Discord's authorization URL, which sends the visitor back to `returnTo` once signed in. */
+export async function getDiscordLoginUrl(returnTo?: string): Promise<string> {
     const data = await requestJson<{ url: string }>('/auth/discord/url', {
         params: returnTo ? { returnTo } : undefined,
     })
-    window.location.assign(data.url)
+    return data.url
 }
 
-export async function getDiscordSession(): Promise<DiscordUser | null> {
+export async function startDiscordLogin(returnTo?: string): Promise<void> {
+    window.location.assign(await getDiscordLoginUrl(returnTo))
+}
+
+/**
+ * The session, asked once per page load and shared.
+ *
+ * `<Header>` and the dashboard loaders all need it, often at the same moment:
+ * they share one request instead of each sending `/auth/me`. Signing in is a
+ * full page load (the Discord redirect), so the answer only goes stale when the
+ * session expires or the visitor logs out, and both drop it.
+ */
+let sessionRequest: Promise<MeResponse> | null = null
+
+async function fetchSession(): Promise<MeResponse> {
     try {
-        const data = await requestJson<MeResponse>('/auth/me')
-        return data.user
+        return await requestJson<MeResponse>('/auth/me')
     } catch (error) {
         // Signed out is an answer, not a failure (kept for an API still answering 401).
         if (error instanceof ApiError && error.status === 401) {
-            return null
+            return { user: null, expiresAt: null }
         }
 
         throw error
     }
+}
+
+function requestSession(): Promise<MeResponse> {
+    const request = fetchSession()
+    sessionRequest = request
+    // A failed request is not an answer: the next caller asks again.
+    request.catch(() => {
+        if (sessionRequest === request) {
+            sessionRequest = null
+        }
+    })
+
+    return request
+}
+
+export async function getDiscordSession(): Promise<DiscordUser | null> {
+    let session = await (sessionRequest ?? requestSession())
+
+    if (session.expiresAt !== null && session.expiresAt <= Date.now()) {
+        session = await requestSession()
+    }
+
+    return session.user
 }
 
 export async function getDiscordGuilds(): Promise<DiscordGuild[]> {
@@ -231,6 +268,7 @@ export async function getPublicStats(): Promise<PublicHomeStats> {
 
 export async function logoutDiscord(): Promise<void> {
     await request('/auth/logout', { method: 'POST' })
+    sessionRequest = null
     window.dispatchEvent(new Event(AUTH_CHANGED_EVENT))
 }
 
