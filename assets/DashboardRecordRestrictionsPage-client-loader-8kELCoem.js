@@ -1,0 +1,1 @@
+import{l as e}from"./discordAuth-B5-02bAX.js";import{r as t}from"./dashboardGuild-DOkRqXtZ.js";async function n({request:n}){let r=await t(n);if(!r)return{restrictions:[],loadFailed:!1};try{return{restrictions:await e(r),loadFailed:!1}}catch{return{restrictions:[],loadFailed:!0}}}export{n as clientLoader};

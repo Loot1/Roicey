@@ -1,0 +1,1 @@
+import{a as e}from"./i18nInstance-MXn_NeEU.js";import{V as t}from"./utils-Ba9q0Lno.js";import{a as n}from"./lib-DSljxmxD.js";import{n as r,t as i}from"./dashboardGuild-DOkRqXtZ.js";var a=e();t();function o(){let e=(0,a.c)(4),[t]=n(),o;e[0]===t?o=e[1]:(o=t.get(i),e[0]=t,e[1]=o);let s=o,c;return e[2]===s?c=e[3]:(c=(e,t)=>r(e,s,t),e[2]=s,e[3]=c),c}export{o as t};
