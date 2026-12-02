@@ -25,7 +25,7 @@ export default defineConfig([
       // conventional exports; that is the documented shape, not a mistake.
       'react-refresh/only-export-components': [
         'warn',
-        { allowExportNames: ['meta', 'links', 'headers', 'loader', 'action', 'handle', 'shouldRevalidate'] },
+        { allowExportNames: ['meta', 'links', 'headers', 'loader', 'action', 'clientLoader', 'clientAction', 'handle', 'shouldRevalidate'] },
       ],
     },
   },

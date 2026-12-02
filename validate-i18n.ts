@@ -108,6 +108,16 @@ const primaryMap  = languages[primaryLang]
 
 const usedKeys = new Map<string, Usage[]>()
 
+/**
+ * Every quoted string shaped like a key, anywhere in the source. Code that
+ * keeps a key as data and translates it later (`errorKey: 'dashboard.x.y'`,
+ * then `t(errorKey)`) has no literal `t('...')` call to find. These only
+ * clear the orphan check: a dotted string that is not a key (`'voicey.fr'`)
+ * must not be reported as missing, and TypeScript already rejects an unknown
+ * key once it reaches `t()`.
+ */
+const keyLikeLiterals = new Set<string>()
+
 function record(key: string, file: string, line: number, hasOptions: boolean): void {
     ;(usedKeys.get(key) ?? usedKeys.set(key, []).get(key)!).push({ file, line, hasOptions })
 }
@@ -132,6 +142,10 @@ for (const file of srcFiles) {
     for (const m of content.matchAll(/i18nKey\s*=\s*["'{`]([\w.]+)["'`}]/g)) {
         const line = content.slice(0, m.index).split('\n').length
         record(m[1], relPath, line, true) // Trans always provides options via JSX props
+    }
+
+    for (const m of content.matchAll(/['"`]((?:[a-z]\w*\.)+\w+)['"`]/g)) {
+        keyLikeLiterals.add(m[1])
     }
 
     // Config files: string values that look like i18n keys
@@ -172,7 +186,7 @@ const DYNAMIC_KEY_PREFIXES = ['seo.']
 
 /** Is a JSON key reachable from the code (direct or via plural base)? */
 function jsonKeyIsUsed(key: string): boolean {
-    if (usedKeySet.has(key)) return true
+    if (usedKeySet.has(key) || keyLikeLiterals.has(key)) return true
     if (DYNAMIC_KEY_PREFIXES.some(prefix => key.startsWith(prefix))) return true
     const base = pluralBase(key)
     return base !== null && usedKeySet.has(base)

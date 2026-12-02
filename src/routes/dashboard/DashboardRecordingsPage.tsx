@@ -1,17 +1,24 @@
 import { ArrowTopRightOnSquareIcon, MagnifyingGlassIcon, XMarkIcon } from '@heroicons/react/24/outline'
 import { useState } from 'react'
-import { useNavigate, useSearchParams } from 'react-router'
+import { useNavigate, useNavigation, useSearchParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { ButtonOne } from '../../components/ButtonOne'
 import { DashboardAlert, DashboardPageHeader } from '../../components/dashboard'
+import { useDashboardPath } from '../../hooks/useDashboardPath'
+
+const DETAIL_PATH = '/dashboard/recordings/detail'
 
 export function DashboardRecordingsPage() {
     const navigate = useNavigate()
+    const navigation = useNavigation()
+    const dashboardPath = useDashboardPath()
     const [searchParams] = useSearchParams()
     const { t } = useTranslation()
     const [source, setSource] = useState(() => searchParams.get('source') ?? '')
     const [error, setError] = useState<string | null>(null)
     const hasSource = source.trim().length > 0
+    // The detail page's loader downloads the archive before the page shows: until then, the wait is shown here.
+    const isOpening = navigation.state === 'loading' && navigation.location.pathname === DETAIL_PATH
 
     const handleSearch = () => {
         const normalizedSource = source.trim()
@@ -21,7 +28,7 @@ export function DashboardRecordingsPage() {
         }
 
         setError(null)
-        navigate(`/dashboard/recordings/detail?source=${encodeURIComponent(normalizedSource)}`)
+        navigate(dashboardPath(DETAIL_PATH, { source: normalizedSource }))
     }
 
     return (
@@ -63,7 +70,7 @@ export function DashboardRecordingsPage() {
                                 ) : null}
                             </label>
 
-                            <ButtonOne label={t('dashboard.recordings.openButton')} Icon={ArrowTopRightOnSquareIcon} onClick={handleSearch} className="lg:self-center" />
+                            <ButtonOne label={t('dashboard.recordings.openButton')} Icon={ArrowTopRightOnSquareIcon} onClick={handleSearch} loading={isOpening} loadingLabel={t('dashboard.recordingDetail.loading')} className="lg:self-center" />
                         </div>
                     </div>
                 )}

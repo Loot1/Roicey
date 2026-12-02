@@ -1,73 +1,74 @@
 import { ArrowPathIcon, MagnifyingGlassIcon, TrashIcon, XMarkIcon } from '@heroicons/react/24/outline'
-import { useEffect, useMemo, useState } from 'react'
-import { useOutletContext } from 'react-router'
+import { useMemo, useState } from 'react'
+import { useFetcher, useLoaderData, useOutletContext, useRevalidator, type ClientActionFunctionArgs, type ClientLoaderFunctionArgs, type ShouldRevalidateFunctionArgs } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { deleteGuildDashboardRecordRestriction, getGuildDashboardRecordRestrictions } from '../../api/discordAuth'
 import { ButtonOne } from '../../components/ButtonOne'
 import { DashboardAlert, DashboardPageHeader, DashboardStateCard } from '../../components/dashboard'
 import type { DashboardLayoutContextValue, DashboardRecordRestriction } from '../../types'
 import { useFormatDateTime } from '../../hooks/useFormatDateTime'
+import { guildIdForLoader } from '../../utils/dashboardGuild'
+
+export async function clientLoader({ request }: ClientLoaderFunctionArgs): Promise<{ restrictions: DashboardRecordRestriction[], loadFailed: boolean }> {
+    const guildId = await guildIdForLoader(request)
+
+    if (!guildId) {
+        return { restrictions: [], loadFailed: false }
+    }
+
+    try {
+        return { restrictions: await getGuildDashboardRecordRestrictions(guildId), loadFailed: false }
+    } catch {
+        return { restrictions: [], loadFailed: true }
+    }
+}
+
+type DeleteRequest = { guildId: string, restrictionId: number }
+
+/** Deletes a restriction. React Router then runs `clientLoader` again, which drops it from the list. */
+export async function clientAction({ request }: ClientActionFunctionArgs): Promise<{ deleted: boolean }> {
+    const { guildId, restrictionId } = await request.json() as DeleteRequest
+
+    try {
+        await deleteGuildDashboardRecordRestriction(guildId, restrictionId)
+        return { deleted: true }
+    } catch {
+        return { deleted: false }
+    }
+}
+
+/** A failed deletion changed nothing: no need to load the list again. */
+export function shouldRevalidate({ actionResult, defaultShouldRevalidate }: ShouldRevalidateFunctionArgs) {
+    if ((actionResult as { deleted?: boolean } | undefined)?.deleted === false) {
+        return false
+    }
+
+    return defaultShouldRevalidate
+}
 
 export function DashboardRecordRestrictionsPage() {
+    const { selectedGuildId } = useOutletContext<DashboardLayoutContextValue>()
+
+    // Keyed by server, so a search or an error does not follow the visitor to another one.
+    return <RecordRestrictionsView key={selectedGuildId} />
+}
+
+function RecordRestrictionsView() {
     const { selectedGuild, selectedGuildId } = useOutletContext<DashboardLayoutContextValue>()
+    const { restrictions, loadFailed } = useLoaderData<typeof clientLoader>()
     const { t } = useTranslation()
     const formatDateTime = useFormatDateTime()
-    const [restrictions, setRestrictions] = useState<DashboardRecordRestriction[]>([])
-    const [loading, setLoading] = useState(() => Boolean(selectedGuildId))
-    const [error, setError] = useState<string | null>(null)
-    const [deletingRestrictionId, setDeletingRestrictionId] = useState<number | null>(null)
+    const revalidator = useRevalidator()
+    const deleteFetcher = useFetcher<typeof clientAction>()
     const [searchUserId, setSearchUserId] = useState('')
-    const [restrictionsGuildId, setRestrictionsGuildId] = useState(selectedGuildId)
 
-    // Reset the list during render when the guild changes, instead of in an effect.
-    if (restrictionsGuildId !== selectedGuildId) {
-        setRestrictionsGuildId(selectedGuildId)
-        setRestrictions([])
-        setError(null)
-        setLoading(Boolean(selectedGuildId))
-    }
-
-    const loadRestrictions = async (guildId: string) => {
-        setLoading(true)
-        setError(null)
-
-        try {
-            setRestrictions(await getGuildDashboardRecordRestrictions(guildId))
-        } catch {
-            setError(t('dashboard.restrictions.loadError'))
-        } finally {
-            setLoading(false)
-        }
-    }
-
-    useEffect(() => {
-        if (!selectedGuildId) {
-            return
-        }
-
-        let ignore = false
-
-        getGuildDashboardRecordRestrictions(selectedGuildId)
-            .then((nextRestrictions) => {
-                if (!ignore) {
-                    setRestrictions(nextRestrictions)
-                }
-            })
-            .catch(() => {
-                if (!ignore) {
-                    setError(t('dashboard.restrictions.loadError'))
-                }
-            })
-            .finally(() => {
-                if (!ignore) {
-                    setLoading(false)
-                }
-            })
-
-        return () => {
-            ignore = true
-        }
-    }, [selectedGuildId, t])
+    const isRefreshing = revalidator.state === 'loading'
+    const deletingRestrictionId = deleteFetcher.state === 'idle'
+        ? null
+        : (deleteFetcher.json as DeleteRequest | undefined)?.restrictionId ?? null
+    const errorKey = deleteFetcher.state === 'idle' && deleteFetcher.data?.deleted === false
+        ? 'dashboard.restrictions.deleteError'
+        : loadFailed ? 'dashboard.restrictions.loadError' : null
 
     const summaryLabel = useMemo(() => {
         const total = restrictions.length
@@ -92,29 +93,15 @@ export function DashboardRecordRestrictionsPage() {
         return t('dashboard.restrictions.filteredCount', { count: total })
     }, [filteredRestrictions.length, searchUserId, summaryLabel, t])
 
-    const handleRefreshRestrictions = () => {
+    const handleDeleteRestriction = (restriction: DashboardRecordRestriction) => {
         if (!selectedGuildId) {
             return
         }
 
-        void loadRestrictions(selectedGuildId)
-    }
-
-    const handleDeleteRestriction = async (restriction: DashboardRecordRestriction) => {
-        if (!selectedGuildId) {
-            return
-        }
-
-        try {
-            setDeletingRestrictionId(restriction.id)
-            setError(null)
-            await deleteGuildDashboardRecordRestriction(selectedGuildId, restriction.id)
-            setRestrictions((currentRestrictions) => currentRestrictions.filter((entry) => entry.id !== restriction.id))
-        } catch {
-            setError(t('dashboard.restrictions.deleteError'))
-        } finally {
-            setDeletingRestrictionId(null)
-        }
+        void deleteFetcher.submit(
+            { guildId: selectedGuildId, restrictionId: restriction.id } satisfies DeleteRequest,
+            { method: 'delete', encType: 'application/json' },
+        )
     }
 
     const getInitials = (value: string) => value
@@ -129,7 +116,7 @@ export function DashboardRecordRestrictionsPage() {
             <DashboardPageHeader
                 title={t('dashboard.restrictions.title')}
                 description={t('dashboard.restrictions.description', { name: selectedGuild?.name ?? t('dashboard.restrictions.thisServer') })}
-                actions={<ButtonOne label={t('dashboard.restrictions.refreshButton')} variant="outline" Icon={ArrowPathIcon} onClick={handleRefreshRestrictions} loading={loading} disabled={!selectedGuildId} />}
+                actions={<ButtonOne label={t('dashboard.restrictions.refreshButton')} variant="outline" Icon={ArrowPathIcon} onClick={() => { void revalidator.revalidate() }} loading={isRefreshing} disabled={!selectedGuildId} />}
                 bottom={(
                     <div className="space-y-3">
                         <div className="text-sm text-base-content/60">{filteredSummaryLabel}</div>
@@ -158,10 +145,10 @@ export function DashboardRecordRestrictionsPage() {
                 )}
             />
 
-            {error ? <DashboardAlert tone="warning" className="mx-6 mt-6 lg:mx-8">{error}</DashboardAlert> : null}
+            {errorKey ? <DashboardAlert tone="warning" className="mx-6 mt-6 lg:mx-8">{t(errorKey)}</DashboardAlert> : null}
 
             <div className="px-6 py-4 lg:px-8">
-                {loading ? (
+                {isRefreshing ? (
                     <DashboardStateCard className="p-6 text-base-content/70">
                         <div className="flex items-center gap-3 text-base-content/70"><ArrowPathIcon className="h-5 w-5 animate-spin text-primary" /><span>{t('dashboard.restrictions.loading')}</span></div>
                     </DashboardStateCard>
@@ -204,8 +191,10 @@ export function DashboardRecordRestrictionsPage() {
                                             variant="danger"
                                             size="sm"
                                             Icon={TrashIcon}
-                                            onClick={() => { void handleDeleteRestriction(restriction) }}
+                                            onClick={() => handleDeleteRestriction(restriction)}
                                             loading={deletingRestrictionId === restriction.id}
+                                            // One deletion at a time: a second one would interrupt the first.
+                                            disabled={deletingRestrictionId !== null}
                                         />
                                     </div>
                                 </div>

@@ -1,4 +1,4 @@
-export { useDashboardGuildSelection } from './useDashboardGuildSelection'
+export { useDashboardPath } from './useDashboardPath'
 export { useTheme } from './useTheme'
 export { useConsent } from './useConsent'
 export { useHydrated } from './useHydrated'

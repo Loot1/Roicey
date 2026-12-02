@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react'
-import { useForm } from 'react-hook-form'
-import { Link, useBlocker, useOutletContext } from 'react-router'
+import { useForm, useWatch } from 'react-hook-form'
+import { Link, useBlocker, useFetcher, useLoaderData, useNavigation, useOutletContext, type ClientActionFunctionArgs, type ClientLoaderFunctionArgs, type ShouldRevalidateFunctionArgs } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { ButtonOne } from '../../components/ButtonOne'
 import { DashboardAlert, DashboardPageHeader, DashboardSelectField, DashboardStateCard } from '../../components/dashboard'
-import { getGuildDashboardConfig, getGuildDashboardOptions, saveGuildDashboardConfig } from '../../api/discordAuth'
+import { getGuildDashboardConfig, getGuildDashboardOptions, saveGuildDashboardConfig, type GuildDashboardConfig } from '../../api/discordAuth'
 import type { DashboardLayoutContextValue, GuildDashboardConfigInput, GuildDashboardOptions } from '../../types'
 import { InformationCircleIcon } from '@heroicons/react/24/outline'
 import { useLocalizedPath } from '../../hooks/useLocale'
+import { guildIdForLoader } from '../../utils/dashboardGuild'
 
 interface ConfigFormState {
     categoryId: string
@@ -34,128 +35,75 @@ const emptyOptions: GuildDashboardOptions = {
     roles: [],
 }
 
+type SettingsData =
+    | { config: GuildDashboardConfig, options: GuildDashboardOptions, loadFailed: false }
+    | { config: null, options: GuildDashboardOptions, loadFailed: boolean }
+
+export async function clientLoader({ request }: ClientLoaderFunctionArgs): Promise<SettingsData> {
+    const guildId = await guildIdForLoader(request)
+
+    if (!guildId) {
+        return { config: null, options: emptyOptions, loadFailed: false }
+    }
+
+    try {
+        const [config, options] = await Promise.all([
+            getGuildDashboardConfig(guildId),
+            getGuildDashboardOptions(guildId),
+        ])
+
+        return { config, options, loadFailed: false }
+    } catch {
+        return { config: null, options: emptyOptions, loadFailed: true }
+    }
+}
+
+type SaveRequest = { guildId: string, config: GuildDashboardConfigInput }
+
+/** Saves the form. React Router then runs `clientLoader` again, which brings the saved values back. */
+export async function clientAction({ request }: ClientActionFunctionArgs): Promise<{ saved: boolean }> {
+    const { guildId, config } = await request.json() as SaveRequest
+
+    try {
+        await saveGuildDashboardConfig(guildId, config)
+        return { saved: true }
+    } catch {
+        return { saved: false }
+    }
+}
+
+/**
+ * A failed save changed nothing on the server: loading the config again would
+ * only reset the form and throw away what the visitor typed.
+ */
+export function shouldRevalidate({ actionResult, defaultShouldRevalidate }: ShouldRevalidateFunctionArgs) {
+    if ((actionResult as { saved?: boolean } | undefined)?.saved === false) {
+        return false
+    }
+
+    return defaultShouldRevalidate
+}
+
+function toFormState(config: GuildDashboardConfig | null): ConfigFormState {
+    if (!config) {
+        return defaultFormValues
+    }
+
+    return {
+        categoryId: config.categoryId ?? '',
+        createChannelId: config.createChannelId ?? '',
+        logChannelId: config.logChannelId ?? '',
+        defaultMaxMembers: String(config.defaultMaxMembers),
+        defaultRecordingDurationSeconds: String(config.defaultRecordingDurationSeconds),
+        adminRolesIds: config.adminRolesIds,
+    }
+}
+
+type ValidationErrorKey = 'dashboard.settings.invalidMaxMembers' | 'dashboard.settings.invalidDuration'
+
 export function DashboardSettingsPage() {
-    const { selectedGuild, selectedGuildId } = useOutletContext<DashboardLayoutContextValue>()
+    const { selectedGuild } = useOutletContext<DashboardLayoutContextValue>()
     const { t } = useTranslation()
-    const localizedPath = useLocalizedPath()
-    const form = useForm<ConfigFormState>({
-        defaultValues: defaultFormValues,
-        mode: 'onChange',
-    })
-    const [options, setOptions] = useState<GuildDashboardOptions>(emptyOptions)
-    const [configLoading, setConfigLoading] = useState(false)
-    const [configSaving, setConfigSaving] = useState(false)
-    const [configMessage, setConfigMessage] = useState<string | null>(null)
-
-    useEffect(() => {
-        let ignore = false
-
-        const loadGuildData = async () => {
-            if (!selectedGuildId) {
-                form.reset(defaultFormValues)
-                setOptions(emptyOptions)
-                return
-            }
-
-            try {
-                setConfigLoading(true)
-                setConfigMessage(null)
-                const [config, guildOptions] = await Promise.all([
-                    getGuildDashboardConfig(selectedGuildId),
-                    getGuildDashboardOptions(selectedGuildId),
-                ])
-
-                if (!ignore) {
-                    form.reset({
-                        categoryId: config.categoryId ?? '',
-                        createChannelId: config.createChannelId ?? '',
-                        logChannelId: config.logChannelId ?? '',
-                        defaultMaxMembers: String(config.defaultMaxMembers),
-                        defaultRecordingDurationSeconds: String(config.defaultRecordingDurationSeconds),
-                        adminRolesIds: config.adminRolesIds,
-                    })
-                    setOptions(guildOptions)
-                }
-            } catch {
-                if (!ignore) {
-                    setConfigMessage(t('dashboard.settings.loadError'))
-                }
-            } finally {
-                if (!ignore) {
-                    setConfigLoading(false)
-                }
-            }
-        }
-
-        void loadGuildData()
-
-        return () => {
-            ignore = true
-        }
-    }, [selectedGuildId])
-
-    const toggleRole = (roleId: string) => {
-        const currentRoles = form.getValues('adminRolesIds')
-        const hasRole = currentRoles.includes(roleId)
-        const updatedRoles = hasRole
-            ? currentRoles.filter((id) => id !== roleId)
-            : [...currentRoles, roleId]
-
-        form.setValue('adminRolesIds', updatedRoles, { shouldValidate: true, shouldDirty: true })
-    }
-
-    const handleSaveConfig = async (data: ConfigFormState) => {
-        if (!selectedGuildId) {
-            return
-        }
-
-        const maxMembers = Number(data.defaultMaxMembers)
-        if (!Number.isInteger(maxMembers) || maxMembers < 1 || maxMembers > 99) {
-            setConfigMessage(t('dashboard.settings.invalidMaxMembers'))
-            return
-        }
-
-        const recordingDurationSeconds = Number(data.defaultRecordingDurationSeconds)
-        if (!Number.isInteger(recordingDurationSeconds) || recordingDurationSeconds < 10 || recordingDurationSeconds > 180) {
-            setConfigMessage(t('dashboard.settings.invalidDuration'))
-            return
-        }
-
-        const payload: GuildDashboardConfigInput = {
-            categoryId: data.categoryId,
-            createChannelId: data.createChannelId,
-            logChannelId: data.logChannelId,
-            defaultMaxMembers: maxMembers,
-            defaultRecordingDurationSeconds: recordingDurationSeconds,
-            adminRolesIds: data.adminRolesIds,
-        }
-
-        try {
-            setConfigSaving(true)
-            setConfigMessage(null)
-            const savedConfig = await saveGuildDashboardConfig(selectedGuildId, payload)
-            form.reset({
-                categoryId: savedConfig.categoryId ?? '',
-                createChannelId: savedConfig.createChannelId ?? '',
-                logChannelId: savedConfig.logChannelId ?? '',
-                defaultMaxMembers: String(savedConfig.defaultMaxMembers),
-                defaultRecordingDurationSeconds: String(savedConfig.defaultRecordingDurationSeconds),
-                adminRolesIds: savedConfig.adminRolesIds,
-            })
-            setConfigMessage(t('dashboard.settings.saveSuccess'))
-        } catch {
-            setConfigMessage(t('dashboard.settings.saveError'))
-        } finally {
-            setConfigSaving(false)
-        }
-    }
-
-    const adminRolesIds = form.watch('adminRolesIds')
-    const isDisabled = configLoading || configSaving
-    const formId = 'dashboard-settings-form'
-    const isDirty = form.formState.isDirty
-
-    const blocker = useBlocker(isDirty)
 
     if (selectedGuild && !selectedGuild.canAccessSettings) {
         return (
@@ -173,6 +121,92 @@ export function DashboardSettingsPage() {
             </section>
         )
     }
+
+    // One form per server: switching servers starts from that server's values,
+    // with no message or pending save carried over from the previous one.
+    return <SettingsForm key={selectedGuild?.id} guildId={selectedGuild?.id ?? null} />
+}
+
+function SettingsForm({ guildId }: { guildId: string | null }) {
+    // React Compiler off for this component: memoized, react-hook-form's
+    // `handleSubmit` hands the save the values the form was loaded with, not
+    // what the visitor typed. (Calling `form.watch()` used to opt out silently.)
+    'use no memo'
+    const { config, options, loadFailed } = useLoaderData<typeof clientLoader>()
+    const { t } = useTranslation()
+    const localizedPath = useLocalizedPath()
+    const navigation = useNavigation()
+    const fetcher = useFetcher<typeof clientAction>()
+    const form = useForm<ConfigFormState>({
+        defaultValues: toFormState(config),
+        mode: 'onChange',
+    })
+    const [validationErrorKey, setValidationErrorKey] = useState<ValidationErrorKey | null>(null)
+
+    // After a save, the loader runs again: the saved values become the form's
+    // new reference, which also clears its dirty state. Depends on `reset`, not
+    // `form`: the object useForm returns is new on every render, and resetting
+    // on each one would wipe what the visitor types.
+    const { reset } = form
+    useEffect(() => {
+        reset(toFormState(config))
+    }, [config, reset])
+
+    const toggleRole = (roleId: string) => {
+        const currentRoles = form.getValues('adminRolesIds')
+        const hasRole = currentRoles.includes(roleId)
+        const updatedRoles = hasRole
+            ? currentRoles.filter((id) => id !== roleId)
+            : [...currentRoles, roleId]
+
+        form.setValue('adminRolesIds', updatedRoles, { shouldValidate: true, shouldDirty: true })
+    }
+
+    const handleSaveConfig = (data: ConfigFormState) => {
+        if (!guildId) {
+            return
+        }
+
+        const maxMembers = Number(data.defaultMaxMembers)
+        if (!Number.isInteger(maxMembers) || maxMembers < 1 || maxMembers > 99) {
+            setValidationErrorKey('dashboard.settings.invalidMaxMembers')
+            return
+        }
+
+        const recordingDurationSeconds = Number(data.defaultRecordingDurationSeconds)
+        if (!Number.isInteger(recordingDurationSeconds) || recordingDurationSeconds < 10 || recordingDurationSeconds > 180) {
+            setValidationErrorKey('dashboard.settings.invalidDuration')
+            return
+        }
+
+        setValidationErrorKey(null)
+        void fetcher.submit({
+            guildId,
+            config: {
+                categoryId: data.categoryId,
+                createChannelId: data.createChannelId,
+                logChannelId: data.logChannelId,
+                defaultMaxMembers: maxMembers,
+                defaultRecordingDurationSeconds: recordingDurationSeconds,
+                adminRolesIds: data.adminRolesIds,
+            },
+        } satisfies SaveRequest, { method: 'put', encType: 'application/json' })
+    }
+
+    const adminRolesIds = useWatch({ control: form.control, name: 'adminRolesIds' })
+    const isLoading = navigation.state === 'loading'
+    const isSaving = fetcher.state !== 'idle'
+    const isDisabled = isLoading || isSaving
+    const formId = 'dashboard-settings-form'
+    const isDirty = form.formState.isDirty
+
+    const blocker = useBlocker(isDirty)
+
+    const messageKey = validationErrorKey
+        ?? (fetcher.state === 'idle' && fetcher.data
+            ? (fetcher.data.saved ? 'dashboard.settings.saveSuccess' : 'dashboard.settings.saveError')
+            : null)
+        ?? (loadFailed ? 'dashboard.settings.loadError' : null)
 
     return (
         <section className="space-y-0 bg-base-100">
@@ -195,7 +229,7 @@ export function DashboardSettingsPage() {
             <DashboardPageHeader
                 title={t('dashboard.settings.title')}
                 description={t('dashboard.settings.description')}
-                actions={<ButtonOne label={t('dashboard.settings.saveButton')} type="submit" form={formId} loadingLabel={configLoading ? t('dashboard.settings.loadingLabel') : t('dashboard.settings.savingLabel')} loading={isDisabled} />}
+                actions={<ButtonOne label={t('dashboard.settings.saveButton')} type="submit" form={formId} loadingLabel={isSaving ? t('dashboard.settings.savingLabel') : t('dashboard.settings.loadingLabel')} loading={isDisabled} />}
             />
 
             <DashboardAlert tone="info" icon={<InformationCircleIcon className="h-5 w-5" />} className="alert-outline mx-6 mt-6 lg:mx-8">
@@ -208,8 +242,8 @@ export function DashboardSettingsPage() {
             </DashboardAlert>
 
             <div className="px-6 py-8 lg:px-8">
-                {configMessage ? (
-                    <DashboardAlert className="mb-6 py-2 shadow-sm">{configMessage}</DashboardAlert>
+                {messageKey ? (
+                    <DashboardAlert className="mb-6 py-2 shadow-sm">{t(messageKey)}</DashboardAlert>
                 ) : null}
 
                 <form id={formId} onSubmit={form.handleSubmit(handleSaveConfig)} className="space-y-6">
