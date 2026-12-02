@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import { useForm, useWatch } from 'react-hook-form'
-import { Link, useBlocker, useFetcher, useLoaderData, useNavigation, useOutletContext, type ClientActionFunctionArgs, type ClientLoaderFunctionArgs, type ShouldRevalidateFunctionArgs } from 'react-router'
+import { Await, Link, useBlocker, useFetcher, useLoaderData, useNavigation, useOutletContext, type ClientActionFunctionArgs, type ClientLoaderFunctionArgs, type ShouldRevalidateFunctionArgs } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { ButtonOne } from '../../components/ButtonOne'
 import { DashboardAlert, DashboardPageHeader, DashboardSelectField, DashboardStateCard } from '../../components/dashboard'
@@ -9,6 +9,7 @@ import type { DashboardLayoutContextValue, GuildDashboardConfigInput, GuildDashb
 import { InformationCircleIcon } from '@heroicons/react/24/outline'
 import { useLocalizedPath } from '../../hooks/useLocale'
 import { guildIdForLoader } from '../../utils/dashboardGuild'
+import { pageData, type PageData } from '../../utils/pageData'
 
 interface ConfigFormState {
     categoryId: string
@@ -39,7 +40,11 @@ type SettingsData =
     | { config: GuildDashboardConfig, options: GuildDashboardOptions, loadFailed: false }
     | { config: null, options: GuildDashboardOptions, loadFailed: boolean }
 
-export async function clientLoader({ request }: ClientLoaderFunctionArgs): Promise<SettingsData> {
+export async function clientLoader({ request }: ClientLoaderFunctionArgs): Promise<PageData<SettingsData>> {
+    return pageData(request, loadSettings(request))
+}
+
+async function loadSettings(request: Request): Promise<SettingsData> {
     const guildId = await guildIdForLoader(request)
 
     if (!guildId) {
@@ -123,18 +128,90 @@ export function DashboardSettingsPage() {
     }
 
     // One form per server: switching servers starts from that server's values,
-    // with no message or pending save carried over from the previous one.
-    return <SettingsForm key={selectedGuild?.id} guildId={selectedGuild?.id ?? null} />
+    // with no message or pending save carried over from the previous one, and
+    // shows the skeleton while they load.
+    return <SettingsView key={selectedGuild?.id} guildId={selectedGuild?.id ?? null} />
 }
 
-function SettingsForm({ guildId }: { guildId: string | null }) {
+function SettingsView({ guildId }: { guildId: string | null }) {
+    const { data } = useLoaderData<typeof clientLoader>()
+
+    return (
+        <Suspense fallback={<SettingsSkeleton />}>
+            <Await resolve={data}>
+                {(settings) => <SettingsForm guildId={guildId} settings={settings} />}
+            </Await>
+        </Suspense>
+    )
+}
+
+function SettingsDocsAlert() {
+    const { t } = useTranslation()
+    const localizedPath = useLocalizedPath()
+
+    return (
+        <DashboardAlert tone="info" icon={<InformationCircleIcon className="h-5 w-5" />} className="alert-outline mx-6 mt-6 lg:mx-8">
+            <div className="grid w-full gap-4 md:grid-cols-2 md:items-center">
+                <p>{t('dashboard.settings.docsText')}</p>
+                <Link to={localizedPath('/docs/settings')} className="btn btn-primary btn-sm w-fit justify-self-start md:justify-self-end">
+                    {t('dashboard.settings.docsButton')}
+                </Link>
+            </div>
+        </DashboardAlert>
+    )
+}
+
+function SkeletonCardHeading() {
+    return (
+        <div className="mb-5 space-y-2">
+            <div className="skeleton h-3 w-24" />
+            <div className="skeleton h-8 w-56 max-w-full" />
+        </div>
+    )
+}
+
+/** The page's layout while the server's config and channels load. */
+function SettingsSkeleton() {
+    const { t } = useTranslation()
+
+    return (
+        <section className="space-y-0 bg-base-100" aria-busy="true">
+            <DashboardPageHeader
+                title={t('dashboard.settings.title')}
+                description={t('dashboard.settings.description')}
+                actions={<ButtonOne label={t('dashboard.settings.saveButton')} loadingLabel={t('dashboard.settings.loadingLabel')} loading />}
+            />
+
+            <SettingsDocsAlert />
+
+            <div className="space-y-6 px-6 py-8 lg:px-8" aria-hidden="true">
+                <div className="rounded-[1.6rem] border border-base-300 bg-base-100 p-5 shadow-sm">
+                    <SkeletonCardHeading />
+                    <div className="grid gap-4 md:grid-cols-2">
+                        {Array.from({ length: 5 }, (_, index) => (
+                            <div key={index} className="space-y-2">
+                                <div className="skeleton h-4 w-40" />
+                                <div className="skeleton h-10 w-full" />
+                            </div>
+                        ))}
+                    </div>
+                </div>
+
+                <div className="rounded-[1.6rem] border border-base-300 bg-base-100 p-5 shadow-sm">
+                    <SkeletonCardHeading />
+                    <div className="skeleton h-40 w-full rounded-box" />
+                </div>
+            </div>
+        </section>
+    )
+}
+
+function SettingsForm({ guildId, settings: { config, options, loadFailed } }: { guildId: string | null, settings: SettingsData }) {
     // React Compiler off for this component: memoized, react-hook-form's
     // `handleSubmit` hands the save the values the form was loaded with, not
     // what the visitor typed. (Calling `form.watch()` used to opt out silently.)
     'use no memo'
-    const { config, options, loadFailed } = useLoaderData<typeof clientLoader>()
     const { t } = useTranslation()
-    const localizedPath = useLocalizedPath()
     const navigation = useNavigation()
     const fetcher = useFetcher<typeof clientAction>()
     const form = useForm<ConfigFormState>({
@@ -232,14 +309,7 @@ function SettingsForm({ guildId }: { guildId: string | null }) {
                 actions={<ButtonOne label={t('dashboard.settings.saveButton')} type="submit" form={formId} loadingLabel={isSaving ? t('dashboard.settings.savingLabel') : t('dashboard.settings.loadingLabel')} loading={isDisabled} />}
             />
 
-            <DashboardAlert tone="info" icon={<InformationCircleIcon className="h-5 w-5" />} className="alert-outline mx-6 mt-6 lg:mx-8">
-                <div className="grid w-full gap-4 md:grid-cols-2 md:items-center">
-                    <p>{t('dashboard.settings.docsText')}</p>
-                    <Link to={localizedPath('/docs/settings')} className="btn btn-primary btn-sm w-fit justify-self-start md:justify-self-end">
-                        {t('dashboard.settings.docsButton')}
-                    </Link>
-                </div>
-            </DashboardAlert>
+            <SettingsDocsAlert />
 
             <div className="px-6 py-8 lg:px-8">
                 {messageKey ? (

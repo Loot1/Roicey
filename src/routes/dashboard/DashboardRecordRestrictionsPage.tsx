@@ -1,6 +1,6 @@
 import { ArrowPathIcon, MagnifyingGlassIcon, TrashIcon, XMarkIcon } from '@heroicons/react/24/outline'
-import { useMemo, useState } from 'react'
-import { useFetcher, useLoaderData, useOutletContext, useRevalidator, type ClientActionFunctionArgs, type ClientLoaderFunctionArgs, type ShouldRevalidateFunctionArgs } from 'react-router'
+import { Suspense, useMemo, useState } from 'react'
+import { Await, useFetcher, useLoaderData, useOutletContext, useRevalidator, type ClientActionFunctionArgs, type ClientLoaderFunctionArgs, type ShouldRevalidateFunctionArgs } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { deleteGuildDashboardRecordRestriction, getGuildDashboardRecordRestrictions } from '../../api/discordAuth'
 import { ButtonOne } from '../../components/ButtonOne'
@@ -8,8 +8,15 @@ import { DashboardAlert, DashboardPageHeader, DashboardStateCard } from '../../c
 import type { DashboardLayoutContextValue, DashboardRecordRestriction } from '../../types'
 import { useFormatDateTime } from '../../hooks/useFormatDateTime'
 import { guildIdForLoader } from '../../utils/dashboardGuild'
+import { pageData, type PageData } from '../../utils/pageData'
 
-export async function clientLoader({ request }: ClientLoaderFunctionArgs): Promise<{ restrictions: DashboardRecordRestriction[], loadFailed: boolean }> {
+type RestrictionsData = { restrictions: DashboardRecordRestriction[], loadFailed: boolean }
+
+export async function clientLoader({ request }: ClientLoaderFunctionArgs): Promise<PageData<RestrictionsData>> {
+    return pageData(request, loadRestrictions(request))
+}
+
+async function loadRestrictions(request: Request): Promise<RestrictionsData> {
     const guildId = await guildIdForLoader(request)
 
     if (!guildId) {
@@ -48,14 +55,57 @@ export function shouldRevalidate({ actionResult, defaultShouldRevalidate }: Shou
 
 export function DashboardRecordRestrictionsPage() {
     const { selectedGuildId } = useOutletContext<DashboardLayoutContextValue>()
+    const { data } = useLoaderData<typeof clientLoader>()
 
-    // Keyed by server, so a search or an error does not follow the visitor to another one.
-    return <RecordRestrictionsView key={selectedGuildId} />
+    // Keyed by server, so a search or an error does not follow the visitor to
+    // another one, and the skeleton shows while that server's list loads.
+    return (
+        <Suspense key={selectedGuildId} fallback={<RecordRestrictionsSkeleton />}>
+            <Await resolve={data}>
+                {(list) => <RecordRestrictionsView {...list} />}
+            </Await>
+        </Suspense>
+    )
 }
 
-function RecordRestrictionsView() {
+/** The page's layout while the server's restrictions load. */
+function RecordRestrictionsSkeleton() {
+    const { selectedGuild } = useOutletContext<DashboardLayoutContextValue>()
+    const { t } = useTranslation()
+
+    return (
+        <section className="space-y-0 bg-base-100" aria-busy="true">
+            <DashboardPageHeader
+                title={t('dashboard.restrictions.title')}
+                description={t('dashboard.restrictions.description', { name: selectedGuild?.name ?? t('dashboard.restrictions.thisServer') })}
+                actions={<ButtonOne label={t('dashboard.restrictions.refreshButton')} variant="outline" Icon={ArrowPathIcon} disabled />}
+                bottom={(
+                    <div className="space-y-3" aria-hidden="true">
+                        <div className="skeleton h-5 w-40" />
+                        <div className="skeleton h-[3.25rem] w-full rounded-[1.25rem]" />
+                    </div>
+                )}
+            />
+
+            <div className="space-y-4 px-6 py-4 lg:px-8">
+                <span className="sr-only">{t('dashboard.restrictions.loading')}</span>
+                {Array.from({ length: 3 }, (_, index) => (
+                    <div key={index} aria-hidden="true" className="flex items-start gap-4 rounded-[1.5rem] border border-base-300 bg-base-100 p-5 shadow-sm">
+                        <div className="skeleton h-14 w-14 shrink-0 rounded-full" />
+                        <div className="min-w-0 flex-1 space-y-3">
+                            <div className="skeleton h-6 w-64 max-w-full" />
+                            <div className="skeleton h-4 w-full max-w-xl" />
+                        </div>
+                        <div className="skeleton h-8 w-28 shrink-0" />
+                    </div>
+                ))}
+            </div>
+        </section>
+    )
+}
+
+function RecordRestrictionsView({ restrictions, loadFailed }: RestrictionsData) {
     const { selectedGuild, selectedGuildId } = useOutletContext<DashboardLayoutContextValue>()
-    const { restrictions, loadFailed } = useLoaderData<typeof clientLoader>()
     const { t } = useTranslation()
     const formatDateTime = useFormatDateTime()
     const revalidator = useRevalidator()
