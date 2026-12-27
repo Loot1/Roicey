@@ -3,10 +3,10 @@ import { useForm, useWatch } from 'react-hook-form'
 import { Await, Link, useBlocker, useFetcher, useLoaderData, useNavigation, useOutletContext, type ClientActionFunctionArgs, type ClientLoaderFunctionArgs, type ShouldRevalidateFunctionArgs } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { ButtonOne } from '../../components/ButtonOne'
-import { DashboardAlert, DashboardPageHeader, DashboardSelectField, DashboardStateCard } from '../../components/dashboard'
+import { ConfirmDialog, DashboardAlert, DashboardCard, DashboardField, DashboardPage, DashboardSelectField, DashboardStateCard } from '../../components/dashboard'
 import { getGuildDashboardConfig, getGuildDashboardOptions, saveGuildDashboardConfig, type GuildDashboardConfig } from '../../api/discordAuth'
 import type { DashboardLayoutContextValue, GuildDashboardConfigInput, GuildDashboardOptions } from '../../types'
-import { InformationCircleIcon } from '@heroicons/react/24/outline'
+import { LockClosedIcon } from '@heroicons/react/24/outline'
 import { useLocalizedPath } from '../../hooks/useLocale'
 import { guildIdForLoader } from '../../utils/dashboardGuild'
 import { pageData, type PageData } from '../../utils/pageData'
@@ -112,18 +112,9 @@ export function DashboardSettingsPage() {
 
     if (selectedGuild && !selectedGuild.canAccessSettings) {
         return (
-            <section className="space-y-0 bg-base-100">
-                <DashboardPageHeader
-                    title={t('dashboard.settings.title')}
-                    description={t('dashboard.settings.noAccessDesc')}
-                />
-
-                <div className="px-6 py-4 lg:px-8">
-                    <DashboardStateCard tone="dashed" className="text-body">
-                        {t('dashboard.settings.noAccessText')}
-                    </DashboardStateCard>
-                </div>
-            </section>
+            <DashboardPage title={t('dashboard.settings.title')} description={t('dashboard.settings.noAccessDesc')}>
+                <DashboardStateCard Icon={LockClosedIcon}>{t('dashboard.settings.noAccessText')}</DashboardStateCard>
+            </DashboardPage>
         )
     }
 
@@ -150,23 +141,15 @@ function SettingsDocsAlert() {
     const localizedPath = useLocalizedPath()
 
     return (
-        <DashboardAlert tone="info" icon={<InformationCircleIcon className="h-5 w-5" />} className="alert-outline mx-6 mt-6 lg:mx-8">
-            <div className="grid w-full gap-4 md:grid-cols-2 md:items-center">
-                <p>{t('dashboard.settings.docsText')}</p>
-                <Link to={localizedPath('/docs/settings')} className="btn btn-primary btn-sm w-fit justify-self-start md:justify-self-end">
+        <DashboardAlert
+            action={
+                <Link to={localizedPath('/docs/settings')} className="btn btn-ghost border-edge">
                     {t('dashboard.settings.docsButton')}
                 </Link>
-            </div>
+            }
+        >
+            {t('dashboard.settings.docsText')}
         </DashboardAlert>
-    )
-}
-
-function SkeletonCardHeading() {
-    return (
-        <div className="mb-5 space-y-2">
-            <div className="skeleton h-3 w-24" />
-            <div className="skeleton h-8 w-56 max-w-full" />
-        </div>
     )
 }
 
@@ -175,34 +158,19 @@ function SettingsSkeleton() {
     const { t } = useTranslation()
 
     return (
-        <section className="space-y-0 bg-base-100" aria-busy="true">
-            <DashboardPageHeader
-                title={t('dashboard.settings.title')}
-                description={t('dashboard.settings.description')}
-                actions={<ButtonOne label={t('dashboard.settings.saveButton')} loadingLabel={t('dashboard.settings.loadingLabel')} loading />}
-            />
-
+        <DashboardPage
+            busy
+            title={t('dashboard.settings.title')}
+            description={t('dashboard.settings.description')}
+            actions={<ButtonOne label={t('dashboard.settings.saveButton')} loadingLabel={t('dashboard.settings.loadingLabel')} loading />}
+        >
             <SettingsDocsAlert />
 
-            <div className="space-y-6 px-6 py-8 lg:px-8" aria-hidden="true">
-                <div className="rounded-[1.6rem] border border-line bg-surface p-5 shadow-sm">
-                    <SkeletonCardHeading />
-                    <div className="grid gap-4 md:grid-cols-2">
-                        {Array.from({ length: 5 }, (_, index) => (
-                            <div key={index} className="space-y-2">
-                                <div className="skeleton h-4 w-40" />
-                                <div className="skeleton h-10 w-full" />
-                            </div>
-                        ))}
-                    </div>
-                </div>
-
-                <div className="rounded-[1.6rem] border border-line bg-surface p-5 shadow-sm">
-                    <SkeletonCardHeading />
-                    <div className="skeleton h-40 w-full rounded-box" />
-                </div>
+            <div className="flex flex-col gap-4" aria-hidden="true">
+                <div className="skeleton h-96 w-full rounded-2xl" />
+                <div className="skeleton h-64 w-full rounded-2xl" />
             </div>
-        </section>
+        </DashboardPage>
     )
 }
 
@@ -279,51 +247,39 @@ function SettingsForm({ guildId, settings: { config, options, loadFailed } }: { 
 
     const blocker = useBlocker(isDirty)
 
-    const messageKey = validationErrorKey
-        ?? (fetcher.state === 'idle' && fetcher.data
-            ? (fetcher.data.saved ? 'dashboard.settings.saveSuccess' : 'dashboard.settings.saveError')
-            : null)
+    const isSaved = fetcher.state === 'idle' && fetcher.data?.saved === true
+    const errorKey = validationErrorKey
+        ?? (fetcher.state === 'idle' && fetcher.data?.saved === false ? 'dashboard.settings.saveError' : null)
         ?? (loadFailed ? 'dashboard.settings.loadError' : null)
 
     return (
-        <section className="space-y-0 bg-base-100">
-            {blocker.state === 'blocked' && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
-                    <div className="mx-4 w-full max-w-md rounded-[1.6rem] border border-line bg-surface p-6 shadow-xl">
-                        <h2 className="text-lg font-black tracking-tight">{t('dashboard.settings.unsavedTitle')}</h2>
-                        <p className="mt-2 text-sm text-body">{t('dashboard.settings.unsavedMessage')}</p>
-                        <div className="mt-6 flex justify-end gap-3">
-                            <button className="btn btn-ghost btn-sm" onClick={() => blocker.reset()}>
-                                {t('dashboard.settings.unsavedCancel')}
-                            </button>
-                            <button className="btn btn-error btn-sm" onClick={() => blocker.proceed()}>
-                                {t('dashboard.settings.unsavedConfirm')}
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            )}
-            <DashboardPageHeader
-                title={t('dashboard.settings.title')}
-                description={t('dashboard.settings.description')}
-                actions={<ButtonOne label={t('dashboard.settings.saveButton')} type="submit" form={formId} loadingLabel={isSaving ? t('dashboard.settings.savingLabel') : t('dashboard.settings.loadingLabel')} loading={isDisabled} />}
-            />
+        <DashboardPage
+            title={t('dashboard.settings.title')}
+            description={t('dashboard.settings.description')}
+            actions={<ButtonOne label={t('dashboard.settings.saveButton')} type="submit" form={formId} loadingLabel={isSaving ? t('dashboard.settings.savingLabel') : t('dashboard.settings.loadingLabel')} loading={isDisabled} />}
+        >
+            {blocker.state === 'blocked' ? (
+                <ConfirmDialog
+                    title={t('dashboard.settings.unsavedTitle')}
+                    message={t('dashboard.settings.unsavedMessage')}
+                    cancelLabel={t('dashboard.settings.unsavedCancel')}
+                    confirmLabel={t('dashboard.settings.unsavedConfirm')}
+                    onCancel={() => blocker.reset()}
+                    onConfirm={() => blocker.proceed()}
+                />
+            ) : null}
 
             <SettingsDocsAlert />
 
-            <div className="px-6 py-8 lg:px-8">
-                {messageKey ? (
-                    <DashboardAlert className="mb-6 py-2 shadow-sm">{t(messageKey)}</DashboardAlert>
-                ) : null}
+            {errorKey ? (
+                <DashboardAlert tone="error">{t(errorKey)}</DashboardAlert>
+            ) : isSaved ? (
+                <DashboardAlert tone="success">{t('dashboard.settings.saveSuccess')}</DashboardAlert>
+            ) : null}
 
-                <form id={formId} onSubmit={form.handleSubmit(handleSaveConfig)} className="space-y-6">
-                    <div className="rounded-[1.6rem] border border-line bg-surface p-5 shadow-sm">
-                        <div className="mb-5">
-                            <p className="text-xs font-black uppercase tracking-[0.18em] text-muted">{t('dashboard.settings.channelsSectionBadge')}</p>
-                            <h2 className="mt-1 text-2xl font-black tracking-tight">{t('dashboard.settings.channelsSection')}</h2>
-                        </div>
-
-                        <div className="grid gap-4 md:grid-cols-2">
+            <form id={formId} onSubmit={form.handleSubmit(handleSaveConfig)} className="flex flex-col gap-4">
+                <DashboardCard eyebrow={t('dashboard.settings.channelsSectionBadge')} title={t('dashboard.settings.channelsSection')}>
+                    <div className="grid gap-4 md:grid-cols-2">
                         <DashboardSelectField
                             control={form.control}
                             name="categoryId"
@@ -351,68 +307,58 @@ function SettingsForm({ guildId, settings: { config, options, loadFailed } }: { 
                             disabled={isDisabled}
                         />
 
-                        <label className="form-control flex flex-col">
-                            <span className="label-text mb-1">{t('dashboard.settings.maxMembersLabel')}</span>
+                        <DashboardField label={t('dashboard.settings.maxMembersLabel')}>
                             <input
                                 type="number"
                                 min={1}
                                 max={99}
-                                className="input input-bordered w-full"
+                                className="input w-full border-edge"
                                 {...form.register('defaultMaxMembers')}
                                 disabled={isDisabled}
                             />
-                        </label>
+                        </DashboardField>
 
-                        <label className="form-control flex flex-col">
-                            <span className="label-text mb-1">{t('dashboard.settings.durationLabel')}</span>
+                        <DashboardField label={t('dashboard.settings.durationLabel')}>
                             <input
                                 type="number"
                                 min={10}
                                 max={180}
-                                className="input input-bordered w-full"
+                                className="input w-full border-edge"
                                 {...form.register('defaultRecordingDurationSeconds')}
                                 disabled={isDisabled}
                             />
-                        </label>
-                        </div>
+                        </DashboardField>
                     </div>
+                </DashboardCard>
 
-                    <div className="rounded-[1.6rem] border border-line bg-surface p-5 shadow-sm">
-                        <div className="mb-5">
-                            <p className="text-xs font-black uppercase tracking-[0.18em] text-muted">{t('dashboard.settings.rolesSectionBadge')}</p>
-                            <h2 className="mt-1 text-2xl font-black tracking-tight">{t('dashboard.settings.rolesSection')}</h2>
+                <DashboardCard eyebrow={t('dashboard.settings.rolesSectionBadge')} title={t('dashboard.settings.rolesSection')}>
+                    {options.roles.length === 0 ? (
+                        <p className="rounded-xl border border-dashed border-edge px-4 py-3.5 text-sm text-muted">{t('dashboard.settings.noRoles')}</p>
+                    ) : (
+                        <div className="flex max-h-80 flex-col gap-0.5 overflow-y-auto rounded-[14px] border border-line bg-inset p-2">
+                            {options.roles.map((role) => (
+                                <label key={role.id} className="flex min-h-11 shrink-0 cursor-pointer items-center gap-3 rounded-[10px] px-3 text-[15px] transition-colors hover:bg-chip">
+                                    <input
+                                        type="checkbox"
+                                        className="checkbox checkbox-primary checkbox-sm border-edge"
+                                        checked={adminRolesIds.includes(role.id)}
+                                        onChange={() => toggleRole(role.id)}
+                                        disabled={isDisabled}
+                                    />
+                                    {/* Discord gives #000000 to a role without a colour. */}
+                                    <span
+                                        aria-hidden="true"
+                                        className={`h-2.5 w-2.5 shrink-0 rounded-full ${role.color === '#000000' ? 'border border-edge' : ''}`}
+                                        style={role.color === '#000000' ? undefined : { backgroundColor: role.color }}
+                                    />
+                                    <span className="min-w-0 wrap-anywhere">{role.name}</span>
+                                </label>
+                            ))}
                         </div>
-
-                        <div className="form-control">
-                            {options.roles.length === 0 ? (
-                                <div className="rounded-box border border-dashed border-base-300 p-3 text-sm text-body">
-                                    {t('dashboard.settings.noRoles')}
-                                </div>
-                            ) : (
-                                <div className="max-h-72 w-full space-y-2 overflow-y-auto rounded-box border border-base-300 bg-base-200/30 p-3">
-                                    {options.roles.map((role) => (
-                                        <label key={role.id} className="flex cursor-pointer items-center gap-3 rounded-lg px-2 py-1.5 hover:bg-base-300/40">
-                                            <input
-                                                type="checkbox"
-                                                className="checkbox checkbox-sm"
-                                                checked={adminRolesIds.includes(role.id)}
-                                                onChange={() => toggleRole(role.id)}
-                                                disabled={isDisabled}
-                                            />
-                                            <span
-                                                className="inline-block h-2.5 w-2.5 flex-shrink-0 rounded-full"
-                                                style={{ backgroundColor: role.color !== '#000000' ? role.color : 'transparent', border: role.color !== '#000000' ? 'none' : '1.5px solid currentColor', opacity: role.color !== '#000000' ? 1 : 0.25 }}
-                                            />
-                                            <span className="text-sm">{role.name}</span>
-                                        </label>
-                                    ))}
-                                </div>
-                            )}
-                        </div>
-                    </div>
-                </form>
-            </div>
-        </section>
+                    )}
+                </DashboardCard>
+            </form>
+        </DashboardPage>
     )
 }
 

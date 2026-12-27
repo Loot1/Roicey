@@ -138,7 +138,7 @@
 @plugin "daisyui" {
   themes: voicey --default, voicey-dark --prefersdark;
   root: ":root";
-  include: alert, avatar, badge, button, card, checkbox, dropdown, input, label, link, list, menu, select, skeleton, table, join, radius, properties, reset, rootcolor, rootscrollgutter, rootscrolllock, scrollbar, svg;
+  include: avatar, badge, button, card, checkbox, dropdown, input, label, link, list, menu, select, skeleton, table, join, radius, properties, reset, rootcolor, rootscrollgutter, rootscrolllock, scrollbar, svg;
   exclude: ;
   prefix: ;
   logs: true;

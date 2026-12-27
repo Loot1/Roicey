@@ -40,8 +40,8 @@
             "statBotPresentDesc": "The bot is already connected to this guild.",
             "statBotAbsentDesc": "The bot must join this guild before configuration.",
             "statPermLabel": "Permissions",
-            "statPermOk": "✓ Complete",
-            "statPermFail": "✗ Insufficient",
+            "statPermOk": "Complete",
+            "statPermFail": "Insufficient",
             "statPermOkDesc": "The bot has all the necessary permissions.",
             "statPermFailDesc": "The bot is missing permissions to function correctly.",
             "statAccessLabel": "Access",
@@ -92,6 +92,7 @@
             "loading": "Loading sanctions...",
             "activeCount_one": "{{count}} active sanction",
             "activeCount_other": "{{count}} active sanctions",
+            "searchLabel": "Search a restriction",
             "searchPlaceholder": "Search a banned user by Discord ID",
             "addedBy": "Added by {{executor}} ({{executorId}}) on {{date}} • Reason: {{reason}}",
             "loadError": "Unable to load recording sanctions for this server.",
@@ -112,6 +113,7 @@
             "description": "Paste a Discord message link or ZIP attachment URL to open the detailed replay.",
             "placeholder": "https://discord.com/channels/... or https://cdn.discordapp.com/attachments/.../recording-123.zip",
             "hint": "Only one source is needed to open the detailed replay.",
+            "sourceLabel": "Message or archive link",
             "clearSource": "Clear source",
             "openButton": "Open detail",
             "invalidSource": "Paste a Discord message link or a ZIP attachment URL."
@@ -144,7 +146,6 @@
             "approximateSync": "Some segments do not yet have an exact offset. The timeline remains readable, but synchronization may be approximate for older recordings.",
             "processingFailed": "Processing failed"
         },
-        "avatarAlt": "{{name}}'s avatar",
         "dateUnavailable": "Not available yet"
     },
     "demo": {

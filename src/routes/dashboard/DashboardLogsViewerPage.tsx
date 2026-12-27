@@ -1,22 +1,14 @@
+import { ClipboardDocumentListIcon } from '@heroicons/react/24/outline'
 import { useTranslation } from 'react-i18next'
-import { DashboardPageHeader, DashboardStateCard } from '../../components/dashboard'
+import { DashboardPage, DashboardStateCard } from '../../components/dashboard'
 
 export function DashboardLogsViewerPage() {
     const { t } = useTranslation()
 
     return (
-        <section className="space-y-0 bg-base-100">
-            <DashboardPageHeader
-                title={t('dashboard.logs.title')}
-                description={t('dashboard.logs.description')}
-            />
-
-            <div className="px-6 py-4 lg:px-8">
-                <DashboardStateCard tone="dashed" className="text-body">
-                    {t('dashboard.logs.placeholder')}
-                </DashboardStateCard>
-            </div>
-        </section>
+        <DashboardPage title={t('dashboard.logs.title')} description={t('dashboard.logs.description')}>
+            <DashboardStateCard Icon={ClipboardDocumentListIcon}>{t('dashboard.logs.placeholder')}</DashboardStateCard>
+        </DashboardPage>
     )
 }
 

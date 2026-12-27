@@ -1,4 +1,5 @@
 import { Controller, type Control, type FieldValues, type Path } from 'react-hook-form'
+import { DashboardField } from './DashboardField'
 
 interface SelectOption {
     id: string
@@ -27,10 +28,9 @@ export function DashboardSelectField<TFieldValues extends FieldValues>({
             control={control}
             name={name}
             render={({ field }) => (
-                <label className="form-control flex flex-col">
-                    <span className="label-text mb-1">{label}</span>
+                <DashboardField label={label}>
                     <select
-                        className="select select-bordered w-full"
+                        className="select w-full border-edge"
                         value={field.value}
                         onChange={field.onChange}
                         disabled={disabled}
@@ -40,7 +40,7 @@ export function DashboardSelectField<TFieldValues extends FieldValues>({
                             <option key={option.id} value={option.id}>{option.name}</option>
                         ))}
                     </select>
-                </label>
+                </DashboardField>
             )}
         />
     )
