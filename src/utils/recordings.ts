@@ -175,3 +175,16 @@ export function getRecordingTimelineDurationMs(recording: DashboardRecording): n
 
     return Math.max(fromSession, fromSegments, 1_000)
 }
+
+/** Colours of the participants' lanes, picked to stay apart on the player's dark lanes. */
+const LANE_COLORS = ['#7CC4EA', '#F2B66D', '#B9A3FF', '#7CDDB0', '#FF9C9C', '#F5E07A', '#F3A6DC', '#9FB0FF'] as const
+
+export function laneColor(index: number): string {
+    return LANE_COLORS[index % LANE_COLORS.length]
+}
+
+/** Position of a participant's lane. Someone who never spoke has none, and gets the colour after the last one. */
+export function participantIndex(groups: UserRecordingGroup[], userId: string): number {
+    const index = groups.findIndex((group) => group.userId === userId)
+    return index === -1 ? groups.length : index
+}

@@ -13,10 +13,14 @@ type ConsentContextValue = {
     /** Whether a GA property is configured at all; without one there is nothing to consent to. */
     isConfigured: boolean
     isBannerOpen: boolean
+    /** The banner was reopened over a choice that still stands. */
+    isReviewing: boolean
     grant: () => void
     deny: () => void
     /** Reopens the banner so the visitor can change their mind (footer link). */
     openPreferences: () => void
+    /** Closes the reopened banner and keeps the current choice. */
+    closePreferences: () => void
 }
 
 const STORAGE_KEY = 'voicey-consent'
@@ -122,14 +126,18 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
         setPreferencesOpen(false)
     }, [])
 
+    const closePreferences = useCallback(() => setPreferencesOpen(false), [])
+
     const value = useMemo<ConsentContextValue>(() => ({
         analytics,
         isConfigured: isAnalyticsConfigured,
         isBannerOpen: isAnalyticsConfigured && (analytics === 'unset' || preferencesOpen),
+        isReviewing: preferencesOpen && (analytics === 'granted' || analytics === 'denied'),
         grant: () => choose(true),
         deny: () => choose(false),
         openPreferences: () => setPreferencesOpen(true),
-    }), [analytics, choose, preferencesOpen])
+        closePreferences,
+    }), [analytics, choose, closePreferences, preferencesOpen])
 
     return <ConsentContext.Provider value={value}>{children}</ConsentContext.Provider>
 }

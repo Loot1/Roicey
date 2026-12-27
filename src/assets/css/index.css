@@ -1,38 +1,129 @@
 @import "tailwindcss";
+@import "@fontsource-variable/inter/wght.css";
+@import "@fontsource-variable/bricolage-grotesque/opsz.css";
+
+/*
+ * Design tokens. The values live in the two daisyUI themes below, as `--v-*`:
+ * `inline` makes each utility read them at the element, so `bg-surface` follows
+ * the active theme. The dark theme is the reference design; the light one is
+ * derived from it. Text pairs aim for a 7:1 contrast (WCAG AAA).
+ */
+@theme inline {
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Inter Variable", system-ui, sans-serif;
+
+  /* Backgrounds, from the page up to the controls */
+  --color-band: var(--v-band);
+  --color-surface: var(--v-surface);
+  --color-inset: var(--v-inset);
+  --color-pill: var(--v-pill);
+  --color-chip: var(--v-chip);
+  --color-key: var(--v-key);
+
+  /* Borders: between sections, around cards, around controls */
+  --color-rule: var(--v-rule);
+  --color-line: var(--v-line);
+  --color-edge: var(--v-edge);
+
+  /* Text */
+  --color-soft: var(--v-soft);
+  --color-body: var(--v-body);
+  --color-muted: var(--v-muted);
+
+  /* Accents, each with the tint its icons and chips sit on */
+  --color-coral: var(--v-coral);
+  --color-coral-tint: var(--v-coral-tint);
+  --color-sky: var(--v-sky);
+  --color-sky-tint: var(--v-sky-tint);
+  --color-live: var(--v-live);
+  --color-live-tint: var(--v-live-tint);
+  --color-danger: var(--v-danger);
+  --color-danger-tint: var(--v-danger-tint);
+
+  /* Call-to-action panel */
+  --color-cta: var(--v-cta);
+  --color-cta-line: var(--v-cta-line);
+  --color-cta-edge: var(--v-cta-edge);
+  --color-cta-body: var(--v-cta-body);
+}
 
 @layer base {
   body {
-    @apply font-semibold antialiased;
+    @apply font-sans antialiased;
+    line-height: 1.55;
   }
-  p, span, a, button, li {
-    @apply font-semibold;
-    letter-spacing: 0.01em;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+
+  :focus-visible {
+    outline: 3px solid var(--v-focus);
+    outline-offset: 3px;
+  }
+
+  /* Focused by the skip link and on navigation, not by a keyboard stop. */
+  main:focus-visible {
+    outline: none;
   }
 }
 
-@layer utilities {
-  .scrollbar-hide {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
+/* Headline style. Sizes stay on the element, they change from page to page. */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+/* Small uppercase label above a section or a list. */
+@utility eyebrow {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Centered page column. */
+@utility page-column {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
+}
+
+/*
+ * Seek bar thumb. The input is transparent and overhangs its track by half a
+ * thumb on each side, so the thumb's centre lines up with the playheads drawn
+ * at the same percentage in the participants' lanes.
+ */
+@utility seek-input {
+  appearance: none;
+  position: absolute;
+  top: 50%;
+  left: -9px;
+  width: calc(100% + 18px);
+  height: 44px;
+  transform: translateY(-50%);
+  background: transparent;
+  cursor: pointer;
+
+  &::-webkit-slider-thumb {
+    appearance: none;
+    box-sizing: border-box;
+    width: 18px;
+    height: 18px;
+    border: 3px solid var(--color-primary);
+    border-radius: 50%;
+    background: #ffffff;
   }
 
-  .hover-3d-logo > :first-child {
-    background: transparent;
-    outline: none;
-    overflow: visible;
-  }
-
-  .hover-3d-logo > :first-child::before {
-    display: none;
-  }
-
-  .hover-3d-logo:hover > :first-child {
-    outline: none;
-  }
-  
-  .scrollbar-hide::-webkit-scrollbar {
-    display: none;
+  &::-moz-range-thumb {
+    box-sizing: border-box;
+    width: 18px;
+    height: 18px;
+    border: 3px solid var(--color-primary);
+    border-radius: 50%;
+    background: #ffffff;
   }
 }
 
@@ -47,7 +138,7 @@
 @plugin "daisyui" {
   themes: voicey --default, voicey-dark --prefersdark;
   root: ":root";
-  include: alert, avatar, badge, button, card, checkbox, collapse, diff, dropdown, footer, hero, hover3d, input, label, link, list, menu, navbar, range, select, skeleton, stat, steps, table, timeline, join, radius, properties, reset, rootcolor, rootscrollgutter, rootscrolllock, scrollbar, svg;
+  include: alert, avatar, badge, button, card, checkbox, dropdown, input, label, link, list, menu, select, skeleton, table, join, radius, properties, reset, rootcolor, rootscrollgutter, rootscrolllock, scrollbar, svg;
   exclude: ;
   prefix: ;
   logs: true;
@@ -58,31 +149,56 @@
   default: false;
   prefersdark: false;
   color-scheme: "light";
-  --color-base-100: #89C9EC;
-  --color-base-200: #71bee7;
-  --color-base-300: #58b1e2;
-  --color-base-content: #0e2a3a;
-  --color-primary: #CF2D2D;
+  --color-base-100: #f5f8fc;
+  --color-base-200: #ffffff;
+  --color-base-300: #d3dce8;
+  --color-base-content: #0b1220;
+  --color-primary: #9b1c1c;
   --color-primary-content: #ffffff;
-  --color-secondary: #b32626;
+  --color-secondary: #8a1c26;
   --color-secondary-content: #ffffff;
-  --color-accent: #e14d4d;
-  --color-accent-content: #2b0707;
-  --color-neutral: #1c3040;
-  --color-neutral-content: #eaf6fd;
-  --color-info: #1c3040;
-  --color-info-content: #f4faff;
-  --color-success: #2e7d32;
-  --color-success-content: #f3fff3;
-  --color-warning: #e0a800;
-  --color-warning-content: #2e2200;
-  --color-error: #b71c1c;
-  --color-error-content: #fff5f5;
+  --color-accent: #0b4a6b;
+  --color-accent-content: #ffffff;
+  --color-neutral: #e1e9f3;
+  --color-neutral-content: #0b1220;
+  --color-info: #0b4a6b;
+  --color-info-content: #ffffff;
+  --color-success: #14532d;
+  --color-success-content: #ffffff;
+  --color-warning: #7a4100;
+  --color-warning-content: #ffffff;
+  --color-error: #9b1c1c;
+  --color-error-content: #ffffff;
+  --v-band: #eaf0f7;
+  --v-surface: #ffffff;
+  --v-inset: #f0f4fa;
+  --v-pill: #ffffff;
+  --v-chip: #e4ebf4;
+  --v-key: #dce4ef;
+  --v-rule: #dde5ef;
+  --v-line: #d3dce8;
+  --v-edge: #62728f;
+  --v-soft: #2c3950;
+  --v-body: #35425a;
+  --v-muted: #3b475e;
+  --v-coral: #9b1c1c;
+  --v-coral-tint: #fde8e8;
+  --v-sky: #0b4a6b;
+  --v-sky-tint: #dceef8;
+  --v-live: #8a1c26;
+  --v-live-tint: #fbdfe1;
+  --v-danger: #7a1520;
+  --v-danger-tint: #f8d3d6;
+  --v-cta: #fdeced;
+  --v-cta-line: #efc2c8;
+  --v-cta-edge: #a34a5e;
+  --v-cta-body: #55303a;
+  --v-focus: #0b4a6b;
   --radius-selector: 0.5rem;
-  --radius-field: 0.25rem;
-  --radius-box: 0.5rem;
+  --radius-field: 0.625rem;
+  --radius-box: 1rem;
   --size-selector: 0.25rem;
-  --size-field: 0.25rem;
+  --size-field: 0.275rem;
   --border: 1px;
   --depth: 0;
   --noise: 0;
@@ -93,31 +209,56 @@
   default: true;
   prefersdark: true;
   color-scheme: "dark";
-  --color-base-100: #0f1c2a;
-  --color-base-200: #132437;
-  --color-base-300: #1a3149;
-  --color-base-content: #e9f2f8;
-  --color-primary: #e04646;
-  --color-primary-content: #ffffff;
-  --color-secondary: #f06565;
-  --color-secondary-content: #220606;
-  --color-accent: #f08b8b;
-  --color-accent-content: #2d0a0a;
-  --color-neutral: #0b1622;
-  --color-neutral-content: #eef5fa;
-  --color-info: #7fb8e6;
-  --color-info-content: #03131f;
-  --color-success: #4caf50;
-  --color-success-content: #041606;
-  --color-warning: #ffc107;
-  --color-warning-content: #281f00;
-  --color-error: #ef5350;
-  --color-error-content: #240606;
+  --color-base-100: #0b1220;
+  --color-base-200: #131c2e;
+  --color-base-300: #24304a;
+  --color-base-content: #eef2f8;
+  --color-primary: #ff8f8f;
+  --color-primary-content: #0b1220;
+  --color-secondary: #ff9c9c;
+  --color-secondary-content: #0b1220;
+  --color-accent: #7cc4ea;
+  --color-accent-content: #0b1220;
+  --color-neutral: #1a2540;
+  --color-neutral-content: #eef2f8;
+  --color-info: #7cc4ea;
+  --color-info-content: #0b1220;
+  --color-success: #7cddb0;
+  --color-success-content: #0b1220;
+  --color-warning: #ffd166;
+  --color-warning-content: #0b1220;
+  --color-error: #ff9c9c;
+  --color-error-content: #0b1220;
+  --v-band: #0e1628;
+  --v-surface: #131c2e;
+  --v-inset: #0f1728;
+  --v-pill: #17213a;
+  --v-chip: #1a2540;
+  --v-key: #2a3550;
+  --v-rule: #1e2940;
+  --v-line: #24304a;
+  --v-edge: #62728f;
+  --v-soft: #c9d3e3;
+  --v-body: #b4c0d3;
+  --v-muted: #aeb9cc;
+  --v-coral: #ff9c9c;
+  --v-coral-tint: #2a1720;
+  --v-sky: #7cc4ea;
+  --v-sky-tint: #142838;
+  --v-live: #ffb3b3;
+  --v-live-tint: #3a1a24;
+  --v-danger: #ffc2c2;
+  --v-danger-tint: #4a1f2a;
+  --v-cta: #2a1219;
+  --v-cta-line: #5a2230;
+  --v-cta-edge: #b05a70;
+  --v-cta-body: #e3c9cf;
+  --v-focus: #ffd166;
   --radius-selector: 0.5rem;
-  --radius-field: 0.25rem;
-  --radius-box: 0.5rem;
+  --radius-field: 0.625rem;
+  --radius-box: 1rem;
   --size-selector: 0.25rem;
-  --size-field: 0.25rem;
+  --size-field: 0.275rem;
   --border: 1px;
   --depth: 0;
   --noise: 0;
@@ -135,8 +276,8 @@
 }
 
 /*
- * Honours the OS "reduce motion" setting. Cards lift on hover, the sidebar
- * slides in, the hero logo tilts: none of that carries meaning, so it collapses
+ * Honours the OS "reduce motion" setting. The sidebar slides in,
+ * chevrons turn: none of that carries meaning, so it collapses
  * to an instant change. The loading spinner is the exception -- its spin is the
  * message, and freezing it would leave a static icon saying nothing.
  */

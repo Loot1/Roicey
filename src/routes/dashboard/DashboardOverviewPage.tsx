@@ -84,13 +84,13 @@ export function DashboardOverviewPage() {
             <div className="px-6 py-6 lg:px-8">
                 <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
                     {stats.map((stat) => (
-                        <div key={stat.id} className="rounded-[1.4rem] border border-base-300 bg-base-100 p-5 shadow-sm">
+                        <div key={stat.id} className="rounded-[1.4rem] border border-line bg-surface p-5 shadow-sm">
                             <div className="mb-3 flex items-center gap-3 text-primary">
                                 {stat.icon}
-                                <p className="text-sm font-semibold uppercase tracking-[0.16em] text-base-content/50">{stat.label}</p>
+                                <p className="text-sm font-semibold uppercase tracking-[0.16em] text-muted">{stat.label}</p>
                             </div>
                             <p className="text-2xl font-black">{stat.value}</p>
-                            <div className="mt-1 text-sm text-base-content/70">{stat.description}</div>
+                            <div className="mt-1 text-sm text-body">{stat.description}</div>
                         </div>
                     ))}
                 </div>

@@ -123,11 +123,11 @@
             "loadError": "Unable to load this recording.",
             "noSource": "No archive source provided.",
             "channelFallback": "Channel {{id}}",
-            "requestedBy": "Requested by {{requester}} ({{requesterId}}) on {{date}}.",
-            "reason": "Reason",
+            "requestedBy": "Requested by <name>{{requester}}</name> on {{date}}",
+            "reason": "Reason:",
             "chipDuration": "Duration",
             "durationUnavailable": "Unavailable",
-            "chipVoiceRoom": "Voice room",
+            "chipVoiceRoom": "Channel",
             "noVoiceRoom": "None",
             "chipParticipants": "Participants",
             "chipSegments": "Segments",
@@ -149,49 +149,55 @@
     },
     "demo": {
         "layout": {
-            "mobileTitle": "Demo",
             "sidebarTitle": "Public demo",
-            "sidebarDesc": "Public preview of the dashboard without Discord login or bot installation.",
-            "navSection": "Navigation"
+            "sidebarDesc": "Preview of the dashboard with a sample recording.",
+            "navSection": "Navigation",
+            "frameAria": "Dashboard preview",
+            "navAria": "Dashboard navigation",
+            "restrictions": "Recording bans",
+            "loginRequired": "Login"
         },
         "recordings": {
             "notice": "This demo only reads static audio files stored on the site. The mix download retrieves the public reference master."
+        },
+        "intro": {
+            "tag": "Public demo",
+            "badge": "No Discord login, no installation",
+            "title": "Replay a voice chat <accent>track by track.</accent>",
+            "description": "This is what your moderators see in the dashboard: each participant on their own synchronized track, with everything they said."
+        },
+        "cta": {
+            "title": "The same thing, on your server.",
+            "description": "Install Voicey, set up your log channel with /config, and your moderators have their evidence."
         }
     },
     "recordingPlayer": {
         "sessionLabel": "Session player",
         "tracksTitle": "Synchronized user tracks",
-        "muteDesc": "Muting a participant hides their voice from playback. The cursor advances on the timeline and highlights current speech segments.",
+        "muteDesc": "Mute a participant to remove their voice from playback.",
         "participantsLabel": "Participants",
-        "globalTrack": "Global track",
-        "backward10Aria": "Rewind 10 seconds",
-        "backward10Title": "Rewind 10 seconds",
-        "forward10Aria": "Skip 10 seconds",
-        "forward10Title": "Skip 10 seconds",
-        "playAria": "Play session",
-        "pauseAria": "Pause",
-        "prepareAria": "Prepare tracks",
-        "playTitle": "Play session",
-        "pauseTitle": "Pause",
-        "prepareTitle": "Prepare tracks",
         "seekAria": "Playback position",
         "currentMix": "Current mix",
-        "currentMixAria": "Download current global mix",
         "currentMixTitle": "Download current global mix",
-        "currentMixEmptyTitle": "No audible participant to include in the mix"
+        "currentMixEmptyTitle": "No audible participant to include in the mix",
+        "backward10": "Rewind 10 seconds",
+        "forward10": "Skip 10 seconds",
+        "play": "Play session",
+        "pause": "Pause",
+        "prepare": "Load the tracks and play the session"
     },
     "recordingParticipantCard": {
-        "requesterTitle": "Recording requester",
-        "requesterAria": "Recording requester",
         "muteAria": "Mute {{name}}",
         "unmuteAria": "Unmute {{name}}",
         "downloadAria": "Download {{name}}'s track",
-        "speakingTime": "Speaking time",
-        "sizeLabel": "Size",
+        "speakingTime": "Speaking time:",
+        "sizeLabel": "Size:",
         "segmentsLabel_one": "{{count}} segment",
         "segmentsLabel_other": "{{count}} segments",
         "statusMuted": "Muted",
         "statusSpeaking": "Speaking",
-        "statusWaiting": "Waiting"
+        "statusWaiting": "Waiting",
+        "roleRequester": "Started /record",
+        "roleParticipant": "Participant"
     }
 }

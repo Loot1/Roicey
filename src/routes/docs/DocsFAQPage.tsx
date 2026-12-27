@@ -2,6 +2,8 @@
 import { useTranslation } from 'react-i18next'
 import { DocsCollapse } from '../../components/docs/DocsCollapse'
 import { useLocalizedPath } from '../../hooks/useLocale'
+import { DocsCode } from '../../components/docs/DocsCode'
+import { DocsPageHeader } from '../../components/docs/DocsPageHeader'
 import { seoMeta } from '../../config/seoMeta'
 
 export function DocsFAQPage() {
@@ -9,11 +11,8 @@ export function DocsFAQPage() {
     const localizedPath = useLocalizedPath()
 
     return (
-        <div className="space-y-4">
-            <h1 className="text-3xl font-bold">{t('docs.faq.title')}</h1>
-            <p className="text-base-content/70">
-                {t('docs.faq.intro')}
-            </p>
+        <div>
+            <DocsPageHeader title={t('docs.faq.title')} intro={t('docs.faq.intro')} />
 
             <div className="space-y-3">
                 <DocsCollapse name="faq" title={t('docs.faq.q0Title')} defaultOpen>
@@ -30,14 +29,14 @@ export function DocsFAQPage() {
 
                 <DocsCollapse name="faq" title={t('docs.faq.q3Title')}>
                     <p>
-                        {t('docs.faq.q3TextPre')} <code className="badge badge-ghost px-1">{t('docs.faq.q3Command')}</code> {t('docs.faq.q3TextPost')}
+                        {t('docs.faq.q3TextPre')} <DocsCode>{t('docs.faq.q3Command')}</DocsCode> {t('docs.faq.q3TextPost')}
                     </p>
                 </DocsCollapse>
 
                 <DocsCollapse name="faq" title={t('docs.faq.q4Title')}>
                     <p>{t('docs.faq.q4Text')}</p>
                     <div className="mt-4">
-                        <Link to={localizedPath('/guidelines')} className="btn btn-error btn-sm">
+                        <Link to={localizedPath('/guidelines')} className="btn btn-ghost border-edge">
                             {t('docs.faq.q4Button')}
                         </Link>
                     </div>
@@ -45,7 +44,7 @@ export function DocsFAQPage() {
 
                 <DocsCollapse name="faq" title={t('docs.faq.q5Title')}>
                     <p>
-                        {t('docs.faq.q5TextPre')} <code className="badge badge-ghost px-1">{t('docs.faq.q5Command')}</code> {t('docs.faq.q5TextPost')}
+                        {t('docs.faq.q5TextPre')} <DocsCode>{t('docs.faq.q5Command')}</DocsCode> {t('docs.faq.q5TextPost')}
                     </p>
                 </DocsCollapse>
             </div>

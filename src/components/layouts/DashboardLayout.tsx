@@ -30,7 +30,7 @@ export function DashboardLoadingScreen() {
                 <ArrowPathIcon className="h-6 w-6 animate-spin text-primary" />
                 <div>
                     <h1 className="text-2xl font-black">{t('dashboard.layout.loadingTitle')}</h1>
-                    <p className="text-base-content/70">{t('dashboard.layout.loadingDesc')}</p>
+                    <p className="text-body">{t('dashboard.layout.loadingDesc')}</p>
                 </div>
             </div>
         </div>
@@ -124,25 +124,25 @@ export function DashboardLayout({ user, guilds, errorKey }: DashboardLayoutProps
             sidebarOpen={sidebarOpen}
             onToggleSidebar={() => setSidebarOpen(!sidebarOpen)}
             onCloseSidebar={() => setSidebarOpen(false)}
-            asideClassName="fixed inset-y-0 left-0 z-40 mt-16 w-72 overflow-y-auto border-r border-base-300 bg-base-200 lg:static lg:mt-0 lg:bg-base-200/50"
+            asideClassName="fixed inset-y-0 left-0 z-40 mt-16 w-72 overflow-y-auto border-r border-base-300 bg-base-200 lg:static lg:mt-0 lg:bg-band"
             contentWrapperClassName="py-0"
             sidebar={
                 <nav aria-label={t('dashboard.layout.mobileTitle')} className="space-y-4 p-4">
                     <div>
-                        <p className="px-3 py-2 text-xs font-semibold uppercase text-base-content/50">{t('dashboard.layout.serverSection')}</p>
+                        <p className="px-3 py-2 text-xs font-semibold uppercase text-muted">{t('dashboard.layout.serverSection')}</p>
                         {guilds.length === 0 ? (
-                            <div className="rounded-box border border-dashed border-base-300 px-3 py-4 text-sm text-base-content/65">
+                            <div className="rounded-box border border-dashed border-base-300 px-3 py-4 text-sm text-body">
                                     {t('dashboard.layout.noServer')}
                             </div>
                         ) : (
                             <div ref={guildPickerRef} className="space-y-2">
                                 <button
                                     type="button"
-                                    className="flex w-full items-center gap-3 rounded-lg border border-base-300 bg-base-100 px-3 py-3 text-left text-base-content transition hover:border-base-300 hover:bg-base-100"
+                                    className="flex w-full items-center gap-3 rounded-lg border border-line bg-surface px-3 py-3 text-left text-base-content transition hover:border-base-300 hover:bg-base-100"
                                     onClick={() => setGuildPickerOpen((previous) => !previous)}
                                     aria-expanded={guildPickerOpen}
                                 >
-                                    <div className={`flex h-10 w-10 flex-none items-center justify-center rounded-lg text-xs font-black text-primary ${selectedGuild?.iconUrl ? '' : 'bg-primary/15'}`}>
+                                    <div className={`flex h-10 w-10 flex-none items-center justify-center rounded-lg text-xs font-black text-sky ${selectedGuild?.iconUrl ? '' : 'bg-chip'}`}>
                                         {selectedGuild?.iconUrl ? (
                                             <img src={selectedGuild.iconUrl} alt={selectedGuild.name} crossOrigin="anonymous" className="h-10 w-10 rounded-lg object-cover" />
                                         ) : (
@@ -153,20 +153,20 @@ export function DashboardLayout({ user, guilds, errorKey }: DashboardLayoutProps
                                     <div className="min-w-0 flex-1">
                                         <p className="truncate text-sm font-semibold">{selectedGuild?.name ?? t('dashboard.layout.noGuild')}</p>
                                         {selectedGuild ? (
-                                            <p className="text-xs text-base-content/60">
+                                            <p className="text-xs text-muted">
                                                     {selectedGuild.owner ? t('dashboard.layout.roleOwner') : t('dashboard.layout.roleMember')}
                                             </p>
                                         ) : null}
                                     </div>
 
-                                    <ChevronDownIcon className={`h-4 w-4 flex-none text-base-content/60 transition ${guildPickerOpen ? 'rotate-180' : ''}`} />
+                                    <ChevronDownIcon className={`h-4 w-4 flex-none text-muted transition ${guildPickerOpen ? 'rotate-180' : ''}`} />
                                 </button>
 
                                 {guildPickerOpen ? (
-                                    <div className="space-y-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg">
+                                    <div className="space-y-2 rounded-box border border-line bg-surface p-2 shadow-lg">
                                         <a
                                             href={inviteBotUrl}
-                                            className="flex w-full items-center gap-3 rounded-lg bg-base-100 px-3 py-3 text-left text-base-content/75 transition hover:bg-base-300/50"
+                                            className="flex w-full items-center gap-3 rounded-lg bg-base-100 px-3 py-3 text-left text-body transition hover:bg-base-300/50"
                                         >
                                             <div className="flex h-10 w-10 flex-none items-center justify-center rounded-lg bg-base-300/40 text-base-content">
                                                 <PlusIcon className="h-5 w-5" />
@@ -174,7 +174,7 @@ export function DashboardLayout({ user, guilds, errorKey }: DashboardLayoutProps
 
                                             <div className="min-w-0 flex-1">
                                                 <p className="truncate text-sm font-semibold text-base-content">{t('dashboard.layout.addVoicey')}</p>
-                                                <p className="text-xs text-base-content/60">{t('dashboard.layout.addVoiceyDesc')}</p>
+                                                <p className="text-xs text-muted">{t('dashboard.layout.addVoiceyDesc')}</p>
                                             </div>
                                         </a>
                                         {guilds.map((guild) => {
@@ -187,8 +187,8 @@ export function DashboardLayout({ user, guilds, errorKey }: DashboardLayoutProps
                                                     onClick={() => selectGuild(guild.id)}
                                                     className={`flex w-full items-center gap-3 rounded-lg px-3 py-3 text-left transition ${
                                                         isSelected
-                                                            ? 'bg-primary/20 text-primary'
-                                                            : 'bg-base-100 text-base-content/75 hover:bg-base-300/50'
+                                                            ? 'bg-coral-tint text-live'
+                                                            : 'bg-base-100 text-body hover:bg-base-300/50'
                                                     }`}
                                                 >
                                                     <div className={`flex h-10 w-10 flex-none items-center justify-center rounded-lg text-xs font-black ${
@@ -209,7 +209,7 @@ export function DashboardLayout({ user, guilds, errorKey }: DashboardLayoutProps
 
                                                     <div className="min-w-0 flex-1">
                                                         <p className="truncate text-sm font-semibold">{guild.name}</p>
-                                                        <p className="text-xs text-base-content/60">{guild.owner ? t('dashboard.layout.roleOwner') : t('dashboard.layout.roleMember')}</p>
+                                                        <p className="text-xs text-muted">{guild.owner ? t('dashboard.layout.roleOwner') : t('dashboard.layout.roleMember')}</p>
                                                     </div>
                                                 </button>
                                             )
@@ -221,7 +221,7 @@ export function DashboardLayout({ user, guilds, errorKey }: DashboardLayoutProps
                     </div>
 
                     <div>
-                        <p className="px-3 py-2 text-xs font-semibold uppercase text-base-content/50">{t('dashboard.layout.navSection')}</p>
+                        <p className="px-3 py-2 text-xs font-semibold uppercase text-muted">{t('dashboard.layout.navSection')}</p>
                         {DASHBOARD_SIDEBAR_NAVIGATION
                             .filter((item) => item.id !== 'settings' || selectedGuild?.canAccessSettings)
                             .map((item, index) => (
@@ -231,8 +231,8 @@ export function DashboardLayout({ user, guilds, errorKey }: DashboardLayoutProps
                                 end={'end' in item ? item.end : undefined}
                                 className={({ isActive }) => `${index > 0 ? 'mt-1 ' : ''}flex rounded-lg px-3 py-2 text-sm transition ${
                                     isActive
-                                        ? 'bg-primary/20 text-primary font-semibold'
-                                        : 'text-base-content/75 hover:bg-base-300/50'
+                                        ? 'bg-coral-tint text-live font-semibold'
+                                        : 'text-body hover:bg-base-300/50'
                                 }`}
                                 onClick={() => setSidebarOpen(false)}
                             >
@@ -246,7 +246,7 @@ export function DashboardLayout({ user, guilds, errorKey }: DashboardLayoutProps
             <div aria-busy={isLoadingPage} className={`transition-opacity ${isLoadingPage ? 'pointer-events-none opacity-60' : ''}`}>
                 {!selectedGuild ? (
                     <section className="bg-base-100 px-6 py-8 lg:px-8">
-                        <DashboardStateCard tone="muted" className="text-base-content/70">
+                        <DashboardStateCard tone="muted" className="text-body">
                             {t('dashboard.layout.selectServer')}
                         </DashboardStateCard>
                     </section>

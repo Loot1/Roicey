@@ -1,26 +1,31 @@
-import { Link } from 'react-router'
 import { useEffect, useState } from 'react'
-import { useTranslation } from 'react-i18next'
-import { InformationCircleIcon, ShieldCheckIcon, SpeakerWaveIcon, WrenchScrewdriverIcon } from '@heroicons/react/24/outline'
+import { Trans, useTranslation } from 'react-i18next'
+import { CheckIcon, MicrophoneIcon, PlusIcon, RectangleStackIcon, ShieldCheckIcon, TrashIcon, UserPlusIcon } from '@heroicons/react/24/outline'
 import logoSansFond from '../assets/images/voicey-logo-640.webp'
 import { FeaturedServers } from '../components/FeaturedServers'
+import { DocsCode } from '../components/docs/DocsCode'
 import { DocsCollapse } from '../components/docs/DocsCollapse'
+import { ControlPanelPreview } from '../components/home/ControlPanelPreview'
+import { LogsPreview } from '../components/home/LogsPreview'
+import { WaveformDecoration } from '../components/home/WaveformDecoration'
+import { ActionLink, ArrowLink, IconTile, PageBadge } from '../components/ui'
 import { getPublicStats } from '../api/discordAuth'
 import { VOICEY_HELP_DISCORD_URL, VOICEY_INVITE_URL } from '../config'
 import type { FeaturedServer } from '../types'
 import { useLocalizedPath } from '../hooks/useLocale'
 import { seoMeta } from '../config/seoMeta'
 
+type PublicStats = Awaited<ReturnType<typeof getPublicStats>>['stats']
+
+const CARD_CLASS_NAME = 'flex flex-col gap-3.5 rounded-[20px] border border-line bg-surface p-6 sm:p-8'
+const SECTION_TITLE_CLASS_NAME = 'display text-[clamp(32px,3.6vw,48px)]'
+const KEY_CLASS_NAME = 'rounded-lg px-3.5 py-2 text-sm font-semibold'
+
 export function HomePage() {
     const { t, i18n } = useTranslation()
     const localizedPath = useLocalizedPath()
     const locale = i18n.language.startsWith('fr') ? 'fr-FR' : 'en-US'
-    const [stats, setStats] = useState({
-        createdVoiceRoomsToday: 0,
-        totalVoiceRooms: 0,
-        totalActiveServers: 0,
-        nonFeaturedActiveServers: 0,
-    })
+    const [stats, setStats] = useState<PublicStats | null>(null)
     const [featuredServers, setFeaturedServers] = useState<FeaturedServer[]>([])
     const [homeDataLoading, setHomeDataLoading] = useState(true)
     const [homeDataFailed, setHomeDataFailed] = useState(false)
@@ -38,12 +43,7 @@ export function HomePage() {
                 }
             } catch {
                 if (!ignore) {
-                    setStats({
-                        createdVoiceRoomsToday: 0,
-                        totalVoiceRooms: 0,
-                        totalActiveServers: 0,
-                        nonFeaturedActiveServers: 0,
-                    })
+                    setStats(null)
                     setFeaturedServers([])
                     setHomeDataFailed(true)
                 }
@@ -61,180 +61,193 @@ export function HomePage() {
         }
     }, [])
 
+    // Nothing to show until the API answers: a dash, rather than a false zero.
+    const formatStat = (value: number | undefined) => value === undefined ? '–' : value.toLocaleString(locale)
+
+    const statItems = [
+        { label: t('home.stats.roomsTotal'), value: formatStat(stats?.totalVoiceRooms) },
+        { label: t('home.stats.activeServers'), value: formatStat(stats?.totalActiveServers) },
+        { label: t('home.stats.creationTime'), value: '< 1 s' },
+        { label: t('home.stats.roomsCreatedToday'), value: formatStat(stats?.createdVoiceRoomsToday), highlighted: true },
+    ]
+
+    const heroPoints = [t('home.hero.point0'), t('home.hero.point1'), t('home.hero.point2')]
+    const moderationPoints = [t('home.moderation.point0'), t('home.moderation.point1'), t('home.moderation.point2'), t('home.moderation.point3'), t('home.moderation.point4')]
+
+    const smallFeatures = [
+        { Icon: ShieldCheckIcon, title: t('home.features.bans.title'), description: t('home.features.bans.description'), link: t('home.features.bans.link'), to: '/docs/moderation' },
+        { Icon: TrashIcon, title: t('home.features.cleanup.title'), description: t('home.features.cleanup.description'), link: t('home.features.cleanup.link'), to: '/docs/settings' },
+        { Icon: UserPlusIcon, title: t('home.features.permissions.title'), description: t('home.features.permissions.description'), link: t('home.features.permissions.link'), to: '/docs/settings' },
+    ]
+
+    const steps = [
+        { title: t('home.setup.step1'), description: t('home.setup.step1Desc') },
+        { title: <Trans i18nKey="home.setup.step2" components={{ command: <DocsCode>{null}</DocsCode> }} />, description: t('home.setup.step2Desc') },
+        { title: t('home.setup.step3'), description: t('home.setup.step3Desc') },
+    ]
+
     return (
-        <div className="relative isolate overflow-hidden bg-base-100">
-            <div className="pointer-events-none absolute inset-0 -z-10">
-                <div className="absolute -left-24 top-10 h-72 w-72 rounded-full bg-primary/25 blur-3xl"></div>
-                <div className="absolute right-0 top-1/3 h-80 w-80 rounded-full bg-secondary/20 blur-3xl"></div>
-                <div className="absolute bottom-0 left-1/3 h-64 w-64 rounded-full bg-accent/20 blur-3xl"></div>
-            </div>
-
-            <section className="mx-auto grid min-h-[78vh] max-w-7xl items-center gap-8 px-6 py-14 md:grid-cols-2 lg:px-10">
-                <div className="space-y-6">
-                    <div className="badge badge-primary badge-outline badge-lg">{t('home.hero.badge')}</div>
-                    <h1 className="text-4xl font-black leading-tight sm:text-5xl lg:text-6xl">
-                        {t('home.hero.title')}
+        <>
+            <section className="page-column grid items-center gap-14 pb-18 pt-14 lg:grid-cols-2 lg:pt-22">
+                <div className="flex min-w-0 flex-col gap-7">
+                    <PageBadge tag={t('home.hero.tag')}>{t('home.hero.badge')}</PageBadge>
+                    <h1 className="display text-[clamp(42px,5.4vw,72px)] leading-[1.02] tracking-[-0.035em]">
+                        <Trans i18nKey="home.hero.title" components={{ accent: <span className="text-coral" /> }} />
                     </h1>
-                    <p className="max-w-2xl text-base-content/80 sm:text-lg">
-                        {t('home.hero.description')}
-                    </p>
+                    <p className="max-w-[540px] text-[19px] leading-[1.6] text-body">{t('home.hero.description')}</p>
                     <div className="flex flex-wrap gap-3">
-                        <a href={VOICEY_INVITE_URL} target="_blank" rel="noreferrer" className="btn btn-primary btn-wide">
-                            {t('home.hero.addBot')}
-                        </a>
-                        <a href={VOICEY_HELP_DISCORD_URL} target="_blank" rel="noreferrer" className="btn btn-outline btn-secondary">
-                            {t('home.hero.joinDiscord')}
-                        </a>
+                        <ActionLink href={VOICEY_INVITE_URL} Icon={PlusIcon}>{t('nav.addBot')}</ActionLink>
+                        <ActionLink href={VOICEY_HELP_DISCORD_URL} variant="outline">{t('home.hero.joinDiscord')}</ActionLink>
                     </div>
-                    <div className="alert alert-info alert-soft max-w-xl">
-                        <InformationCircleIcon className="h-5 w-5" />
-                        <span>{t('home.hero.infoAlert')}</span>
-                    </div>
+                    <ul className="flex flex-wrap gap-x-5.5 gap-y-2 text-sm text-muted">
+                        {heroPoints.map((point) => (
+                            <li key={point} className="flex items-center gap-2">
+                                <CheckIcon className="h-4 w-4 shrink-0 text-sky" strokeWidth={2.4} aria-hidden="true" />
+                                {point}
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+                <ControlPanelPreview />
+            </section>
+
+            <section aria-label={t('home.stats.aria')} className="border-y border-rule bg-band">
+                <dl className="page-column grid grid-cols-2 gap-x-10 gap-y-7 py-9 lg:grid-cols-4">
+                    {statItems.map(({ label, value, highlighted }) => (
+                        <div key={label} className="flex flex-col-reverse justify-end gap-1">
+                            <dt className="text-[15px] text-muted">{label}</dt>
+                            <dd className={`display text-[34px] sm:text-[44px] ${highlighted ? 'text-coral' : ''}`}>{value}</dd>
+                        </div>
+                    ))}
+                </dl>
+            </section>
+
+            <section className="page-column flex flex-col gap-12 pb-10 pt-18 lg:pt-26">
+                <div className="flex max-w-[680px] flex-col gap-3.5">
+                    <p className="eyebrow text-sm text-sky">{t('home.features.eyebrow')}</p>
+                    <h2 className={SECTION_TITLE_CLASS_NAME}>{t('home.features.title')}</h2>
+                    <p className="text-lg text-body">{t('home.features.subtitle')}</p>
                 </div>
 
-                <div className="relative mr-0 flex items-center justify-end p-0 md:-mr-8 lg:-mr-12 xl:-mr-16">
-                    <div className="hover-3d hover-3d-logo w-full max-w-[640px]">
-                        <figure className="w-full max-w-[640px]">
-                            <img
-                                src={logoSansFond}
-                                alt={t('home.hero.logoAlt')}
-                                width={640}
-                                height={640}
-                                fetchPriority="high"
-                                decoding="async"
-                                className="relative z-10 w-full max-w-[640px] object-contain"
-                            />
-                        </figure>
-                        <div></div>
-                        <div></div>
-                        <div></div>
-                        <div></div>
-                        <div></div>
-                        <div></div>
-                        <div></div>
-                        <div></div>
-                    </div>
+                <div className="grid gap-5 lg:grid-cols-6">
+                    <article className={`${CARD_CLASS_NAME} lg:col-span-4`}>
+                        <IconTile Icon={RectangleStackIcon} tone="coral" />
+                        <h3 className="text-[22px] font-bold">{t('home.features.buttons.title')}</h3>
+                        <p className="max-w-[520px] text-body">{t('home.features.buttons.description')}</p>
+                        <div className="flex flex-wrap gap-2 pt-2" aria-hidden="true">
+                            <span className={`${KEY_CLASS_NAME} bg-key`}>{t('home.keys.lock')}</span>
+                            <span className={`${KEY_CLASS_NAME} bg-key`}>{t('home.keys.limitTo')}</span>
+                            <span className={`${KEY_CLASS_NAME} bg-key`}>{t('home.keys.transfer')}</span>
+                            <span className={`${KEY_CLASS_NAME} bg-key`}>{t('home.keys.kick')}</span>
+                            <span className={`${KEY_CLASS_NAME} bg-danger-tint text-danger`}>{t('home.keys.ban')}</span>
+                        </div>
+                        <ArrowLink to={localizedPath('/docs/commands')}>{t('home.features.buttons.link')}</ArrowLink>
+                    </article>
+
+                    <article className={`${CARD_CLASS_NAME} lg:col-span-2`}>
+                        <IconTile Icon={MicrophoneIcon} tone="coral" />
+                        <h3 className="text-[22px] font-bold">{t('home.features.recording.title')}</h3>
+                        <p className="text-body">{t('home.features.recording.description')}</p>
+                        <WaveformDecoration />
+                        <ArrowLink to={localizedPath('/docs/recording')}>{t('home.features.recording.link')}</ArrowLink>
+                    </article>
+
+                    {smallFeatures.map(({ Icon, title, description, link, to }) => (
+                        <article key={title} className={`${CARD_CLASS_NAME} lg:col-span-2`}>
+                            <IconTile Icon={Icon} />
+                            <h3 className="text-xl font-bold">{title}</h3>
+                            <p className="text-body">{description}</p>
+                            <ArrowLink to={localizedPath(to)}>{link}</ArrowLink>
+                        </article>
+                    ))}
                 </div>
             </section>
 
-            <section className="mx-auto max-w-7xl px-6 pb-8 lg:px-10">
-                <div className="stats stats-vertical w-full bg-base-200/70 shadow md:stats-horizontal">
-                    <div className="stat">
-                        <div className="stat-title">{t('home.stats.roomsCreatedToday')}</div>
-                        <div className="stat-value text-secondary">{stats.createdVoiceRoomsToday.toLocaleString(locale)}</div>
-                        <div className="stat-desc">{t('home.stats.roomsTotalDesc', { value: stats.totalVoiceRooms.toLocaleString(locale) })}</div>
-                    </div>
-                    <div className="stat">
-                        <div className="stat-title">{t('home.stats.avgCreationTime')}</div>
-                        <div className="stat-value text-secondary">&lt; 1s</div>
-                        <div className="stat-desc">{t('home.stats.instant')}</div>
-                    </div>
-                    <div className="stat">
-                        <div className="stat-title">{t('home.stats.activeServers')}</div>
-                        <div className="stat-value text-secondary">{stats.totalActiveServers.toLocaleString(locale)}</div>
-                        <div className="stat-desc">{t('home.stats.nonFeaturedDesc', { value: stats.nonFeaturedActiveServers.toLocaleString(locale) })}</div>
+            <section className="page-column grid items-center gap-14 py-16 lg:grid-cols-[minmax(0,0.87fr)_minmax(0,1fr)] lg:py-20">
+                <div className="flex min-w-0 flex-col gap-5">
+                    <p className="eyebrow text-sm text-coral">{t('home.moderation.eyebrow')}</p>
+                    <h2 className={SECTION_TITLE_CLASS_NAME}>{t('home.moderation.title')}</h2>
+                    <p className="text-lg text-body">{t('home.moderation.description')}</p>
+                    <ul className="flex flex-col gap-3.5">
+                        {moderationPoints.map((point) => (
+                            <li key={point} className="flex gap-3">
+                                <CheckIcon className="h-5.5 w-5.5 shrink-0 text-sky" strokeWidth={2.4} aria-hidden="true" />
+                                {point}
+                            </li>
+                        ))}
+                    </ul>
+                    <div className="pt-1.5">
+                        <ActionLink to={localizedPath('/docs/moderation')} variant="outline">{t('home.moderation.link')}</ActionLink>
                     </div>
                 </div>
+                <LogsPreview />
             </section>
 
-            <section className="mx-auto max-w-7xl px-6 py-10 lg:px-10">
-                <h2 className="text-3xl font-extrabold sm:text-4xl">{t('home.features.title')}</h2>
-                <p className="mt-2 max-w-2xl text-base-content/70">
-                    {t('home.features.subtitle')}
-                </p>
-
-                <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-                    <article className="card border border-base-300 bg-base-100 shadow-xl transition hover:-translate-y-1 hover:shadow-2xl">
-                        <div className="card-body">
-                            <WrenchScrewdriverIcon className="h-8 w-8 text-secondary" />
-                            <h3 className="card-title">{t('home.features.buttons.title')}</h3>
-                            <p>{t('home.features.buttons.description')}</p>
-                            <div className="card-actions justify-end">
-                                <span className="badge badge-secondary badge-soft">{t('home.features.buttons.badge')}</span>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article className="card border border-base-300 bg-base-100 shadow-xl transition hover:-translate-y-1 hover:shadow-2xl">
-                        <div className="card-body">
-                            <SpeakerWaveIcon className="h-8 w-8 text-secondary" />
-                            <h3 className="card-title">{t('home.features.recording.title')}</h3>
-                            <p>{t('home.features.recording.description')}</p>
-                            <div className="card-actions justify-end">
-                                <span className="badge badge-secondary badge-soft">{t('home.features.recording.badge')}</span>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article className="card border border-base-300 bg-base-100 shadow-xl transition hover:-translate-y-1 hover:shadow-2xl">
-                        <div className="card-body">
-                            <ShieldCheckIcon className="h-8 w-8 text-secondary" />
-                            <h3 className="card-title">{t('home.features.bans.title')}</h3>
-                            <p>{t('home.features.bans.description')}</p>
-                            <div className="card-actions justify-end">
-                                <span className="badge badge-secondary badge-soft">{t('home.features.bans.badge')}</span>
-                            </div>
-                        </div>
-                    </article>
+            <section className="page-column flex flex-col gap-10 py-14 lg:py-18">
+                <div className="flex flex-wrap items-center justify-between gap-5">
+                    <h2 className={SECTION_TITLE_CLASS_NAME}>{t('home.setup.title')}</h2>
+                    <ActionLink to={localizedPath('/docs')} variant="outline">{t('home.setup.link')}</ActionLink>
                 </div>
-            </section>
-
-            <section className="mx-auto max-w-7xl px-6 py-10 lg:px-10">
-                <div className="grid gap-8 lg:grid-cols-2">
-                    <div>
-                        <h2 className="text-3xl font-extrabold">{t('home.setup.title')}</h2>
-                        <ul className="steps steps-vertical mt-6 w-full lg:steps-horizontal">
-                            <li className="step step-primary">{t('home.setup.step1')}</li>
-                            <li className="step step-primary">{t('home.setup.step2')}</li>
-                            <li className="step">{t('home.setup.step3')}</li>
-                        </ul>
-                    </div>
-
-                    {/*
-                      * These three questions are also declared as a FAQPage in
-                      * the page's JSON-LD, so they are real headings with real
-                      * answers rather than styled divs.
-                      */}
-                    <div className="space-y-3">
-                        <DocsCollapse name="faq-voicey" title={t('home.setup.faq.q1')} defaultOpen>
-                            <p className="text-base-content/80">{t('home.setup.faq.a1')}</p>
-                        </DocsCollapse>
-                        <DocsCollapse name="faq-voicey" title={t('home.setup.faq.q2')}>
-                            <p className="text-base-content/80">{t('home.setup.faq.a2')}</p>
-                        </DocsCollapse>
-                        <DocsCollapse name="faq-voicey" title={t('home.setup.faq.q3')}>
-                            <p className="text-base-content/80">{t('home.setup.faq.a3')}</p>
-                        </DocsCollapse>
-                    </div>
-                </div>
+                <ol className="grid gap-8 md:grid-cols-3 md:gap-5">
+                    {steps.map(({ title, description }, index) => (
+                        <li key={index} className={`flex flex-col gap-2.5 border-t-2 pt-5.5 ${index === 0 ? 'border-primary' : 'border-edge'}`}>
+                            <span aria-hidden="true" className={`display text-xl ${index === 0 ? 'text-coral' : 'text-muted'}`}>0{index + 1}</span>
+                            <h3 className="text-[22px] font-bold">{title}</h3>
+                            <p className="text-body">{description}</p>
+                        </li>
+                    ))}
+                </ol>
             </section>
 
             <FeaturedServers
                 servers={featuredServers}
-                nonFeaturedActiveServers={stats.nonFeaturedActiveServers}
+                nonFeaturedActiveServers={stats?.nonFeaturedActiveServers}
                 loading={homeDataLoading}
                 error={homeDataFailed ? t('home.dataError') : null}
             />
 
-            <section className="mx-auto max-w-7xl px-6 pb-16 pt-6 lg:px-10">
-                <div className="hero rounded-box border border-primary/20 bg-gradient-to-r from-primary/20 via-base-200 to-secondary/20 p-2">
-                    <div className="hero-content text-center">
-                        <div className="max-w-2xl">
-                            <h2 className="text-3xl font-black sm:text-4xl">{t('home.cta.title')}</h2>
-                            <p className="py-4 text-base-content/80">
-                                {t('home.cta.description')}
-                            </p>
-                            <div className="join join-vertical gap-2 sm:join-horizontal">
-                                <a href={VOICEY_INVITE_URL} target="_blank" rel="noreferrer" className="btn join-item btn-primary">{t('home.cta.addBot')}</a>
-                                <Link to={localizedPath('/docs')} className="btn join-item btn-outline">
-                                    {t('home.cta.docs')}
-                                </Link>
-                            </div>
-                        </div>
-                    </div>
+            {/*
+              * These three questions are also declared as a FAQPage in the
+              * page's JSON-LD, so they are real headings with real answers
+              * rather than styled divs.
+              */}
+            <section className="page-column grid gap-10 py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.9fr)]">
+                <h2 className="display text-[clamp(28px,3vw,40px)]">{t('home.setup.faq.title')}</h2>
+                <div className="flex flex-col gap-3">
+                    <DocsCollapse name="faq-voicey" title={t('home.setup.faq.q1')} defaultOpen>
+                        <p>{t('home.setup.faq.a1')}</p>
+                    </DocsCollapse>
+                    <DocsCollapse name="faq-voicey" title={t('home.setup.faq.q2')}>
+                        <p>{t('home.setup.faq.a2')}</p>
+                    </DocsCollapse>
+                    <DocsCollapse name="faq-voicey" title={t('home.setup.faq.q3')}>
+                        <p>{t('home.setup.faq.a3')}</p>
+                    </DocsCollapse>
                 </div>
             </section>
-        </div>
+
+            <section className="page-column pb-24 pt-12">
+                <div className="grid items-center gap-10 rounded-[28px] border border-cta-line bg-cta px-6 py-10 sm:p-12 md:grid-cols-[minmax(0,1fr)_minmax(0,340px)]">
+                    <div className="flex min-w-0 flex-col gap-4.5">
+                        <h2 className="display text-[clamp(32px,3.8vw,52px)] leading-[1.05]">{t('home.cta.title')}</h2>
+                        <p className="max-w-[560px] text-lg text-cta-body">{t('home.cta.description')}</p>
+                        <div className="flex flex-wrap gap-3 pt-1.5">
+                            <ActionLink href={VOICEY_INVITE_URL}>{t('nav.addBot')}</ActionLink>
+                            <ActionLink to={localizedPath('/docs')} variant="outline-cta">{t('home.cta.docs')}</ActionLink>
+                        </div>
+                    </div>
+                    <img
+                        src={logoSansFond}
+                        alt={t('home.hero.logoAlt')}
+                        width={640}
+                        height={640}
+                        loading="lazy"
+                        decoding="async"
+                        className="mx-auto w-full max-w-[340px] object-contain"
+                    />
+                </div>
+            </section>
+        </>
     )
 }
 

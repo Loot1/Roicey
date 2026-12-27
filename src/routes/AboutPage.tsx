@@ -1,167 +1,168 @@
-﻿import { NavLink } from 'react-router'
+import type { ReactNode } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
-import { ShieldCheckIcon, SpeakerWaveIcon, ExclamationTriangleIcon } from '@heroicons/react/24/outline'
-import { VOICEY_HELP_DISCORD_URL } from '../config/externalLinks'
+import { ArrowDownIcon, ExclamationTriangleIcon, FaceFrownIcon, FaceSmileIcon, ShieldCheckIcon, SpeakerWaveIcon } from '@heroicons/react/24/outline'
+import { ActionLink, CtaPanel, IconTile, PageBadge } from '../components/ui'
+import { ROICEY_GITHUB_URL, VOICEY_HELP_DISCORD_URL } from '../config/externalLinks'
 import { useLocalizedPath } from '../hooks/useLocale'
 import { seoMeta } from '../config/seoMeta'
 
-const PRINCIPLES_ICONS = [ExclamationTriangleIcon, ShieldCheckIcon, SpeakerWaveIcon]
+const SECTION_TITLE_CLASS_NAME = 'display text-[clamp(32px,3.6vw,48px)]'
+
+type RoadmapStep = {
+    title: string
+    period: string
+    content: ReactNode
+    /** The line only links a step to the next: its colour fades as the steps get further away. */
+    lineClassName: string
+    numberClassName: string
+    cardClassName: string
+    periodClassName: string
+}
 
 export function AboutPage() {
     const { t } = useTranslation()
     const localizedPath = useLocalizedPath()
 
     const principles = [
-        { title: t('about.principle0Title'), text: t('about.principle0Text'), icon: PRINCIPLES_ICONS[0] },
-        { title: t('about.principle1Title'), text: t('about.principle1Text'), icon: PRINCIPLES_ICONS[1] },
-        { title: t('about.principle2Title'), text: t('about.principle2Text'), icon: PRINCIPLES_ICONS[2] },
-    ]
+        { title: t('about.principle0Title'), text: t('about.principle0Text'), Icon: ExclamationTriangleIcon, tone: 'coral' },
+        { title: t('about.principle1Title'), text: t('about.principle1Text'), Icon: ShieldCheckIcon, tone: 'sky' },
+        { title: t('about.principle2Title'), text: t('about.principle2Text'), Icon: SpeakerWaveIcon, tone: 'coral' },
+    ] as const
 
-    const roadmapSteps = [
-        { title: t('about.roadmap0Title'), period: t('about.roadmap0Period'), text: t('about.roadmap0Text') },
-        { title: t('about.roadmap1Title'), period: t('about.roadmap1Period'), text: t('about.roadmap1Text') },
-        { title: t('about.roadmap2Title'), period: t('about.roadmap2Period'), text: t('about.roadmap2Text') },
+    const roadmapSteps: RoadmapStep[] = [
+        {
+            title: t('about.roadmap0Title'),
+            period: t('about.roadmap0Period'),
+            content: <p className="text-body">{t('about.roadmap0Text')}</p>,
+            lineClassName: 'bg-primary',
+            numberClassName: 'bg-primary text-primary-content',
+            cardClassName: 'border-cta-line',
+            periodClassName: 'bg-live-tint text-live',
+        },
+        {
+            title: t('about.roadmap1Title'),
+            period: t('about.roadmap1Period'),
+            content: <p className="text-body">{t('about.roadmap1Text')}</p>,
+            lineClassName: 'bg-edge',
+            numberClassName: 'border-2 border-sky bg-pill text-sky',
+            cardClassName: 'border-line',
+            periodClassName: 'bg-sky-tint text-sky',
+        },
+        {
+            title: t('about.roadmap2Title'),
+            period: t('about.roadmap2Period'),
+            content: (
+                <ul className="flex flex-col gap-2 text-[15px] text-soft">
+                    {[t('about.roadmap2Item0'), t('about.roadmap2Item1'), t('about.roadmap2Item2')].map((item) => (
+                        <li key={item} className="flex gap-2.5"><span aria-hidden="true" className="text-sky">→</span>{item}</li>
+                    ))}
+                </ul>
+            ),
+            lineClassName: 'bg-line',
+            numberClassName: 'border-2 border-edge bg-pill text-muted',
+            cardClassName: 'border-line',
+            periodClassName: 'bg-chip text-muted',
+        },
     ]
 
     return (
-        <div className="relative isolate min-h-screen overflow-hidden bg-base-100">
-            <div className="pointer-events-none absolute inset-0 -z-10">
-                <div className="absolute -left-28 top-0 h-80 w-80 rounded-full bg-primary/18 blur-3xl" />
-                <div className="absolute right-0 top-32 h-80 w-80 rounded-full bg-secondary/14 blur-3xl" />
-                <div className="absolute bottom-20 left-1/3 h-64 w-64 rounded-full bg-accent/12 blur-3xl" />
-            </div>
+        <>
+            <section className="page-column grid items-center gap-14 pb-20 pt-14 lg:grid-cols-2 lg:pt-22">
+                <div className="flex min-w-0 flex-col gap-6.5">
+                    <PageBadge tag={t('nav.about')}>{t('about.badge')}</PageBadge>
+                    <h1 className="display text-[clamp(40px,5vw,64px)] leading-[1.03] tracking-[-0.035em]">
+                        <Trans i18nKey="about.title" components={{ accent: <span className="text-coral" /> }} />
+                    </h1>
+                    <p className="max-w-[560px] text-lg leading-[1.65] text-body">{t('about.description')}</p>
+                    <div className="flex flex-wrap gap-3">
+                        <ActionLink to={localizedPath('/docs/recording')}>{t('about.ctaRecord')}</ActionLink>
+                        <ActionLink to={localizedPath('/guidelines')} variant="outline">{t('about.ctaGuidelines')}</ActionLink>
+                    </div>
+                </div>
 
-            <section>
-                <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 pt-12 pb-6 lg:pb-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(320px,0.95fr)] lg:px-10">
-                    <div className="space-y-7">
-                        <div className="badge badge-primary badge-outline badge-lg">{t('about.badge')}</div>
-
-                        <div className="max-w-3xl space-y-5">
-                            <h1 className="text-4xl font-black leading-tight sm:text-5xl lg:text-6xl">
-                                {t('about.title')}
-                            </h1>
-                            <p className="max-w-2xl text-base leading-8 text-base-content/75 sm:text-lg">
-                                {t('about.description')}
+                <div className="flex min-w-0 flex-col gap-4">
+                    <figure className="flex flex-col gap-3.5 rounded-[20px] border border-dashed border-edge bg-inset p-6.5 text-muted">
+                        <div className="flex items-center justify-between gap-3 text-xs">
+                            <p className="eyebrow">{t('about.beforeLabel')}</p>
+                            <p className="rounded-full bg-chip px-2.5 py-0.5 font-bold">{t('about.beforeSublabel')}</p>
+                        </div>
+                        <blockquote className="font-display text-2xl font-semibold leading-tight">{t('about.beforeQuote')}</blockquote>
+                        <figcaption className="flex items-center gap-2.5 text-sm">
+                            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-line"><FaceFrownIcon className="h-4 w-4" strokeWidth={2} aria-hidden="true" /></span>
+                            {t('about.beforeAuthor')}
+                        </figcaption>
+                    </figure>
+                    <div aria-hidden="true" className="relative -my-7.5 flex h-11 w-11 items-center justify-center self-center rounded-full border border-line bg-pill text-sky">
+                        <ArrowDownIcon className="h-[18px] w-[18px]" strokeWidth={2.2} />
+                    </div>
+                    <figure className="flex flex-col gap-3.5 rounded-[20px] border border-cta-line bg-surface p-6.5 shadow-[0_30px_80px_rgba(0,0,0,0.25)]">
+                        <div className="flex items-center justify-between gap-3 text-xs">
+                            <p className="eyebrow text-coral">{t('about.afterLabel')}</p>
+                            <p className="flex items-center gap-1.5 rounded-full bg-live-tint px-2.5 py-0.5 font-bold text-live">
+                                <span aria-hidden="true" className="h-[7px] w-[7px] rounded-full bg-[#FF5C5C]"></span>
+                                {t('about.afterSublabel')}
                             </p>
                         </div>
-
-                        <div className="flex flex-wrap gap-3">
-                            <NavLink to={localizedPath('/docs/recording')} className="btn btn-primary">
-                                {t('about.ctaRecord')}
-                            </NavLink>
-                            <NavLink to={localizedPath('/guidelines')} className="btn btn-outline btn-secondary">
-                                {t('about.ctaGuidelines')}
-                            </NavLink>
-                        </div>
-
-                    </div>
-
-                    <figure className="diff aspect-[4/3] min-h-[20rem] overflow-hidden lg:min-h-[24rem]" tabIndex={0}>
-                        <div className="diff-item-1" role="img" aria-label={`${t('about.diffLeftLabel')} - ${t('about.diffLeftSublabel')}`}>
-                            <div className="flex h-full flex-col justify-between bg-base-100 p-6 text-base-content sm:p-8">
-                                <div className="flex items-center justify-between text-xs font-black uppercase tracking-[0.24em] text-base-content/45">
-                                    <span>{t('about.diffLeftLabel')}</span>
-                                    <span>{t('about.diffLeftSublabel')}</span>
-                                </div>
-
-                                <div className="flex flex-1 items-start pt-10">
-                                    <div className="mx-auto flex h-full max-w-lg flex-col justify-between gap-4">
-                                        <blockquote className="text-2xl font-black italic leading-tight text-base-content sm:text-3xl lg:text-[2.5rem]">
-                                            <Trans
-                                                i18nKey="about.diffLeftQuote"
-                                                components={{ error: <span className="text-error" /> }}
-                                            />
-                                        </blockquote>
-                                        <p className="text-right text-xs font-black uppercase tracking-[0.2em] text-base-content/50">
-                                            {t('about.diffLeftAuthor')}
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="diff-item-2 after:bg-secondary" role="img" aria-label={`${t('about.diffRightLabel')} - ${t('about.diffRightSublabel')}`}>
-                            <div className="flex h-full flex-col justify-between bg-base-100 p-6 text-base-content sm:p-8">
-                                <div className="flex items-center justify-between text-xs font-black uppercase tracking-[0.24em] text-base-content/45">
-                                    <span>{t('about.diffRightLabel')}</span>
-                                    <span>{t('about.diffRightSublabel')}</span>
-                                </div>
-
-                                <div className="flex flex-1 items-start pt-10">
-                                    <div className="mx-auto flex h-full max-w-lg flex-col justify-between gap-4">
-                                        <blockquote className="text-2xl font-black italic leading-tight text-base-content sm:text-3xl lg:text-[2.5rem]">
-                                            <Trans
-                                                i18nKey="about.diffRightQuote"
-                                                components={{ primary: <span className="text-primary" /> }}
-                                            />
-                                        </blockquote>
-                                        <p className="text-right text-xs font-black uppercase tracking-[0.2em] text-base-content/50">
-                                            {t('about.diffRightAuthor')}
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="diff-resizer"></div>
+                        <blockquote className="font-display text-2xl font-semibold leading-tight">{t('about.afterQuote')}</blockquote>
+                        <figcaption className="flex items-center gap-2.5 text-sm text-soft">
+                            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-coral-tint text-coral"><FaceSmileIcon className="h-4 w-4" strokeWidth={2} aria-hidden="true" /></span>
+                            {t('about.afterAuthor')}
+                        </figcaption>
                     </figure>
                 </div>
             </section>
 
-            <section className="mx-auto max-w-7xl px-6 pt-6 pb-8 lg:px-10">
-                <div className="mb-8 max-w-2xl">
-                    <div className="badge badge-secondary badge-soft">{t('about.principlesBadge')}</div>
-                    <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">{t('about.principlesTitle')}</h2>
-                </div>
-
-                <div className="grid gap-5 md:grid-cols-3">
-                    {principles.map((item) => {
-                        const Icon = item.icon
-
-                        return (
-                            <article key={item.title} className="card border border-base-300 bg-base-100 shadow-xl transition hover:-translate-y-1 hover:shadow-2xl">
-                                <div className="card-body">
-                                    <Icon className="h-8 w-8 text-secondary" />
-                                    <h3 className="card-title text-lg">{item.title}</h3>
-                                    <p className="text-base-content/72">{item.text}</p>
-                                </div>
+            <section className="border-t border-rule bg-band">
+                <div className="page-column flex flex-col gap-11 py-18 lg:py-24">
+                    <div className="flex max-w-[640px] flex-col gap-3">
+                        <p className="eyebrow text-sm text-sky">{t('about.principlesBadge')}</p>
+                        <h2 className={SECTION_TITLE_CLASS_NAME}>{t('about.principlesTitle')}</h2>
+                    </div>
+                    <div className="grid gap-5 md:grid-cols-3">
+                        {principles.map(({ title, text, Icon, tone }) => (
+                            <article key={title} className="flex flex-col gap-3.5 rounded-[20px] border border-line bg-surface p-6 lg:p-8">
+                                <IconTile Icon={Icon} tone={tone} />
+                                <h3 className="text-[21px] font-bold leading-[1.3]">{title}</h3>
+                                <p className="text-body">{text}</p>
                             </article>
-                        )
-                    })}
+                        ))}
+                    </div>
                 </div>
             </section>
 
-            <section className="mx-auto max-w-7xl px-6 py-10 lg:px-10">
-                <div className="mb-10 max-w-3xl">
-                    <div className="badge badge-secondary badge-soft">{t('about.roadmapBadge')}</div>
-                    <h2 className="mt-4 text-3xl font-black sm:text-4xl">{t('about.roadmapTitle')}</h2>
+            <section className="page-column flex flex-col gap-12 pb-24 pt-18 lg:pt-24">
+                <div className="flex max-w-[680px] flex-col gap-3">
+                    <p className="eyebrow text-sm text-coral">{t('about.roadmapBadge')}</p>
+                    <h2 className={SECTION_TITLE_CLASS_NAME}>{t('about.roadmapTitle')}</h2>
                 </div>
-
-                <ul className="timeline timeline-snap-icon max-md:timeline-compact timeline-vertical">
+                <ol className="grid gap-8 md:grid-cols-3 md:gap-5">
                     {roadmapSteps.map((step, index) => (
-                        <li key={step.title}>
-                            {index > 0 ? <hr className="bg-base-300" /> : null}
-                            <div className="timeline-middle">
-                                <div className="flex h-10 w-10 items-center justify-center rounded-full border border-primary/20 bg-primary/10 text-sm font-black text-primary">
-                                    {index + 1}
-                                </div>
+                        <li key={step.title} className="flex min-w-0 flex-col gap-4.5">
+                            <div aria-hidden="true" className="flex items-center gap-3">
+                                <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-extrabold ${step.numberClassName}`}>{index + 1}</span>
+                                <span className={`h-0.5 flex-1 ${step.lineClassName}`}></span>
                             </div>
-                            <div className={`mb-10 rounded-[1.5rem] border border-base-300/70 bg-base-100 p-6 shadow-md ${index % 2 === 0 ? 'timeline-start md:text-end' : 'timeline-end'}`}>
-                                <p className="text-xs font-black uppercase tracking-[0.22em] text-base-content/45">{step.period}</p>
-                                <h3 className="mt-3 text-2xl font-black">{step.title}</h3>
-                                <p className="mt-3 text-sm leading-7 text-base-content/72 sm:text-base">{step.text}</p>
-                                {index === roadmapSteps.length - 1 ? (
-                                    <div className="mt-5">
-                                        <a href={VOICEY_HELP_DISCORD_URL} target="_blank" rel="noreferrer" className="btn btn-primary btn-sm">
-                                            {t('about.roadmapJoinDiscord')}
-                                        </a>
-                                    </div>
-                                ) : null}
+                            <div className={`flex flex-1 flex-col gap-2.5 rounded-[18px] border bg-surface p-6.5 ${step.cardClassName}`}>
+                                <p className={`self-start rounded-full px-2.5 py-0.5 text-xs font-bold ${step.periodClassName}`}>{step.period}</p>
+                                <h3 className="text-[21px] font-bold">{step.title}</h3>
+                                {step.content}
                             </div>
-                            {index < roadmapSteps.length - 1 ? <hr className="bg-base-300" /> : null}
                         </li>
                     ))}
-                </ul>
+                </ol>
             </section>
-        </div>
+
+            <CtaPanel
+                title={t('about.cta.title')}
+                description={t('about.cta.description')}
+                actions={
+                    <>
+                        <ActionLink href={VOICEY_HELP_DISCORD_URL}>{t('home.hero.joinDiscord')}</ActionLink>
+                        <ActionLink href={ROICEY_GITHUB_URL} variant="outline-cta">{t('about.cta.github')}</ActionLink>
+                    </>
+                }
+            />
+        </>
     )
 }
 

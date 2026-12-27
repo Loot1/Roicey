@@ -1,4 +1,4 @@
-import { Cog6ToothIcon, CommandLineIcon, QuestionMarkCircleIcon, ShieldCheckIcon, SpeakerWaveIcon } from '@heroicons/react/24/outline'
+import { AdjustmentsHorizontalIcon, BoltIcon, CommandLineIcon, MicrophoneIcon, QuestionMarkCircleIcon, ShieldCheckIcon, SpeakerWaveIcon } from '@heroicons/react/24/outline'
 
 type SidebarNavigationItem = {
     id: string
@@ -49,7 +49,7 @@ export const DOCS_SIDEBAR_NAVIGATION = [
         id: 'getting-started',
         title: 'docs.layout.nav.gettingStarted',
         href: '/docs',
-        icon: CommandLineIcon,
+        icon: BoltIcon,
     },
     {
         id: 'commands',
@@ -61,7 +61,7 @@ export const DOCS_SIDEBAR_NAVIGATION = [
         id: 'settings',
         title: 'docs.layout.nav.settings',
         href: '/docs/settings',
-        icon: Cog6ToothIcon,
+        icon: AdjustmentsHorizontalIcon,
     },
     {
         id: 'moderation',
@@ -73,7 +73,7 @@ export const DOCS_SIDEBAR_NAVIGATION = [
         id: 'recording',
         title: 'docs.layout.nav.recording',
         href: '/docs/recording',
-        icon: SpeakerWaveIcon,
+        icon: MicrophoneIcon,
     },
     {
         id: 'faq',
