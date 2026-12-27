@@ -14,8 +14,8 @@ export function DashboardStateCard({
     const toneClassName = tone === 'muted'
         ? 'border border-base-300 bg-base-200/40'
         : tone === 'dashed'
-            ? 'border border-dashed border-base-300 bg-base-100'
-            : 'border border-base-300 bg-base-100'
+            ? 'border border-dashed border-line bg-surface'
+            : 'border border-line bg-surface'
 
     return (
         <div className={['rounded-[1.5rem] p-8 shadow-sm', toneClassName, className].filter(Boolean).join(' ')}>

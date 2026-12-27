@@ -8,12 +8,10 @@ type DocsCardProps = {
 
 export function DocsCard({ title, description, children }: DocsCardProps) {
     return (
-        <div className="card border border-base-300 bg-base-200/50">
-            <div className="card-body">
-                <h3 className="card-title text-lg">{title}</h3>
-                {description ? <p className="text-sm">{description}</p> : null}
-                {children}
-            </div>
+        <div className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-5.5 text-[15px] text-body">
+            <h3 className="text-lg font-bold text-base-content">{title}</h3>
+            {description ? <p>{description}</p> : null}
+            {children}
         </div>
     )
 }

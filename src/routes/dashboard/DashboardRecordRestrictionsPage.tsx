@@ -90,7 +90,7 @@ function RecordRestrictionsSkeleton() {
             <div className="space-y-4 px-6 py-4 lg:px-8">
                 <span className="sr-only">{t('dashboard.restrictions.loading')}</span>
                 {Array.from({ length: 3 }, (_, index) => (
-                    <div key={index} aria-hidden="true" className="flex items-start gap-4 rounded-[1.5rem] border border-base-300 bg-base-100 p-5 shadow-sm">
+                    <div key={index} aria-hidden="true" className="flex items-start gap-4 rounded-[1.5rem] border border-line bg-surface p-5 shadow-sm">
                         <div className="skeleton h-14 w-14 shrink-0 rounded-full" />
                         <div className="min-w-0 flex-1 space-y-3">
                             <div className="skeleton h-6 w-64 max-w-full" />
@@ -169,9 +169,9 @@ function RecordRestrictionsView({ restrictions, loadFailed }: RestrictionsData) 
                 actions={<ButtonOne label={t('dashboard.restrictions.refreshButton')} variant="outline" Icon={ArrowPathIcon} onClick={() => { void revalidator.revalidate() }} loading={isRefreshing} disabled={!selectedGuildId} />}
                 bottom={(
                     <div className="space-y-3">
-                        <div className="text-sm text-base-content/60">{filteredSummaryLabel}</div>
-                        <label className="flex items-center gap-3 rounded-[1.25rem] border border-base-300 bg-base-100 px-4 py-3 shadow-sm">
-                            <MagnifyingGlassIcon className="h-5 w-5 text-base-content/45" />
+                        <div className="text-sm text-muted">{filteredSummaryLabel}</div>
+                        <label className="flex items-center gap-3 rounded-[1.25rem] border border-line bg-surface px-4 py-3 shadow-sm">
+                            <MagnifyingGlassIcon className="h-5 w-5 text-muted" />
                             <input
                                 type="text"
                                 inputMode="numeric"
@@ -184,7 +184,7 @@ function RecordRestrictionsView({ restrictions, loadFailed }: RestrictionsData) 
                                 <button
                                     type="button"
                                     onClick={() => setSearchUserId('')}
-                                    className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-base-300 text-base-content/55 transition hover:border-base-content/25 hover:text-base-content"
+                                    className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-base-300 text-muted transition hover:border-base-content/25 hover:text-base-content"
                                     aria-label={t('dashboard.restrictions.clearSearch')}
                                 >
                                     <XMarkIcon className="h-4 w-4" />
@@ -199,21 +199,21 @@ function RecordRestrictionsView({ restrictions, loadFailed }: RestrictionsData) 
 
             <div className="px-6 py-4 lg:px-8">
                 {isRefreshing ? (
-                    <DashboardStateCard className="p-6 text-base-content/70">
-                        <div className="flex items-center gap-3 text-base-content/70"><ArrowPathIcon className="h-5 w-5 animate-spin text-primary" /><span>{t('dashboard.restrictions.loading')}</span></div>
+                    <DashboardStateCard className="p-6 text-body">
+                        <div className="flex items-center gap-3 text-body"><ArrowPathIcon className="h-5 w-5 animate-spin text-primary" /><span>{t('dashboard.restrictions.loading')}</span></div>
                     </DashboardStateCard>
                 ) : restrictions.length === 0 ? (
-                    <DashboardStateCard tone="dashed" className="text-base-content/70">{t('dashboard.restrictions.empty')}</DashboardStateCard>
+                    <DashboardStateCard tone="dashed" className="text-body">{t('dashboard.restrictions.empty')}</DashboardStateCard>
                 ) : filteredRestrictions.length === 0 ? (
-                    <DashboardStateCard tone="dashed" className="text-base-content/70">{t('dashboard.restrictions.noResults')}</DashboardStateCard>
+                    <DashboardStateCard tone="dashed" className="text-body">{t('dashboard.restrictions.noResults')}</DashboardStateCard>
                 ) : (
                     <div className="space-y-4">
                         {filteredRestrictions.map((restriction) => (
-                            <article key={restriction.id} className="rounded-[1.5rem] border border-base-300 bg-base-100 p-5 shadow-sm">
+                            <article key={restriction.id} className="rounded-[1.5rem] border border-line bg-surface p-5 shadow-sm">
                                 <div className="flex flex-wrap items-start justify-between gap-4">
                                     <div className="flex min-w-0 items-start gap-4">
                                         <div className="avatar">
-                                            <div className="h-14 w-14 rounded-full border border-base-300 bg-base-200 text-base-content/60 shadow-sm">
+                                            <div className="h-14 w-14 rounded-full border border-base-300 bg-base-200 text-muted shadow-sm">
                                                 {restriction.userAvatarUrl ? (
                                                     <img src={restriction.userAvatarUrl} alt={t('dashboard.avatarAlt', { name: restriction.userName ?? restriction.userId })} loading="lazy" crossOrigin="anonymous" />
                                                 ) : (
@@ -227,10 +227,10 @@ function RecordRestrictionsView({ restrictions, loadFailed }: RestrictionsData) 
                                         <div className="min-w-0 space-y-3">
                                             <div>
                                                 <div className="flex flex-wrap items-center gap-2">
-                                                    <h2 className="text-xl font-black tracking-tight">{restriction.userName ?? restriction.userId} <span className="text-base-content/45">({restriction.userId})</span></h2>
+                                                    <h2 className="text-xl font-black tracking-tight">{restriction.userName ?? restriction.userId} <span className="text-muted">({restriction.userId})</span></h2>
                                                     {searchUserId ? <span className="rounded-full border border-primary/20 bg-primary/8 px-3 py-1 text-[11px] font-black uppercase tracking-[0.16em] text-primary">{t('dashboard.restrictions.matchBadge')}</span> : null}
                                                 </div>
-                                                <p className="mt-1 text-sm text-base-content/60">{t('dashboard.restrictions.addedBy', { executor: restriction.executorName ?? restriction.executorId, executorId: restriction.executorId, date: formatDateTime(restriction.createdAt), reason: restriction.reason ?? t('dashboard.restrictions.noReason') })}</p>
+                                                <p className="mt-1 text-sm text-muted">{t('dashboard.restrictions.addedBy', { executor: restriction.executorName ?? restriction.executorId, executorId: restriction.executorId, date: formatDateTime(restriction.createdAt), reason: restriction.reason ?? t('dashboard.restrictions.noReason') })}</p>
                                             </div>
                                         </div>
                                     </div>

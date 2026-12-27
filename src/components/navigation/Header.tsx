@@ -1,14 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { Bars3Icon, MoonIcon, SunIcon, UserCircleIcon } from '@heroicons/react/24/outline'
+import { Bars3Icon, MoonIcon, SunIcon } from '@heroicons/react/24/outline'
 import logoSansFond from '../../assets/images/voicey-logo-96.webp'
 import { getDiscordSession, logoutDiscord, onAuthChanged, startDiscordLogin } from '../../api/discordAuth'
-import { HEADER_NAVIGATION } from '../../config'
+import { HEADER_NAVIGATION, VOICEY_INVITE_URL, type HeaderNavigationItem } from '../../config'
 import type { DiscordUser } from '../../types'
 import { useTheme } from '../../hooks/useTheme'
 import { useLocale, useLocalizedPath, storeLocale } from '../../hooks/useLocale'
 import { publicPath, type Locale } from '../../config/seoRoutes'
+
+const MENU_CLASS_NAME = 'dropdown-content z-50 mt-3 rounded-box border border-line bg-surface p-2 shadow-xl'
 
 export function Header() {
     const location = useLocation()
@@ -81,13 +83,7 @@ export function Header() {
     const [loadingUser, setLoadingUser] = useState(true)
     const currentPath = `${location.pathname}${location.search}`
 
-    const isActive = (path: string, exact = false) => {
-        if (exact) {
-            return basePath === path
-        }
-
-        return basePath === path || basePath.startsWith(`${path}/`)
-    }
+    const isActive = (item: HeaderNavigationItem) => basePath === item.href || (!item.exact && basePath.startsWith(`${item.href}/`))
 
     useEffect(() => {
         let ignore = false
@@ -134,162 +130,161 @@ export function Header() {
     const handleLogoutClick = () => void handleLogout().catch(console.error)
 
     return (
-        <header ref={headerRef} className="navbar bg-base-100 shadow-md border-base-200/50">
-            <div className="navbar-start">
-                <details className="dropdown lg:hidden">
-                    <summary className="btn btn-ghost" aria-label={t('nav.openMenuAria')}>
-                        <Bars3Icon className="h-5 w-5" aria-hidden="true" />
-                    </summary>
-                    <nav
-                        aria-label={t('nav.mainMenuAria')}
-                        className="dropdown-content bg-base-100 rounded-box z-50 mt-3 w-52 p-2 shadow-lg border border-base-200"
-                    >
-                        <ul className="menu menu-sm w-full p-0">
-                            {HEADER_NAVIGATION.map((item) => (
-                                <li key={item.href}>
-                                    <Link
-                                        to={localizedPath(item.href)}
-                                        aria-current={isActive(item.href, item.exact) ? 'page' : undefined}
-                                        className={isActive(item.href, item.exact) ? 'active font-semibold' : ''}
-                                    >
-                                        {t(item.label)}
-                                    </Link>
-                                </li>
-                            ))}
-                            {!user && !loadingUser ? (
-                                <li className="sm:hidden">
-                                    <button type="button" onClick={handleLoginClick}>
-                                        {t('nav.login')}
-                                    </button>
-                                </li>
-                            ) : null}
-                            {user ? (
-                                <>
-                                    <li className="menu-title px-2 py-1 sm:hidden">
-                                        <span>{user.global_name ?? user.username}</span>
+        <header ref={headerRef} className="border-b border-rule">
+            <div className="page-column flex items-center justify-between gap-3 py-4.5 sm:gap-4">
+                <div className="flex items-center gap-1">
+                    <details className="dropdown xl:hidden">
+                        <summary className="btn btn-ghost btn-square" aria-label={t('nav.openMenuAria')}>
+                            <Bars3Icon className="h-6 w-6" aria-hidden="true" />
+                        </summary>
+                        <nav aria-label={t('nav.mainMenuAria')} className={`${MENU_CLASS_NAME} w-64`}>
+                            <ul className="menu w-full p-0 text-[15px]">
+                                {HEADER_NAVIGATION.map((item) => (
+                                    <li key={item.label}>
+                                        <Link
+                                            to={localizedPath(item.href)}
+                                            aria-current={isActive(item) ? 'page' : undefined}
+                                            className={`min-h-11 content-center ${isActive(item) ? 'bg-pill font-semibold text-coral' : ''}`}
+                                        >
+                                            {t(item.label)}
+                                        </Link>
                                     </li>
-                                    <li className="sm:hidden"><Link to="/dashboard">{t('nav.dashboard')}</Link></li>
+                                ))}
+                                {!user && !loadingUser ? (
                                     <li className="sm:hidden">
-                                        <button type="button" onClick={handleLogoutClick}>{t('nav.logout')}</button>
+                                        <button type="button" className="min-h-11" onClick={handleLoginClick}>
+                                            {t('nav.login')}
+                                        </button>
                                     </li>
-                                </>
-                            ) : null}
-                        </ul>
-                    </nav>
-                </details>
-                <Link to={localizedPath('/')} className="btn btn-ghost text-lg font-black">
-                    <img
-                        src={logoSansFond}
-                        alt=""
-                        width={32}
-                        height={32}
-                        className="h-8 w-8 rounded-lg object-cover"
-                    />
-                    Voicey
-                </Link>
-            </div>
-            <nav aria-label={t('nav.mainMenuAria')} className="navbar-center hidden lg:flex">
-                <ul className="menu menu-horizontal px-1 gap-2">
-                    {HEADER_NAVIGATION.map((item) => (
-                        <li key={item.href}>
-                            <Link
-                                to={localizedPath(item.href)}
-                                aria-current={isActive(item.href, item.exact) ? 'page' : undefined}
-                                className={`rounded-lg transition-all ${
-                                    isActive(item.href, item.exact)
-                                        ? 'bg-primary/20 text-primary font-semibold'
-                                        : 'hover:bg-base-200'
-                                }`}
-                            >
-                                {t(item.label)}
-                            </Link>
-                        </li>
-                    ))}
-                </ul>
-            </nav>
-            <div className="navbar-end gap-2">
-                <details ref={langDropdownRef} className="dropdown dropdown-end">
-                    <summary
-                        className="btn btn-ghost btn-circle text-xs font-bold"
-                        aria-label={t('nav.changeLanguageAria')}
-                        title={t('nav.changeLanguageAria')}
-                    >
-                        {currentCode}
-                    </summary>
-                    <ul className="dropdown-content menu menu-sm bg-base-100 rounded-box z-50 mt-3 w-40 p-2 shadow-lg border border-base-200">
-                        {languages.map((lang) => (
-                            <li key={lang.code}>
-                                <button
-                                    type="button"
-                                    lang={lang.code}
-                                    onClick={() => handleChangeLang(lang.code)}
-                                    aria-current={currentLang === lang.code ? true : undefined}
-                                    className={currentLang === lang.code ? 'active font-semibold' : ''}
+                                ) : null}
+                                {user ? (
+                                    <>
+                                        <li className="menu-title px-3 py-1 sm:hidden">
+                                            <span>{user.global_name ?? user.username}</span>
+                                        </li>
+                                        <li className="sm:hidden"><Link to="/dashboard" className="min-h-11 content-center">{t('nav.dashboard')}</Link></li>
+                                        <li className="sm:hidden">
+                                            <button type="button" className="min-h-11" onClick={handleLogoutClick}>{t('nav.logout')}</button>
+                                        </li>
+                                    </>
+                                ) : null}
+                                <li className="mt-1 md:hidden">
+                                    <a href={VOICEY_INVITE_URL} target="_blank" rel="noreferrer" className="min-h-11 content-center bg-primary font-semibold text-primary-content">
+                                        {t('nav.addBot')}
+                                    </a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </details>
+                    <Link to={localizedPath('/')} className="flex items-center gap-2.5 rounded-lg transition-colors hover:text-coral">
+                        <img
+                            src={logoSansFond}
+                            alt=""
+                            width={40}
+                            height={40}
+                            className="h-10 w-10 rounded-[10px] object-cover"
+                        />
+                        <span className="display text-[22px]">Voicey</span>
+                    </Link>
+                </div>
+
+                <nav aria-label={t('nav.mainMenuAria')} className="hidden xl:block">
+                    <ul className="flex gap-1 text-[15px] font-medium">
+                        {HEADER_NAVIGATION.map((item) => (
+                            <li key={item.label}>
+                                <Link
+                                    to={localizedPath(item.href)}
+                                    aria-current={isActive(item) ? 'page' : undefined}
+                                    className={`flex min-h-11 items-center rounded-lg px-3.5 transition-colors hover:text-coral ${isActive(item) ? 'bg-pill text-coral' : ''}`}
                                 >
-                                    <span aria-hidden="true">{lang.flag}</span>
-                                    {lang.label}
-                                </button>
+                                    {t(item.label)}
+                                </Link>
                             </li>
                         ))}
                     </ul>
-                </details>
-                <button
-                    type="button"
-                    className="btn btn-ghost btn-circle"
-                    onClick={toggleTheme}
-                    aria-label={t('nav.toggleTheme')}
-                    title={t('nav.toggleTheme')}
-                >
-                    <SunIcon className="theme-icon-sun h-5 w-5" aria-hidden="true" />
-                    <MoonIcon className="theme-icon-moon h-5 w-5" aria-hidden="true" />
-                </button>
-                {/*
-                  * The session answer lands after first paint, so the slot it
-                  * will fill is reserved from the start: without it the whole
-                  * navbar reflows on every single page load.
-                  */}
-                {loadingUser ? (
-                    <div className="skeleton hidden h-8 w-28 sm:block" aria-hidden="true"></div>
-                ) : null}
-                {!user && !loadingUser ? (
+                </nav>
+
+                <div className="flex items-center gap-2">
+                    <details ref={langDropdownRef} className="dropdown dropdown-end">
+                        <summary
+                            className="btn btn-ghost border-edge px-3 text-[13px] text-soft"
+                            aria-label={t('nav.changeLanguageAria')}
+                            title={t('nav.changeLanguageAria')}
+                        >
+                            {currentCode}
+                        </summary>
+                        <ul className={`${MENU_CLASS_NAME} menu w-44`}>
+                            {languages.map((lang) => (
+                                <li key={lang.code}>
+                                    <button
+                                        type="button"
+                                        lang={lang.code}
+                                        onClick={() => handleChangeLang(lang.code)}
+                                        aria-current={currentLang === lang.code ? true : undefined}
+                                        className={`min-h-11 ${currentLang === lang.code ? 'bg-pill font-semibold text-coral' : ''}`}
+                                    >
+                                        <span aria-hidden="true">{lang.flag}</span>
+                                        {lang.label}
+                                    </button>
+                                </li>
+                            ))}
+                        </ul>
+                    </details>
                     <button
                         type="button"
-                        className="btn btn-primary btn-sm hidden gap-2 sm:inline-flex"
-                        onClick={handleLoginClick}
+                        className="btn btn-ghost btn-square text-soft"
+                        onClick={toggleTheme}
+                        aria-label={t('nav.toggleTheme')}
+                        title={t('nav.toggleTheme')}
                     >
-                        <UserCircleIcon className="h-5 w-5" aria-hidden="true" />
-                        {t('nav.login')}
+                        <SunIcon className="theme-icon-sun h-5 w-5" aria-hidden="true" />
+                        <MoonIcon className="theme-icon-moon h-5 w-5" aria-hidden="true" />
                     </button>
-                ) : null}
-                {user ? (
-                    <details className="dropdown dropdown-end hidden sm:block">
-                        <summary
-                            className="btn btn-ghost h-auto min-h-0 rounded-box px-2 py-1.5 md:px-3"
-                            aria-label={t('nav.userMenuAria')}
+                    {/*
+                      * The session answer lands after first paint, so the slot it
+                      * will fill is reserved from the start: without it the whole
+                      * header reflows on every single page load.
+                      */}
+                    {loadingUser ? (
+                        <div className="skeleton hidden h-11 w-28 sm:block" aria-hidden="true"></div>
+                    ) : null}
+                    {!user && !loadingUser ? (
+                        <button
+                            type="button"
+                            className="btn btn-ghost hidden px-4 text-[15px] text-soft sm:inline-flex"
+                            onClick={handleLoginClick}
                         >
-                            <span className="flex items-center gap-2">
+                            {t('nav.login')}
+                        </button>
+                    ) : null}
+                    {user ? (
+                        <details className="dropdown dropdown-end hidden sm:block">
+                            <summary className="btn btn-ghost px-2" aria-label={t('nav.userMenuAria')}>
                                 <img
                                     src={user.avatarUrl}
                                     crossOrigin="anonymous"
                                     alt=""
                                     width={32}
                                     height={32}
-                                    className="h-8 w-8 rounded-full border border-base-300 object-cover"
+                                    className="h-8 w-8 rounded-full border border-line object-cover"
                                 />
-                                <span className="max-w-32 truncate text-sm font-semibold">
+                                <span className="max-w-28 truncate text-sm font-semibold">
                                     {user.global_name ?? user.username}
                                 </span>
-                            </span>
-                        </summary>
-                        <ul className="dropdown-content z-50 menu p-2 shadow-lg bg-base-100 rounded-box w-52 border border-base-200">
-                            <li className="menu-title px-2 py-1">
-                                <span>{user.global_name ?? user.username}</span>
-                            </li>
-                            <li><Link to="/dashboard">{t('nav.dashboard')}</Link></li>
-                            <li><button type="button" onClick={handleLogoutClick}>{t('nav.logout')}</button></li>
-                        </ul>
-                    </details>
-                ) : null}
+                            </summary>
+                            <ul className={`${MENU_CLASS_NAME} menu w-52`}>
+                                <li className="menu-title px-3 py-1">
+                                    <span>{user.global_name ?? user.username}</span>
+                                </li>
+                                <li><Link to="/dashboard" className="min-h-11 content-center">{t('nav.dashboard')}</Link></li>
+                                <li><button type="button" className="min-h-11" onClick={handleLogoutClick}>{t('nav.logout')}</button></li>
+                            </ul>
+                        </details>
+                    ) : null}
+                    <a href={VOICEY_INVITE_URL} target="_blank" rel="noreferrer" className="btn btn-primary hidden px-4.5 text-[15px] md:inline-flex">
+                        {t('nav.addBot')}
+                    </a>
+                </div>
             </div>
         </header>
     )

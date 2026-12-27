@@ -1,65 +1,116 @@
 {
     "home": {
         "hero": {
-            "badge": "Bot Discord Voicey",
-            "title": "Le bot de gestion des salons vocaux conçu pour la modération",
-            "description": "Voicey crée automatiquement les salons vocaux temporaires, les rend simples à piloter avec des boutons et ajoute des fonctionnalités pensées pour la modération vocale.",
-            "addBot": "Ajouter Voicey",
+            "badge": "Salons vocaux temporaires & modération",
+            "title": "Le vocal Discord, <accent>sans le chaos.</accent>",
+            "description": "Voicey crée un salon vocal dès qu'un membre arrive, lui donne un panneau de contrôle à boutons et le supprime quand il est vide. Vos modérateurs, eux, gardent la preuve.",
             "joinDiscord": "Rejoindre le Discord",
-            "infoAlert": "Enregistrements publiés dans Discord, historique des bannissements vocaux et dashboard réservé à la modération : Voicey facilite la modération de vos salons vocaux.",
-            "logoAlt": "Voicey, le bot Discord de salons vocaux temporaires"
+            "logoAlt": "Voicey, le bot Discord de salons vocaux temporaires",
+            "tag": "Bot Discord",
+            "point0": "Configuration en une commande",
+            "point1": "Nettoyage automatique",
+            "point2": "Pensé pour la modération"
         },
         "stats": {
-            "roomsCreatedToday": "Salons créés aujourd'hui",
-            "roomsTotalDesc": "{{value}} au total",
-            "avgCreationTime": "Temps moyen création",
-            "instant": "instantané",
-            "activeServers": "Serveurs actifs",
-            "nonFeaturedDesc": "{{value}} autres hors featured"
+            "roomsCreatedToday": "salons créés aujourd'hui",
+            "activeServers": "serveurs actifs",
+            "aria": "Voicey en chiffres",
+            "roomsTotal": "salons vocaux créés",
+            "creationTime": "pour créer un salon"
         },
         "features": {
-            "title": "Fonctions principales",
-            "subtitle": "Une boîte à outils complète pour gérer des salons vocaux dynamiques sur Discord.",
+            "title": "Une vraie boîte à outils pour vos salons vocaux.",
+            "subtitle": "Vos membres gèrent leur salon eux-mêmes. Vos modérateurs gardent la main.",
             "buttons": {
                 "title": "Contrôles par boutons, menus et modals",
-                "description": "Verouiller, limiter, transférer, expulser et bannir de votre salon sans taper de commande. Gérer votre salon vocal Discord devient très simple!",
-                "badge": "Accessibilité"
+                "description": "Verrouiller, limiter, transférer, expulser ou bannir de son salon sans taper une seule commande.",
+                "link": "Voir toutes les commandes"
             },
             "recording": {
                 "title": "Enregistrement à la demande",
-                "description": "Enregistrement vocal déclenché par vos membres et publié dans le salon de logs de votre serveur Discord pour fournir une preuve exploitable.",
-                "badge": "Modération avancée"
+                "description": "Un membre déclenche /record, l'audio part dans votre salon de logs : une preuve exploitable.",
+                "link": "En savoir plus sur l'enregistrement"
             },
             "bans": {
                 "title": "Historique des bannissements",
-                "description": "Une alerte est envoyée dès qu'un utilisateur est banni d'un salon vocal et un historique est conservé consultable à tout moment.",
-                "badge": "Traçabilité"
+                "description": "Une alerte à chaque bannissement vocal, et un historique consultable à tout moment.",
+                "link": "Découvrir les outils de modération"
+            },
+            "eyebrow": "Fonctionnalités",
+            "cleanup": {
+                "title": "Nettoyage automatique",
+                "description": "Les salons temporaires disparaissent dès qu'ils sont vides. Votre liste de salons reste lisible.",
+                "link": "Configurer les salons temporaires"
+            },
+            "permissions": {
+                "title": "Permissions fines",
+                "description": "Choisissez qui voit les enregistrements et retirez l'accès à /record à un membre précis.",
+                "link": "Configurer les accès"
             }
         },
         "setup": {
-            "title": "Mise en place en 3 étapes",
+            "title": "Prêt en 3 étapes.",
             "step1": "Invite le bot",
-            "step2": "Configure avec /config",
+            "step2": "Configure avec <command>/config</command>",
             "step3": "C'est parti !",
             "faq": {
                 "q1": "Qui peut voir les enregistrements ?",
-                "a1": "Uniquement les modérateurs autorisés dans le serveur, selon la configuration des rôles et des accès aux salons.",
+                "a1": "Uniquement les modérateurs autorisés du serveur, selon la configuration des rôles et l'accès aux salons.",
                 "q2": "Peut-on empêcher un membre d'utiliser /record ?",
-                "a2": "Oui. Les modérateurs peuvent appliquer des restrictions ciblées pour bloquer la demande d'enregistrement à des utilisateurs précis.",
-                "q3": "Les salons vocaux temporaires sont-ils nettoyés automatiquement ?",
-                "a3": "Oui. Dès que le dernier membre quitte, le salon temporaire est retiré pour garder le serveur propre et lisible."
-            }
+                "a2": "Oui, l'accès à la commande peut être retiré à un membre précis.",
+                "q3": "Les salons temporaires sont-ils supprimés automatiquement ?",
+                "a3": "Oui, dès qu'un salon temporaire est vide, Voicey le supprime.",
+                "title": "Questions fréquentes"
+            },
+            "step1Desc": "Un clic sur « Ajouter Voicey », puis choisis ton serveur.",
+            "step2Desc": "Salon générateur, salon de logs, rôles de modération.",
+            "step3Desc": "Tes membres rejoignent le salon générateur, Voicey s'occupe du reste.",
+            "link": "Suivre le démarrage rapide"
         },
         "cta": {
             "title": "Prêt à fluidifier ton vocal Discord ?",
             "description": "Installe Voicey et donne à tes membres des salons vocaux simples à utiliser, avec une vraie boîte à outils de modération.",
-            "addBot": "Ajouter Voicey",
-            "docs": "Documentation"
+            "docs": "Lire la documentation"
         },
-        "dataError": "Impossible de charger les données publiques de Voicey pour le moment."
+        "dataError": "Impossible de charger les données publiques de Voicey pour le moment.",
+        "keys": {
+            "lock": "Verrouiller",
+            "limit": "Limiter",
+            "limitTo": "Limiter à 5",
+            "transfer": "Transférer",
+            "kick": "Expulser",
+            "ban": "Bannir",
+            "record": "Enregistrer"
+        },
+        "preview": {
+            "panelAria": "Aperçu de Voicey dans Discord : le salon temporaire « Salon de Mila », en cours d'enregistrement, avec Mila, Noah et Sacha, et le panneau de contrôle Voicey proposant Verrouiller, Limiter, Transférer, Expulser, Bannir et Enregistrer. Salon créé en moins d'une seconde.",
+            "voiceChannels": "Salons vocaux",
+            "joinToCreate": "Rejoindre pour créer",
+            "channel": "Salon de Mila",
+            "panelTitle": "Panneau de contrôle — Salon de Mila",
+            "panelStatus": "Limite : 5 membres · Statut : ouvert · Propriétaire : Mila",
+            "createdIn": "Salon créé en < 1 s",
+            "logsAria": "Exemple du salon #logs-vocal : un enregistrement de 2 min 14 du Salon de Mila, déclenché par Noah, puis une alerte : Sacha a été banni du Salon de Mila par Mila, troisième bannissement vocal.",
+            "logsChannel": "logs-vocal",
+            "recordingTitle": "Enregistrement — Salon de Mila",
+            "recordingMeta": "Déclenché par @Noah · durée 02:14",
+            "banTitle": "Bannissement vocal",
+            "banText": "@Sacha a été banni de « Salon de Mila » par @Mila.",
+            "banMeta": "3e bannissement vocal · voir l'historique"
+        },
+        "moderation": {
+            "eyebrow": "Modération",
+            "title": "La preuve, au bon endroit.",
+            "description": "Quand un vocal dérape, vos modérateurs n'ont plus à croire sur parole : tout arrive dans Discord.",
+            "point0": "Enregistrements publiés dans votre salon de logs",
+            "point1": "Historique des bannissements vocaux conservé",
+            "point2": "Dashboard réservé à la modération",
+            "point3": "Accès selon les rôles et les permissions des salons",
+            "point4": "Souveraineté des données : vos enregistrements restent sur votre serveur Discord, vous les supprimez quand vous voulez",
+            "link": "En savoir plus sur la modération"
+        }
     },
     "nav": {
-        "home": "Accueil",
         "about": "À propos",
         "docs": "Documentation",
         "demo": "Démo",
@@ -74,72 +125,85 @@
         "changeLanguageAria": "Changer de langue",
         "userMenuAria": "Menu utilisateur",
         "toggleSidebarAria": "Afficher ou masquer le menu latéral",
-        "footerAria": "Liens secondaires"
+        "footerAria": "Liens secondaires",
+        "addBot": "Ajouter Voicey"
     },
     "footer": {
         "tagline": "Gestion automatique de salons vocaux Discord",
         "legal": "Mentions légales",
         "privacy": "Politique de confidentialité",
-        "cookies": "Gérer les cookies"
+        "cookies": "Gérer les cookies",
+        "discord": "Serveur Discord de Voicey",
+        "github": "Code source sur GitHub"
     },
     "cookieBanner": {
-        "aria": "Consentement aux cookies",
-        "title": "Mesure d'audience",
-        "text": "Avec votre accord, nous utilisons Google Analytics pour mesurer la fréquentation du site et l'améliorer. Aucun cookie de mesure n'est déposé si vous refusez, et vous pouvez changer d'avis à tout moment via le lien « Gérer les cookies » en bas de page.",
+        "title": "Vos cookies, votre choix",
+        "text": "Avec votre accord, Google Analytics mesure la fréquentation du site pour nous aider à l'améliorer. Sans accord, aucun cookie de mesure n'est déposé. Vous pouvez changer d'avis à tout moment via « Gérer les cookies », en bas de page.",
         "learnMore": "En savoir plus",
         "deny": "Refuser",
-        "grant": "Accepter"
+        "grant": "Accepter",
+        "close": "Fermer sans changer mon choix",
+        "statusGranted": "Choix actuel : mesure d'audience acceptée",
+        "statusDenied": "Choix actuel : mesure d'audience refusée"
     },
     "about": {
         "badge": "Origine du projet",
-        "title": "Modérer les salons vocaux est un vrai défi.",
-        "description": "Combien de fois les modérateurs ont-ils dû faire confiance à des récits contradictoires ou à des enregistrements bricolés pour prendre une décision ? Combien de fois ont-ils dû se contenter d'un report vocal sans preuve exploitable ? Voicey est né de ce constat : la modération vocale mérite mieux que des solutions de fortune.",
-        "ctaRecord": "Voir le record",
+        "title": "Modérer un vocal, c'est souvent juger <accent>sans preuve.</accent>",
+        "description": "Combien de fois les modérateurs ont-ils dû trancher entre des récits contradictoires, ou se contenter d'un report vocal sans rien d'exploitable ? Voicey est né de ce constat : la modération vocale mérite mieux que des solutions de fortune.",
+        "ctaRecord": "Découvrir l'enregistrement",
         "ctaGuidelines": "Lire la charte",
-        "diffLeftLabel": "Sans Voicey",
-        "diffLeftSublabel": "Report vocal",
-        "diffLeftQuote": "\"Encore un <error>signalement en vocal</error> pour lequel il n'y a aucune preuve.\"",
-        "diffLeftAuthor": "Modérateur fatigué",
-        "diffRightLabel": "Avec Voicey",
-        "diffRightSublabel": "Preuve exploitable",
-        "diffRightQuote": "\"C'est bon, on a la <primary>preuve</primary> pour bannir ce fauteur de troubles grâce à Voicey!\"",
-        "diffRightAuthor": "Modérateur soulagé",
         "principlesBadge": "Fondements",
         "principlesTitle": "Les idées clefs",
         "roadmapBadge": "Roadmap",
         "roadmapTitle": "La construction de Voicey, et la suite",
-        "roadmapJoinDiscord": "Rejoindre le Discord pour aider",
-        "principle0Title": "Un bot Discord né d'un cas concret",
-        "principle0Text": "Voicey a été créé par un développeur qui a lui-même modéré des serveurs Discord et fait face à la difficulté de gérer les incidents vocaux sans preuve exploitable.",
-        "principle1Title": "S'intégrer dans l'écosystème du serveur",
-        "principle1Text": "Les éléments principaux restent dans l'écosystème du serveur : dashboard, règles, historique et accès réservés aux personnes autorisées.",
+        "principle0Title": "Né d'un cas concret",
+        "principle0Text": "Voicey a été créé par un développeur qui a lui-même modéré des serveurs Discord, et s'est heurté aux incidents vocaux sans preuve exploitable.",
+        "principle1Title": "Intégré à l'écosystème du serveur",
+        "principle1Text": "Dashboard, règles, historique et accès restent dans l'écosystème du serveur, réservés aux personnes autorisées.",
         "principle2Title": "Le record directement dans Discord",
-        "principle2Text": "Tout le monde n'a pas la possibilité technique de capturer un salon vocal depuis son PC. Voicey apporte cette capacité au niveau du serveur, sans imposer un setup local aux modérateurs.",
-        "roadmap0Title": "Étape actuelle",
-        "roadmap0Period": "Aujourd'hui",
-        "roadmap0Text": "Voicey est déjà dans sa première étape: enregistrements exploitables, consultation via dashboard, archivage, garde-fous et outils concrets pour traiter un incident vocal.",
+        "principle2Text": "Tout le monde ne peut pas capturer un salon vocal depuis son PC. Voicey le fait au niveau du serveur, sans setup local pour les modérateurs.",
+        "roadmap0Title": "Première étape",
+        "roadmap0Period": "Aujourd'hui · en cours",
+        "roadmap0Text": "Enregistrements exploitables, consultation via le dashboard, archivage, garde-fous et outils concrets pour traiter un incident vocal.",
         "roadmap1Title": "Bêta test et stabilité",
-        "roadmap1Period": "Étape 2",
-        "roadmap1Text": "La prochaine phase consiste à ouvrir davantage les tests pour consolider la stabilité du bot avant une diffusion plus large.",
+        "roadmap1Period": "Étape 2 · à venir",
+        "roadmap1Text": "Ouvrir davantage les tests pour consolider la stabilité du bot avant une diffusion plus large.",
         "roadmap2Title": "Développement continu",
-        "roadmap2Period": "Étape 3",
-        "roadmap2Text": "Pour la suite s'imagine déjà des logs complètes des salons vocaux temporaires, une retranscription écrite des enregistrements et une internationalisation du bot. Voicey reste en développement continu et s'ouvre aux retours des personnes qui veulent aider."
+        "roadmap2Period": "Étape 3 · ensuite",
+        "beforeLabel": "Sans Voicey",
+        "beforeSublabel": "Report vocal",
+        "beforeQuote": "« Encore un signalement en vocal pour lequel il n'y a aucune preuve. »",
+        "beforeAuthor": "Modérateur fatigué",
+        "afterLabel": "Avec Voicey",
+        "afterSublabel": "Preuve exploitable",
+        "afterQuote": "« C'est bon, on a la preuve pour bannir ce fauteur de troubles grâce à Voicey ! »",
+        "afterAuthor": "Modérateur soulagé",
+        "roadmap2Item0": "Logs complets des salons vocaux temporaires",
+        "roadmap2Item1": "Retranscription écrite des enregistrements",
+        "roadmap2Item2": "Internationalisation du bot",
+        "cta": {
+            "title": "Voicey se construit avec vous.",
+            "description": "Le bot est en développement continu et ouvert aux retours. Rejoignez le Discord pour tester, proposer ou aider.",
+            "github": "Voir sur GitHub"
+        }
     },
     "guidelines": {
-        "badge": "Charte d'utilisation",
+        "badge": "Règles d'utilisation du bot",
         "title": "Charte d'utilisation de Voicey",
-        "subtitle": "Cette charte fixe le cadre d'un usage transparent et proportionné avec un bot Discord pensé pour la modération vocale.",
-        "quote": "\"Un grand pouvoir implique de <primary>grandes responsabilités</primary>.\"",
+        "subtitle": "Le cadre d'un usage transparent et proportionné d'un bot Discord pensé pour la modération vocale.",
+        "quote": "Un grand pouvoir implique de <accent>grandes responsabilités.</accent>",
         "transparencyTitle": "Transparence",
-        "transparencyText": "Tout serveur Discord qui utilise Voicey ne doit pas chercher à cacher le fonctionnement des salons vocaux, du dashboard et de l'existence possible d'enregistrements à ses membres.",
+        "transparencyText": "Un serveur qui utilise Voicey ne cache pas à ses membres le fonctionnement des salons vocaux, du dashboard, ni l'existence possible d'enregistrements.",
         "moderationTitle": "Usage à seule fin de modération",
-        "moderationText": "Les outils de Voicey doivent servir le seul objectif de préserver un espace communautaire. Tout usage des fonctionnalités de modération de Voicey n'ayant pas pour sens de documenter un incident ou faciliter une décision est à proscrire.",
+        "moderationText": "Les outils servent un seul objectif : préserver l'espace communautaire. Tout usage qui ne vise pas à documenter un incident ou à faciliter une décision est à proscrire.",
         "accessTitle": "Accès limité au dashboard",
-        "accessText": "Seuls les modérateurs et responsables habilités du serveur doivent pouvoir accéder au dashboard et consulter les éléments sensibles.",
-        "harassmentTitle": "Interdiction de surveillance, discrimination et de harcèlement",
-        "harassmentText": "Voicey ne doit jamais être utilisé pour surveiller des membres, constituer des dossiers personnels ou nourrir un comportement de harcèlement.",
+        "accessText": "Seuls les modérateurs et responsables habilités du serveur accèdent au dashboard et aux éléments sensibles.",
+        "harassmentTitle": "Ni surveillance, ni discrimination, ni harcèlement",
+        "harassmentText": "Voicey ne doit jamais servir à surveiller des membres, à constituer des dossiers personnels ou à nourrir du harcèlement.",
         "noncomplianceTitle": "Non-respect de la charte",
-        "noncomplianceText": "En cas de non-respect de cette charte, il est possible que l'accès au bot soit retiré à un serveur Discord ou bien à un utilisateur."
+        "noncomplianceText": "En cas de non-respect, l'accès au bot peut être retiré à un serveur Discord ou à un utilisateur.",
+        "commitmentsTitle": "Quatre engagements pour chaque serveur",
+        "contact": "Nous contacter"
     },
     "legal": {
         "badge": "Informations légales",
@@ -203,11 +267,11 @@
         "openDashboard": "Ouvrir le dashboard"
     },
     "featuredServers": {
-        "title": "Serveurs qui nous font confiance",
-        "subtitle": "Rejoins les serveurs Discord qui utilisent Voicey pour gérer leurs salons vocaux.",
+        "title": "Ils font confiance à Voicey",
+        "subtitle": "Des communautés Discord de toutes tailles.",
         "memberCount": "{{count}} membres",
-        "andMoreTitle": "Et encore plus",
-        "andMoreSubtitle": "{{count}} autres serveurs actifs",
+        "andMoreTitle": "Et {{count}} autres serveurs",
+        "andMoreSubtitle": "actifs en ce moment",
         "listAria": "Serveurs qui utilisent Voicey"
     }
 }

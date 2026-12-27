@@ -10,6 +10,8 @@ interface ResponsiveSidebarLayoutProps {
     sidebar: ReactNode
     children: ReactNode
     asideClassName: string
+    /** Lays out the sidebar and the content, e.g. to center them in a column. */
+    containerClassName?: string
     contentWrapperClassName?: string
 }
 
@@ -23,6 +25,7 @@ export function ResponsiveSidebarLayout({
     sidebar,
     children,
     asideClassName,
+    containerClassName = '',
     contentWrapperClassName,
 }: ResponsiveSidebarLayoutProps) {
     const { t } = useTranslation()
@@ -46,7 +49,7 @@ export function ResponsiveSidebarLayout({
     }, [onCloseSidebar, sidebarOpen])
 
     return (
-        <div className="flex min-h-full flex-1 bg-base-100">
+        <div className={`flex min-h-full flex-1 bg-base-100 ${containerClassName}`}>
             {/*
               * Closed, the drawer is only pushed off-screen, so `invisible`
               * carries it out of the tab order and out of the accessibility
@@ -62,13 +65,13 @@ export function ResponsiveSidebarLayout({
                 {sidebar}
             </aside>
 
-            <div className="w-full flex-1">
-                <div className="sticky top-0 z-30 flex items-center justify-between border-b border-base-300 bg-base-100 px-4 py-3 lg:hidden">
+            <div className="w-full min-w-0 flex-1">
+                <div className="sticky top-0 z-30 flex items-center justify-between border-b border-line bg-base-100 px-4 py-3 lg:hidden">
                     <p className="font-semibold">{mobileTitle}</p>
                     <button
                         type="button"
                         onClick={onToggleSidebar}
-                        className="btn btn-ghost btn-sm btn-square"
+                        className="btn btn-ghost btn-square"
                         aria-label={t('nav.toggleSidebarAria')}
                         aria-expanded={sidebarOpen}
                         aria-controls={SIDEBAR_ID}

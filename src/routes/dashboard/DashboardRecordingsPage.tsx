@@ -38,10 +38,10 @@ export function DashboardRecordingsPage() {
                 description={t('dashboard.recordings.description')}
                 bottom={(
                     <div className="space-y-3">
-                        <div className="text-sm text-base-content/60">{t('dashboard.recordings.hint')}</div>
+                        <div className="text-sm text-muted">{t('dashboard.recordings.hint')}</div>
                         <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
-                            <label className="flex items-center gap-3 rounded-[1.25rem] border border-base-300 bg-base-100 px-4 py-3 shadow-sm lg:flex-1">
-                                <MagnifyingGlassIcon className="h-5 w-5 text-base-content/45" />
+                            <label className="flex items-center gap-3 rounded-[1.25rem] border border-line bg-surface px-4 py-3 shadow-sm lg:flex-1">
+                                <MagnifyingGlassIcon className="h-5 w-5 text-muted" />
                                 <input
                                     type="url"
                                     value={source}
@@ -62,7 +62,7 @@ export function DashboardRecordingsPage() {
                                             setSource('')
                                             setError(null)
                                         }}
-                                        className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-base-300 text-base-content/55 transition hover:border-base-content/25 hover:text-base-content"
+                                        className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-base-300 text-muted transition hover:border-base-content/25 hover:text-base-content"
                                         aria-label={t('dashboard.recordings.clearSource')}
                                     >
                                         <XMarkIcon className="h-4 w-4" />

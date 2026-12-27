@@ -123,12 +123,12 @@
             "loadError": "Impossible de charger cet enregistrement.",
             "noSource": "Aucune source d'archive fournie.",
             "channelFallback": "Salon {{id}}",
-            "requestedBy": "Demandé par {{requester}} ({{requesterId}}) le {{date}}.",
-            "reason": "Raison",
+            "requestedBy": "Demandé par <name>{{requester}}</name> le {{date}}",
+            "reason": "Raison :",
             "chipDuration": "Durée",
             "durationUnavailable": "Indisponible",
-            "chipVoiceRoom": "Voice room",
-            "noVoiceRoom": "Aucune",
+            "chipVoiceRoom": "Salon",
+            "noVoiceRoom": "Aucun",
             "chipParticipants": "Participants",
             "chipSegments": "Segments",
             "chipStatus": "Statut",
@@ -149,49 +149,55 @@
     },
     "demo": {
         "layout": {
-            "mobileTitle": "Démo",
             "sidebarTitle": "Démo publique",
-            "sidebarDesc": "Aperçu public du dashboard sans connexion Discord ou installation du bot.",
-            "navSection": "Navigation"
+            "sidebarDesc": "Aperçu du dashboard avec un enregistrement d'exemple.",
+            "navSection": "Navigation",
+            "frameAria": "Aperçu du dashboard",
+            "navAria": "Navigation du dashboard",
+            "restrictions": "Restrictions",
+            "loginRequired": "Connexion"
         },
         "recordings": {
-            "notice": "Cette démo lit uniquement des fichiers audio statiques stockés dans le site. Le téléchargement du mix récupère le master public de référence."
+            "notice": "Cette démo lit uniquement des fichiers audio statiques stockés sur le site. Le téléchargement du mix récupère le master public de référence."
+        },
+        "intro": {
+            "tag": "Démo publique",
+            "badge": "Sans connexion Discord ni installation",
+            "title": "Réécoutez un vocal <accent>piste par piste.</accent>",
+            "description": "Voici ce que voient vos modérateurs dans le dashboard : chaque participant sur sa propre piste, synchronisée, avec ses prises de parole."
+        },
+        "cta": {
+            "title": "La même chose, sur votre serveur.",
+            "description": "Installez Voicey, configurez votre salon de logs avec /config, et vos modérateurs ont leurs preuves."
         }
     },
     "recordingPlayer": {
         "sessionLabel": "Lecteur de session",
         "tracksTitle": "Pistes utilisateurs synchronisées",
-        "muteDesc": "Muter un participant masque sa voix de l'écoute. Le curseur avance sur la timeline et met en évidence les prises de parole en cours.",
+        "muteDesc": "Mutez un participant pour retirer sa voix de l'écoute.",
         "participantsLabel": "Participants",
-        "globalTrack": "Piste globale",
-        "backward10Aria": "Reculer de 10 secondes",
-        "backward10Title": "Reculer de 10 secondes",
-        "forward10Aria": "Avancer de 10 secondes",
-        "forward10Title": "Avancer de 10 secondes",
-        "playAria": "Lire la session",
-        "pauseAria": "Mettre en pause",
-        "prepareAria": "Préparer les pistes",
-        "playTitle": "Lire la session",
-        "pauseTitle": "Mettre en pause",
-        "prepareTitle": "Préparer les pistes",
         "seekAria": "Position de lecture",
         "currentMix": "Mix actuel",
-        "currentMixAria": "Télécharger le mix global courant",
         "currentMixTitle": "Télécharger le mix global courant",
-        "currentMixEmptyTitle": "Aucun participant audible à inclure dans le mix"
+        "currentMixEmptyTitle": "Aucun participant audible à inclure dans le mix",
+        "backward10": "Reculer de 10 secondes",
+        "forward10": "Avancer de 10 secondes",
+        "play": "Lire la session",
+        "pause": "Mettre en pause",
+        "prepare": "Charger les pistes et lire la session"
     },
     "recordingParticipantCard": {
-        "requesterTitle": "Demandeur de l'enregistrement",
-        "requesterAria": "Demandeur de l'enregistrement",
         "muteAria": "Muter {{name}}",
         "unmuteAria": "Réactiver {{name}}",
         "downloadAria": "Télécharger la piste de {{name}}",
-        "speakingTime": "Temps de parole",
-        "sizeLabel": "Taille",
+        "speakingTime": "Temps de parole :",
+        "sizeLabel": "Taille :",
         "segmentsLabel_one": "{{count}} segment",
         "segmentsLabel_other": "{{count}} segments",
         "statusMuted": "Muet",
         "statusSpeaking": "Parle actuellement",
-        "statusWaiting": "En attente"
+        "statusWaiting": "En attente",
+        "roleRequester": "A lancé /record",
+        "roleParticipant": "Participant"
     }
 }

@@ -28,3 +28,5 @@ build
 # misc
 /.env/*
 !/.env/.env.example
+
+/maquettes/

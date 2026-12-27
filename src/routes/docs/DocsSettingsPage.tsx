@@ -2,6 +2,8 @@
 import { useTranslation } from 'react-i18next'
 import { DocsTable } from '../../components/docs/DocsTable'
 import type { DocsTableColumn } from '../../components/docs/DocsTable'
+import { DocsCode } from '../../components/docs/DocsCode'
+import { DocsPageHeader } from '../../components/docs/DocsPageHeader'
 import { seoMeta } from '../../config/seoMeta'
 
 type SettingRow = {
@@ -61,7 +63,7 @@ export function DocsSettingsPage() {
                     <p>{t('docs.settings.s3Text1')}</p>
                     <p>{t('docs.settings.s3Text2')}</p>
                     <ul className="mt-2 list-disc space-y-1 pl-5">
-                        <li>{t('docs.settings.s3List0Pre')} <code className="badge badge-ghost px-1">/recordban</code> {t('docs.settings.s3List0And')} <code className="badge badge-ghost px-1">/banhistory</code></li>
+                        <li>{t('docs.settings.s3List0Pre')} <DocsCode>/recordban</DocsCode> {t('docs.settings.s3List0And')} <DocsCode>/banhistory</DocsCode></li>
                         <li>{t('docs.settings.s3List1')}</li>
                         <li>{t('docs.settings.s3List2')}</li>
                     </ul>
@@ -85,11 +87,8 @@ export function DocsSettingsPage() {
     ]
 
     return (
-        <div className="space-y-4">
-            <h1 className="text-3xl font-bold">{t('docs.settings.title')}</h1>
-            <p className="text-base-content/70">
-                {t('docs.settings.intro')}
-            </p>
+        <div>
+            <DocsPageHeader title={t('docs.settings.title')} intro={t('docs.settings.intro')} />
 
             <DocsTable columns={settingColumns} rows={settingRows} rowKey={(row) => row.id} />
         </div>

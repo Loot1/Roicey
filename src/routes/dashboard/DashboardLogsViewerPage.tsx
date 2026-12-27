@@ -12,7 +12,7 @@ export function DashboardLogsViewerPage() {
             />
 
             <div className="px-6 py-4 lg:px-8">
-                <DashboardStateCard tone="dashed" className="text-base-content/70">
+                <DashboardStateCard tone="dashed" className="text-body">
                     {t('dashboard.logs.placeholder')}
                 </DashboardStateCard>
             </div>

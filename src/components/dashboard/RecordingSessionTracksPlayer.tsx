@@ -1,46 +1,13 @@
-import { ArrowDownTrayIcon, ArrowPathIcon, BackwardIcon, ForwardIcon, PauseIcon, PlayIcon } from '@heroicons/react/24/outline'
-import { useEffect, useMemo, useRef, useState, type ButtonHTMLAttributes, type ReactNode } from 'react'
+import { ArrowDownTrayIcon, ArrowPathIcon, ChevronDoubleLeftIcon, ChevronDoubleRightIcon } from '@heroicons/react/24/outline'
+import { PauseIcon, PlayIcon } from '@heroicons/react/24/solid'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { RecordingSessionParticipantCard } from './RecordingSessionParticipantCard'
 import type { DashboardRecording } from '../../types'
 import { formatPlaybackClock, getActiveSpeakerIds, getRecordingFileDurationMs, getRecordingTimelineDurationMs, type PreparedAudioSource, type UserRecordingGroup } from '../../utils'
 
 const AUDIO_SYNC_THRESHOLD_SECONDS = 0.2
-
-type SessionPlayerButtonVariant = 'primary' | 'ghost' | 'danger'
-type SessionPlayerButtonSize = 'md' | 'sm'
-
-type SessionPlayerButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
-    variant?: SessionPlayerButtonVariant
-    size?: SessionPlayerButtonSize
-    children: ReactNode
-}
-
-function SessionPlayerButton({
-    type = 'button',
-    variant = 'primary',
-    size = 'md',
-    className,
-    children,
-    ...props
-}: SessionPlayerButtonProps) {
-    const variantClassName = variant === 'primary'
-        ? 'btn-primary'
-        : variant === 'danger'
-            ? 'border-0 bg-error text-error-content hover:bg-error/90 disabled:bg-error/70'
-            : 'btn-ghost'
-    const sizeClassName = size === 'sm' ? 'btn-sm' : ''
-
-    return (
-        <button
-            type={type}
-            className={['btn', variantClassName, sizeClassName, className].filter(Boolean).join(' ')}
-            {...props}
-        >
-            {children}
-        </button>
-    )
-}
+const KEYBOARD_SEEK_SECONDS = 5
 
 type RecordingSessionTracksPlayerProps = {
     recording: DashboardRecording
@@ -271,138 +238,122 @@ function RecordingSessionTracksPlayerContent({
             : [...currentIds, userId])
     }
 
-    return (
-        <section className="bg-base-100 pb-6 lg:pb-8">
-            <div className="px-6 py-5 lg:px-8">
-                <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(280px,360px)_minmax(0,1fr)] xl:items-stretch xl:gap-6">
-                    <div className="flex flex-col xl:min-h-full">
-                        <p className="text-xs font-black uppercase tracking-[0.24em] text-base-content/45">{t('recordingPlayer.sessionLabel')}</p>
-                        <h2 className="mt-1 text-2xl font-black tracking-tight">{t('recordingPlayer.tracksTitle')}</h2>
-                        <p className="mt-4 hidden px-1 text-xs font-black uppercase tracking-[0.18em] text-base-content/45 xl:mt-auto xl:block">{t('recordingPlayer.participantsLabel')}</p>
-                    </div>
-                    <div>
-                        <p className="mb-3 w-full text-sm text-base-content/65">{t('recordingPlayer.muteDesc')}</p>
-                        <div
-                            className="relative rounded-[1.2rem] border border-base-300 bg-base-100 px-4 py-4 shadow-sm"
-                            role="slider"
-                            tabIndex={0}
-                            aria-label={t('recordingPlayer.seekAria')}
-                            aria-valuemin={0}
-                            aria-valuemax={Math.round(timelineDurationSeconds)}
-                            aria-valuenow={Math.round(currentTimeSeconds)}
-                            onKeyDown={(event) => {
-                                if (event.key === 'ArrowLeft') {
-                                    event.preventDefault()
-                                    seekTo(currentTimeSeconds - 5)
-                                }
+    const progressPercent = Math.min(100, (currentTimeSeconds / timelineDurationSeconds) * 100)
+    const playLabel = hasPreparedSources
+        ? (isPlaying ? t('recordingPlayer.pause') : t('recordingPlayer.play'))
+        : t('recordingPlayer.prepare')
 
-                                if (event.key === 'ArrowRight') {
-                                    event.preventDefault()
-                                    seekTo(currentTimeSeconds + 5)
-                                }
-                            }}
-                        >
-                            <div className="mb-3 flex flex-wrap items-start justify-between gap-3">
-                                <div className="flex flex-wrap items-start gap-2 sm:gap-3">
-                                    <p className="text-[11px] font-black uppercase tracking-[0.18em] text-base-content/45">{t('recordingPlayer.globalTrack')}</p>
-                                    <SessionPlayerButton
-                                        type="button"
-                                        variant="ghost"
-                                        size="sm"
-                                        className="btn-square border border-base-300"
-                                        onClick={() => seekTo(currentTimeSeconds - 10)}
-                                        disabled={!hasPreparedSources}
-                                        aria-label={t('recordingPlayer.backward10Aria')}
-                                        title={t('recordingPlayer.backward10Title')}
-                                    >
-                                        <BackwardIcon className="h-4 w-4" />
-                                    </SessionPlayerButton>
-                                    <SessionPlayerButton
-                                        type="button"
-                                        variant="primary"
-                                        size="sm"
-                                        className="btn-square"
-                                        onClick={() => { void togglePlayback() }}
-                                        disabled={isPreparing}
-                                        aria-label={hasPreparedSources ? (isPlaying ? t('recordingPlayer.pauseAria') : t('recordingPlayer.playAria')) : t('recordingPlayer.prepareAria')}
-                                        title={hasPreparedSources ? (isPlaying ? t('recordingPlayer.pauseTitle') : t('recordingPlayer.playTitle')) : t('recordingPlayer.prepareTitle')}
-                                    >
-                                        {isPreparing ? <ArrowPathIcon className="h-4 w-4 animate-spin" /> : isPlaying ? <PauseIcon className="h-4 w-4" /> : <PlayIcon className="h-4 w-4" />}
-                                    </SessionPlayerButton>
-                                    <SessionPlayerButton
-                                        type="button"
-                                        variant="ghost"
-                                        size="sm"
-                                        className="btn-square border border-base-300"
-                                        onClick={() => seekTo(currentTimeSeconds + 10)}
-                                        disabled={!hasPreparedSources}
-                                        aria-label={t('recordingPlayer.forward10Aria')}
-                                        title={t('recordingPlayer.forward10Title')}
-                                    >
-                                        <ForwardIcon className="h-4 w-4" />
-                                    </SessionPlayerButton>
-                                    <SessionPlayerButton
-                                        type="button"
-                                        variant="ghost"
-                                        size="sm"
-                                        className="border border-base-300"
-                                        onClick={() => onDownloadGlobalMix(mutedUserIds)}
-                                        disabled={downloadLoadingGlobalMix || downloadEligibleGroups.length === 0}
-                                        aria-label={t('recordingPlayer.currentMixAria')}
-                                        title={downloadEligibleGroups.length === 0 ? t('recordingPlayer.currentMixEmptyTitle') : t('recordingPlayer.currentMixTitle')}
-                                    >
-                                        {downloadLoadingGlobalMix ? <ArrowPathIcon className="h-4 w-4 animate-spin" /> : <ArrowDownTrayIcon className="h-4 w-4" />}
-                                        {t('recordingPlayer.currentMix')}
-                                    </SessionPlayerButton>
-                                </div>
-                                <p className="text-sm font-black tabular-nums text-base-content/70">{formatPlaybackClock(currentTimeSeconds)} <span className="text-base-content/35">/ {formatPlaybackClock(timelineDurationSeconds)}</span></p>
-                            </div>
-                            <input
-                                type="range"
-                                className="range range-primary range-xs w-full cursor-pointer h-3.25"
-                                aria-hidden="true"
-                                min={0}
-                                max={timelineDurationSeconds}
-                                step={0.1}
-                                value={currentTimeSeconds}
-                                onChange={(event) => seekTo(Number(event.target.value))}
-                            />
-                        </div>
-                    </div>
+    return (
+        <section className="flex flex-col gap-5 rounded-2xl border border-line bg-surface p-4 sm:p-6">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+                <div className="flex flex-col gap-1">
+                    <p className="eyebrow text-xs text-sky">{t('recordingPlayer.sessionLabel')}</p>
+                    <h2 className="text-[22px] font-bold leading-snug">{t('recordingPlayer.tracksTitle')}</h2>
                 </div>
+                <p className="max-w-[420px] text-sm text-muted">{t('recordingPlayer.muteDesc')}</p>
             </div>
 
-            <div className="px-6 lg:px-8">
-                <div className="space-y-3">
-                    <p className="px-1 text-xs font-black uppercase tracking-[0.18em] text-base-content/45 xl:hidden">{t('recordingPlayer.participantsLabel')}</p>
-                    <div className="space-y-3">
-                            {userGroups.map((group, index) => {
-                                const isMuted = mutedUserIds.includes(group.userId)
-                                const isActive = activeSpeakerIds.includes(group.userId)
-                                const isReady = Boolean(sourcesByUserId[group.userId])
+            <div className="flex flex-wrap items-center gap-3">
+                <button
+                    type="button"
+                    className="btn btn-square btn-ghost border-edge text-soft"
+                    onClick={() => seekTo(currentTimeSeconds - 10)}
+                    disabled={!hasPreparedSources}
+                    aria-label={t('recordingPlayer.backward10')}
+                    title={t('recordingPlayer.backward10')}
+                >
+                    <ChevronDoubleLeftIcon className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
+                </button>
+                <button
+                    type="button"
+                    className="btn btn-circle btn-primary h-14 w-14"
+                    onClick={() => { void togglePlayback() }}
+                    disabled={isPreparing}
+                    aria-label={playLabel}
+                    title={playLabel}
+                >
+                    {isPreparing
+                        ? <ArrowPathIcon className="h-5.5 w-5.5 animate-spin" aria-hidden="true" />
+                        : isPlaying
+                            ? <PauseIcon className="h-5.5 w-5.5" aria-hidden="true" />
+                            : <PlayIcon className="h-5.5 w-5.5" aria-hidden="true" />}
+                </button>
+                <button
+                    type="button"
+                    className="btn btn-square btn-ghost border-edge text-soft"
+                    onClick={() => seekTo(currentTimeSeconds + 10)}
+                    disabled={!hasPreparedSources}
+                    aria-label={t('recordingPlayer.forward10')}
+                    title={t('recordingPlayer.forward10')}
+                >
+                    <ChevronDoubleRightIcon className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
+                </button>
+                <p className="ml-1 font-mono text-[15px]">
+                    <strong>{formatPlaybackClock(currentTimeSeconds)}</strong>
+                    <span className="text-muted"> / {formatPlaybackClock(timelineDurationSeconds)}</span>
+                </p>
+                <button
+                    type="button"
+                    className="btn btn-ghost border-edge sm:ml-auto"
+                    onClick={() => onDownloadGlobalMix(mutedUserIds)}
+                    disabled={downloadLoadingGlobalMix || downloadEligibleGroups.length === 0}
+                    title={downloadEligibleGroups.length === 0 ? t('recordingPlayer.currentMixEmptyTitle') : t('recordingPlayer.currentMixTitle')}
+                >
+                    {downloadLoadingGlobalMix
+                        ? <ArrowPathIcon className="h-[18px] w-[18px] animate-spin" aria-hidden="true" />
+                        : <ArrowDownTrayIcon className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />}
+                    {t('recordingPlayer.currentMix')}
+                </button>
+            </div>
 
-                                return (
-                                    <RecordingSessionParticipantCard
-                                        key={group.userId}
-                                        group={group}
-                                        index={index}
-                                        recording={recording}
-                                        isMuted={isMuted}
-                                        isActive={isActive}
-                                        isReady={isReady}
-                                        isRequester={group.userId === recording.requesterId}
-                                        metrics={userMetrics[group.userId]}
-                                        timelineDurationSeconds={timelineDurationSeconds}
-                                        sourceUrl={sourcesByUserId[group.userId]?.objectUrl}
-                                        currentTimeSeconds={currentTimeSeconds}
-                                        downloadLoadingUserId={downloadLoadingUserId}
-                                        onToggleUserMute={toggleUserMute}
-                                        onDownloadUserTrack={onDownloadUserTrack}
-                                    />
-                                )
-                            })}
+            <div className="flex flex-col gap-2.5">
+                {/* Same columns as the participants' rows, so the seek bar lines up with their lanes. */}
+                <div className="grid items-center gap-4 px-[15px] pb-1 md:grid-cols-[180px_minmax(0,1fr)_96px]">
+                    <p className="eyebrow text-xs text-muted max-md:order-1">{t('recordingPlayer.participantsLabel')}</p>
+                    <div className="relative h-2 rounded bg-line">
+                        <div className="h-full rounded bg-coral" style={{ width: `${progressPercent}%` }}></div>
+                        <input
+                            type="range"
+                            className="seek-input"
+                            aria-label={t('recordingPlayer.seekAria')}
+                            aria-valuetext={`${formatPlaybackClock(currentTimeSeconds)} / ${formatPlaybackClock(timelineDurationSeconds)}`}
+                            min={0}
+                            max={timelineDurationSeconds}
+                            step={0.1}
+                            value={currentTimeSeconds}
+                            onChange={(event) => seekTo(Number(event.target.value))}
+                            onKeyDown={(event) => {
+                                // The native step is a tenth of a second: far too fine for a key press.
+                                const direction = event.key === 'ArrowLeft' ? -1 : event.key === 'ArrowRight' ? 1 : 0
+                                if (direction !== 0) {
+                                    event.preventDefault()
+                                    seekTo(currentTimeSeconds + direction * KEYBOARD_SEEK_SECONDS)
+                                }
+                            }}
+                        />
                     </div>
                 </div>
+
+                {userGroups.map((group, index) => (
+                    <RecordingSessionParticipantCard
+                        key={group.userId}
+                        group={group}
+                        index={index}
+                        recording={recording}
+                        isMuted={mutedUserIds.includes(group.userId)}
+                        isActive={activeSpeakerIds.includes(group.userId)}
+                        isReady={Boolean(sourcesByUserId[group.userId])}
+                        isRequester={group.userId === recording.requesterId}
+                        metrics={userMetrics[group.userId]}
+                        timelineDurationSeconds={timelineDurationSeconds}
+                        progressPercent={progressPercent}
+                        sourceUrl={sourcesByUserId[group.userId]?.objectUrl}
+                        currentTimeSeconds={currentTimeSeconds}
+                        downloadLoadingUserId={downloadLoadingUserId}
+                        onToggleUserMute={toggleUserMute}
+                        onDownloadUserTrack={onDownloadUserTrack}
+                    />
+                ))}
             </div>
 
             {playableGroups.map((group) => (

@@ -119,7 +119,7 @@ export function DashboardSettingsPage() {
                 />
 
                 <div className="px-6 py-4 lg:px-8">
-                    <DashboardStateCard tone="dashed" className="text-base-content/70">
+                    <DashboardStateCard tone="dashed" className="text-body">
                         {t('dashboard.settings.noAccessText')}
                     </DashboardStateCard>
                 </div>
@@ -185,7 +185,7 @@ function SettingsSkeleton() {
             <SettingsDocsAlert />
 
             <div className="space-y-6 px-6 py-8 lg:px-8" aria-hidden="true">
-                <div className="rounded-[1.6rem] border border-base-300 bg-base-100 p-5 shadow-sm">
+                <div className="rounded-[1.6rem] border border-line bg-surface p-5 shadow-sm">
                     <SkeletonCardHeading />
                     <div className="grid gap-4 md:grid-cols-2">
                         {Array.from({ length: 5 }, (_, index) => (
@@ -197,7 +197,7 @@ function SettingsSkeleton() {
                     </div>
                 </div>
 
-                <div className="rounded-[1.6rem] border border-base-300 bg-base-100 p-5 shadow-sm">
+                <div className="rounded-[1.6rem] border border-line bg-surface p-5 shadow-sm">
                     <SkeletonCardHeading />
                     <div className="skeleton h-40 w-full rounded-box" />
                 </div>
@@ -289,9 +289,9 @@ function SettingsForm({ guildId, settings: { config, options, loadFailed } }: { 
         <section className="space-y-0 bg-base-100">
             {blocker.state === 'blocked' && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
-                    <div className="mx-4 w-full max-w-md rounded-[1.6rem] border border-base-300 bg-base-100 p-6 shadow-xl">
+                    <div className="mx-4 w-full max-w-md rounded-[1.6rem] border border-line bg-surface p-6 shadow-xl">
                         <h2 className="text-lg font-black tracking-tight">{t('dashboard.settings.unsavedTitle')}</h2>
-                        <p className="mt-2 text-sm text-base-content/70">{t('dashboard.settings.unsavedMessage')}</p>
+                        <p className="mt-2 text-sm text-body">{t('dashboard.settings.unsavedMessage')}</p>
                         <div className="mt-6 flex justify-end gap-3">
                             <button className="btn btn-ghost btn-sm" onClick={() => blocker.reset()}>
                                 {t('dashboard.settings.unsavedCancel')}
@@ -317,9 +317,9 @@ function SettingsForm({ guildId, settings: { config, options, loadFailed } }: { 
                 ) : null}
 
                 <form id={formId} onSubmit={form.handleSubmit(handleSaveConfig)} className="space-y-6">
-                    <div className="rounded-[1.6rem] border border-base-300 bg-base-100 p-5 shadow-sm">
+                    <div className="rounded-[1.6rem] border border-line bg-surface p-5 shadow-sm">
                         <div className="mb-5">
-                            <p className="text-xs font-black uppercase tracking-[0.18em] text-base-content/45">{t('dashboard.settings.channelsSectionBadge')}</p>
+                            <p className="text-xs font-black uppercase tracking-[0.18em] text-muted">{t('dashboard.settings.channelsSectionBadge')}</p>
                             <h2 className="mt-1 text-2xl font-black tracking-tight">{t('dashboard.settings.channelsSection')}</h2>
                         </div>
 
@@ -377,15 +377,15 @@ function SettingsForm({ guildId, settings: { config, options, loadFailed } }: { 
                         </div>
                     </div>
 
-                    <div className="rounded-[1.6rem] border border-base-300 bg-base-100 p-5 shadow-sm">
+                    <div className="rounded-[1.6rem] border border-line bg-surface p-5 shadow-sm">
                         <div className="mb-5">
-                            <p className="text-xs font-black uppercase tracking-[0.18em] text-base-content/45">{t('dashboard.settings.rolesSectionBadge')}</p>
+                            <p className="text-xs font-black uppercase tracking-[0.18em] text-muted">{t('dashboard.settings.rolesSectionBadge')}</p>
                             <h2 className="mt-1 text-2xl font-black tracking-tight">{t('dashboard.settings.rolesSection')}</h2>
                         </div>
 
                         <div className="form-control">
                             {options.roles.length === 0 ? (
-                                <div className="rounded-box border border-dashed border-base-300 p-3 text-sm text-base-content/65">
+                                <div className="rounded-box border border-dashed border-base-300 p-3 text-sm text-body">
                                     {t('dashboard.settings.noRoles')}
                                 </div>
                             ) : (

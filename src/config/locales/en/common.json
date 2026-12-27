@@ -1,65 +1,116 @@
 {
     "home": {
         "hero": {
-            "badge": "Voicey Discord Bot",
-            "title": "The voice channel management bot built for moderation",
-            "description": "Voicey automatically creates temporary voice channels, makes them easy to control with buttons, and adds features designed for voice moderation.",
-            "addBot": "Add Voicey",
+            "badge": "Temporary voice channels & moderation",
+            "title": "Discord voice, <accent>without the chaos.</accent>",
+            "description": "Voicey creates a voice channel as soon as a member joins, gives it a button control panel and deletes it once it is empty. Your moderators keep the evidence.",
             "joinDiscord": "Join the Discord",
-            "infoAlert": "Recordings published in Discord, voice ban history and a moderation-only dashboard: Voicey makes moderating your voice channels easier.",
-            "logoAlt": "Voicey, the Discord bot for temporary voice channels"
+            "logoAlt": "Voicey, the Discord bot for temporary voice channels",
+            "tag": "Discord bot",
+            "point0": "Set up with one command",
+            "point1": "Automatic cleanup",
+            "point2": "Built for moderation"
         },
         "stats": {
-            "roomsCreatedToday": "Channels created today",
-            "roomsTotalDesc": "{{value}} total",
-            "avgCreationTime": "Avg creation time",
-            "instant": "instant",
-            "activeServers": "Active servers",
-            "nonFeaturedDesc": "{{value}} others not featured"
+            "roomsCreatedToday": "channels created today",
+            "activeServers": "active servers",
+            "aria": "Voicey in numbers",
+            "roomsTotal": "voice channels created",
+            "creationTime": "to create a channel"
         },
         "features": {
-            "title": "Core features",
-            "subtitle": "A complete toolkit to manage dynamic voice channels on Discord.",
+            "title": "A real toolkit for your voice channels.",
+            "subtitle": "Your members run their own channel. Your moderators stay in control.",
             "buttons": {
                 "title": "Controls via buttons, menus and modals",
-                "description": "Lock, limit, transfer, kick and ban from your channel without typing a command. Managing your Discord voice channel becomes very simple!",
-                "badge": "Accessibility"
+                "description": "Lock, limit, transfer, kick or ban from a channel without typing a single command.",
+                "link": "See all commands"
             },
             "recording": {
                 "title": "On-demand recording",
-                "description": "Voice recording triggered by your members and published in your server's log channel to provide usable evidence.",
-                "badge": "Advanced moderation"
+                "description": "A member runs /record and the audio lands in your log channel: usable evidence.",
+                "link": "Learn more about recording"
             },
             "bans": {
                 "title": "Ban history",
-                "description": "An alert is sent whenever a user is banned from a voice channel, and a history is kept that can be consulted at any time.",
-                "badge": "Traceability"
+                "description": "An alert for every voice ban, and a history you can check at any time.",
+                "link": "Explore the moderation tools"
+            },
+            "eyebrow": "Features",
+            "cleanup": {
+                "title": "Automatic cleanup",
+                "description": "Temporary channels disappear as soon as they are empty. Your channel list stays readable.",
+                "link": "Set up temporary channels"
+            },
+            "permissions": {
+                "title": "Fine-grained permissions",
+                "description": "Choose who sees the recordings and remove access to /record for a specific member.",
+                "link": "Set up access"
             }
         },
         "setup": {
-            "title": "Set up in 3 steps",
+            "title": "Ready in 3 steps.",
             "step1": "Invite the bot",
-            "step2": "Configure with /config",
+            "step2": "Configure with <command>/config</command>",
             "step3": "You're good to go!",
             "faq": {
                 "q1": "Who can see recordings?",
-                "a1": "Only authorized moderators on the server, according to the role configuration and channel access settings.",
+                "a1": "Only the server's authorized moderators, depending on the role configuration and channel access.",
                 "q2": "Can you prevent a member from using /record?",
-                "a2": "Yes. Moderators can apply targeted restrictions to block the recording request for specific users.",
-                "q3": "Are temporary voice channels cleaned up automatically?",
-                "a3": "Yes. As soon as the last member leaves, the temporary channel is removed to keep the server clean and readable."
-            }
+                "a2": "Yes, access to the command can be removed for a specific member.",
+                "q3": "Are temporary channels deleted automatically?",
+                "a3": "Yes, as soon as a temporary channel is empty, Voicey deletes it.",
+                "title": "Frequently asked questions"
+            },
+            "step1Desc": "Click \"Add Voicey\", then pick your server.",
+            "step2Desc": "Generator channel, log channel, moderation roles.",
+            "step3Desc": "Your members join the generator channel, Voicey does the rest.",
+            "link": "Follow the quick start"
         },
         "cta": {
             "title": "Ready to streamline your Discord voice?",
             "description": "Install Voicey and give your members easy-to-use voice channels, with a real moderation toolkit.",
-            "addBot": "Add Voicey",
-            "docs": "Documentation"
+            "docs": "Read the documentation"
         },
-        "dataError": "Voicey's public data could not be loaded right now."
+        "dataError": "Voicey's public data could not be loaded right now.",
+        "keys": {
+            "lock": "Lock",
+            "limit": "Limit",
+            "limitTo": "Limit to 5",
+            "transfer": "Transfer",
+            "kick": "Kick",
+            "ban": "Ban",
+            "record": "Record"
+        },
+        "preview": {
+            "panelAria": "Preview of Voicey in Discord: the temporary channel \"Mila's channel\", being recorded, with Mila, Noah and Sacha, and the Voicey control panel offering Lock, Limit, Transfer, Kick, Ban and Record. Channel created in under a second.",
+            "voiceChannels": "Voice channels",
+            "joinToCreate": "Join to create",
+            "channel": "Mila's channel",
+            "panelTitle": "Control panel — Mila's channel",
+            "panelStatus": "Limit: 5 members · Status: open · Owner: Mila",
+            "createdIn": "Channel created in < 1 s",
+            "logsAria": "Example of the #voice-logs channel: a 2 min 14 recording of Mila's channel, started by Noah, then an alert: Sacha was banned from Mila's channel by Mila, third voice ban.",
+            "logsChannel": "voice-logs",
+            "recordingTitle": "Recording — Mila's channel",
+            "recordingMeta": "Started by @Noah · length 02:14",
+            "banTitle": "Voice ban",
+            "banText": "@Sacha was banned from \"Mila's channel\" by @Mila.",
+            "banMeta": "3rd voice ban · view history"
+        },
+        "moderation": {
+            "eyebrow": "Moderation",
+            "title": "Evidence, right where you need it.",
+            "description": "When a voice chat goes wrong, your moderators no longer have to take anyone's word for it: everything lands in Discord.",
+            "point0": "Recordings published in your log channel",
+            "point1": "Voice ban history kept",
+            "point2": "Moderation-only dashboard",
+            "point3": "Access based on roles and channel permissions",
+            "point4": "Data sovereignty: your recordings stay on your Discord server, and you delete them whenever you want",
+            "link": "Learn more about moderation"
+        }
     },
     "nav": {
-        "home": "Home",
         "about": "About",
         "docs": "Documentation",
         "demo": "Demo",
@@ -74,72 +125,85 @@
         "changeLanguageAria": "Change language",
         "userMenuAria": "User menu",
         "toggleSidebarAria": "Show or hide the side menu",
-        "footerAria": "Secondary links"
+        "footerAria": "Secondary links",
+        "addBot": "Add Voicey"
     },
     "footer": {
         "tagline": "Automatic Discord voice channel management",
         "legal": "Legal notice",
         "privacy": "Privacy policy",
-        "cookies": "Manage cookies"
+        "cookies": "Manage cookies",
+        "discord": "Voicey Discord server",
+        "github": "Source code on GitHub"
     },
     "cookieBanner": {
-        "aria": "Cookie consent",
-        "title": "Audience measurement",
-        "text": "With your consent, we use Google Analytics to measure traffic on the site and improve it. No measurement cookie is set if you decline, and you can change your mind at any time through the \"Manage cookies\" link at the bottom of the page.",
+        "title": "Your cookies, your choice",
+        "text": "With your consent, Google Analytics measures traffic on the site to help us improve it. Without it, no measurement cookie is set. You can change your mind at any time through \"Manage cookies\", at the bottom of the page.",
         "learnMore": "Learn more",
         "deny": "Decline",
-        "grant": "Accept"
+        "grant": "Accept",
+        "close": "Close without changing my choice",
+        "statusGranted": "Current choice: audience measurement accepted",
+        "statusDenied": "Current choice: audience measurement declined"
     },
     "about": {
         "badge": "Project origin",
-        "title": "Moderating voice channels is a real challenge.",
-        "description": "How many times have moderators had to trust conflicting accounts or improvised recordings to make a decision? How many times have they had to settle for a voice report with no usable evidence? Voicey was born from this observation: voice moderation deserves better than makeshift solutions.",
-        "ctaRecord": "See the recording",
+        "title": "Moderating voice often means judging <accent>without evidence.</accent>",
+        "description": "How many times have moderators had to choose between conflicting accounts, or settle for a voice report with nothing usable? Voicey was born from this observation: voice moderation deserves better than makeshift solutions.",
+        "ctaRecord": "Discover recording",
         "ctaGuidelines": "Read the guidelines",
-        "diffLeftLabel": "Without Voicey",
-        "diffLeftSublabel": "Voice report",
-        "diffLeftQuote": "\"Another <error>voice report</error> with no evidence to back it up.\"",
-        "diffLeftAuthor": "Tired moderator",
-        "diffRightLabel": "With Voicey",
-        "diffRightSublabel": "Usable evidence",
-        "diffRightQuote": "\"We have the <primary>evidence</primary> to ban this troublemaker thanks to Voicey!\"",
-        "diffRightAuthor": "Relieved moderator",
         "principlesBadge": "Foundations",
         "principlesTitle": "Key ideas",
         "roadmapBadge": "Roadmap",
         "roadmapTitle": "Building Voicey, and what comes next",
-        "roadmapJoinDiscord": "Join Discord to help",
-        "principle0Title": "A Discord bot born from a real use case",
-        "principle0Text": "Voicey was created by a developer who has himself moderated Discord servers and faced the difficulty of handling voice incidents with no usable evidence.",
-        "principle1Title": "Integrate into the server ecosystem",
-        "principle1Text": "The main elements stay within the server ecosystem: dashboard, rules, history, and access reserved for authorized people.",
+        "principle0Title": "Born from a real case",
+        "principle0Text": "Voicey was created by a developer who has moderated Discord servers first-hand, and ran into voice incidents with no usable evidence.",
+        "principle1Title": "Part of the server ecosystem",
+        "principle1Text": "Dashboard, rules, history and access stay within the server ecosystem, reserved for authorized people.",
         "principle2Title": "Recordings directly in Discord",
-        "principle2Text": "Not everyone has the technical ability to capture a voice channel from their PC. Voicey brings that capability at the server level, without requiring a local setup from moderators.",
-        "roadmap0Title": "Current stage",
-        "roadmap0Period": "Today",
-        "roadmap0Text": "Voicey is already in its first stage: usable recordings, dashboard access, archiving, safeguards, and concrete tools for handling a voice incident.",
+        "principle2Text": "Not everyone can capture a voice channel from their PC. Voicey does it at the server level, with no local setup for moderators.",
+        "roadmap0Title": "First stage",
+        "roadmap0Period": "Today · in progress",
+        "roadmap0Text": "Usable recordings, dashboard access, archiving, safeguards and concrete tools for handling a voice incident.",
         "roadmap1Title": "Beta testing and stability",
-        "roadmap1Period": "Stage 2",
-        "roadmap1Text": "The next phase is to open up testing further to consolidate the bot's stability before a wider rollout.",
+        "roadmap1Period": "Stage 2 · coming up",
+        "roadmap1Text": "Open up testing further to consolidate the bot's stability before a wider rollout.",
         "roadmap2Title": "Ongoing development",
-        "roadmap2Period": "Stage 3",
-        "roadmap2Text": "Future ideas already include full logs of temporary voice channels, written transcription of recordings, and bot internationalization. Voicey remains in active development and welcomes feedback from those who want to help."
+        "roadmap2Period": "Stage 3 · next",
+        "beforeLabel": "Without Voicey",
+        "beforeSublabel": "Voice report",
+        "beforeQuote": "\"Another voice report with no evidence to back it up.\"",
+        "beforeAuthor": "Tired moderator",
+        "afterLabel": "With Voicey",
+        "afterSublabel": "Usable evidence",
+        "afterQuote": "\"We have the evidence to ban this troublemaker, thanks to Voicey!\"",
+        "afterAuthor": "Relieved moderator",
+        "roadmap2Item0": "Full logs of temporary voice channels",
+        "roadmap2Item1": "Written transcription of recordings",
+        "roadmap2Item2": "Bot internationalization",
+        "cta": {
+            "title": "Voicey is built with you.",
+            "description": "The bot is in ongoing development and open to feedback. Join the Discord to test, suggest or help.",
+            "github": "View on GitHub"
+        }
     },
     "guidelines": {
-        "badge": "Usage guidelines",
+        "badge": "Rules for using the bot",
         "title": "Voicey Usage Guidelines",
-        "subtitle": "These guidelines set the framework for transparent, proportionate use compatible with a Discord bot designed for voice moderation.",
-        "quote": "\"With great power comes <primary>great responsibility</primary>.\"",
+        "subtitle": "The framework for transparent, proportionate use of a Discord bot designed for voice moderation.",
+        "quote": "With great power comes <accent>great responsibility.</accent>",
         "transparencyTitle": "Transparency",
-        "transparencyText": "Any Discord server using Voicey must not attempt to hide how voice channels work, how the dashboard operates, or the possible existence of recordings from its members.",
+        "transparencyText": "A server using Voicey does not hide from its members how voice channels and the dashboard work, or that recordings may exist.",
         "moderationTitle": "Moderation-only use",
-        "moderationText": "Voicey's tools must serve the sole purpose of preserving a community space. Any use of Voicey's moderation features that does not aim to document an incident or facilitate a decision is prohibited.",
+        "moderationText": "The tools serve a single purpose: preserving the community space. Any use that does not aim to document an incident or facilitate a decision is prohibited.",
         "accessTitle": "Limited dashboard access",
-        "accessText": "Only authorized moderators and administrators of the server should be able to access the dashboard and view sensitive elements.",
+        "accessText": "Only the server's authorized moderators and administrators access the dashboard and sensitive elements.",
         "harassmentTitle": "No surveillance, discrimination or harassment",
-        "harassmentText": "Voicey must never be used to monitor members, build personal files, or fuel harassing behavior.",
+        "harassmentText": "Voicey must never be used to monitor members, build personal files or fuel harassment.",
         "noncomplianceTitle": "Non-compliance with guidelines",
-        "noncomplianceText": "In case of non-compliance with these guidelines, access to the bot may be revoked for a Discord server or a specific user."
+        "noncomplianceText": "In case of non-compliance, access to the bot may be revoked for a Discord server or a user.",
+        "commitmentsTitle": "Four commitments for every server",
+        "contact": "Contact us"
     },
     "legal": {
         "badge": "Legal information",
@@ -203,11 +267,11 @@
         "openDashboard": "Open dashboard"
     },
     "featuredServers": {
-        "title": "Servers that trust us",
-        "subtitle": "Join the Discord servers using Voicey to manage their voice channels.",
+        "title": "They trust Voicey",
+        "subtitle": "Discord communities of every size.",
         "memberCount": "{{count}} members",
-        "andMoreTitle": "And even more",
-        "andMoreSubtitle": "{{count}} other active servers",
+        "andMoreTitle": "And {{count}} other servers",
+        "andMoreSubtitle": "active right now",
         "listAria": "Servers using Voicey"
     }
 }

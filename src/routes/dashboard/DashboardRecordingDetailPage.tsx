@@ -5,12 +5,11 @@ import { Await, Link, useLoaderData, useSearchParams, type ClientLoaderFunctionA
 import { useTranslation } from 'react-i18next'
 import { downloadRecordingSourceMix, downloadRecordingSourceUserMix, getDiscordSession, resolveDashboardRecordingSource } from '../../api/discordAuth'
 import { ButtonOne } from '../../components/ButtonOne'
-import { DashboardAlert, DashboardPageHeader, DashboardStateCard, RecordingMetaChip } from '../../components/dashboard'
+import { DashboardAlert, DashboardStateCard, RecordingMetaChip, RecordingSummaryCard } from '../../components/dashboard'
 import { RecordingSessionTracksPlayer } from '../../components/dashboard/RecordingSessionTracksPlayer'
-import type { DashboardRecording, DashboardRecordingParticipant, RecordingStopReason } from '../../types'
-import { useFormatDateTime } from '../../hooks/useFormatDateTime'
+import type { DashboardRecording, RecordingStopReason } from '../../types'
 import { useDashboardPath } from '../../hooks/useDashboardPath'
-import { formatDuration, getActualRecordingDurationSeconds, groupFilesByUser, type PreparedAudioSource } from '../../utils'
+import { groupFilesByUser, type PreparedAudioSource } from '../../utils'
 import { pageData, type PageData } from '../../utils/pageData'
 
 function formatStopReason(reason: RecordingStopReason | null, t: TFunction): string {
@@ -25,11 +24,10 @@ function formatStopReason(reason: RecordingStopReason | null, t: TFunction): str
 
 function stopReasonToneClassName(reason: RecordingStopReason | null): string {
     switch (reason) {
-        case 'completed': return 'border-[#00a86b]/80 bg-[#00a86b]/10 text-[#00a86b]'
-        case 'manual': return 'border-[#f59e0b]/80 bg-[#f59e0b]/10 text-[#b45309]'
-        case 'size_limit': return 'border-[#ef4444]/70 bg-[#ef4444]/10 text-[#b91c1c]'
-        case 'disconnected': return 'border-[#ef4444]/70 bg-[#ef4444]/10 text-[#b91c1c]'
-        default: return 'border-[#00a86b]/80 bg-[#00a86b]/10 text-[#00a86b]'
+        case 'manual': return 'bg-warning/15'
+        case 'size_limit':
+        case 'disconnected': return 'bg-danger-tint text-danger'
+        default: return 'bg-success/15'
     }
 }
 
@@ -104,36 +102,33 @@ function RecordingDetailSkeleton() {
     const { t } = useTranslation()
 
     return (
-        <section className="space-y-0 bg-base-100" aria-busy="true">
-            <DashboardPageHeader
-                backButton={<BackToRecordingsLink />}
-                title={(
-                    <>
-                        <span className="sr-only">{t('dashboard.recordingDetail.loading')}</span>
-                        <span className="skeleton block h-10 w-72 max-w-full" aria-hidden="true" />
-                    </>
-                )}
-                description={(
-                    <div className="space-y-3" aria-hidden="true">
-                        <div className="skeleton h-4 w-full max-w-2xl" />
-                        <div className="flex flex-wrap gap-3">
-                            {Array.from({ length: 5 }, (_, index) => <div key={index} className="skeleton h-10 w-32 rounded-full" />)}
-                        </div>
-                    </div>
-                )}
-                actions={<ButtonOne label={t('dashboard.recordingDetail.loadTracks')} variant="outline" Icon={ArrowDownTrayIcon} disabled />}
-            />
+        <section className="flex flex-col gap-4 bg-base-100 px-4 py-6 sm:px-6 lg:px-8" aria-busy="true">
+            <BackToRecordingsLink className="self-start" />
 
-            <div className="px-6 py-5 lg:px-8" aria-hidden="true">
-                <div className="skeleton h-64 w-full rounded-[1.5rem]" />
+            <div className="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-4 sm:p-6">
+                <div className="flex flex-wrap items-start justify-between gap-4">
+                    <div className="flex flex-col gap-2">
+                        <h1>
+                            <span className="sr-only">{t('dashboard.recordingDetail.loading')}</span>
+                            <span className="skeleton block h-9 w-56 max-w-full" aria-hidden="true" />
+                        </h1>
+                        <div className="skeleton h-5 w-64 max-w-full" aria-hidden="true" />
+                    </div>
+                    <ButtonOne label={t('dashboard.recordingDetail.loadTracks')} variant="outline" Icon={ArrowDownTrayIcon} disabled />
+                </div>
+                <div className="skeleton h-12 w-full" aria-hidden="true" />
+                <div className="flex flex-wrap gap-2.5" aria-hidden="true">
+                    {Array.from({ length: 5 }, (_, index) => <div key={index} className="skeleton h-9 w-32 rounded-full" />)}
+                </div>
             </div>
+
+            <div className="skeleton h-96 w-full rounded-2xl" aria-hidden="true" />
         </section>
     )
 }
 
 function RecordingDetailView({ source, recording, errorKey }: RecordingDetailData) {
     const { t } = useTranslation()
-    const formatDateTime = useFormatDateTime()
     const [error, setError] = useState<string | null>(null)
     const [preparedSources, setPreparedSources] = useState<Record<string, PreparedAudioSource>>({})
     const [audioLoadingKey, setAudioLoadingKey] = useState<string | null>(null)
@@ -287,90 +282,26 @@ function RecordingDetailView({ source, recording, errorKey }: RecordingDetailDat
         return (
             <section className="space-y-4 bg-base-100 px-6 py-8 lg:px-8">
                 <BackToRecordingsLink className="self-start" />
-                <DashboardStateCard className="text-base-content/70"><div className="flex items-start gap-3 text-base-content/70"><ExclamationTriangleIcon className="mt-0.5 h-5 w-5 text-warning" /><span>{displayedError ?? t('dashboard.recordingDetail.notFound')}</span></div></DashboardStateCard>
+                <DashboardStateCard className="text-body"><div className="flex items-start gap-3 text-body"><ExclamationTriangleIcon className="mt-0.5 h-5 w-5 text-warning" /><span>{displayedError ?? t('dashboard.recordingDetail.notFound')}</span></div></DashboardStateCard>
             </section>
         )
     }
 
     const hasApproximateSync = recording.outputFiles.some((file) => file.startOffsetMs === null)
-    const actualDurationSeconds = getActualRecordingDurationSeconds(recording)
     const userSources = Object.fromEntries(userGroups.flatMap((group) => {
         const source = preparedSources[`user:${recording.id}:${group.userId}`]
         return source ? [[group.userId, source] as const] : []
     }))
     const areTracksPrepared = userGroups.length > 0 && userGroups.every((group) => Boolean(userSources[group.userId]))
-    const allParticipants: DashboardRecordingParticipant[] = recording.participants?.length
-        ? recording.participants
-        : userGroups.map((group) => ({
-            userId: group.userId,
-            username: group.username,
-            avatarUrl: group.avatarUrl,
-        }))
 
     return (
-        <section className="space-y-0 bg-base-100">
-            <DashboardPageHeader
-                title={recording.channelName ?? t('dashboard.recordingDetail.channelFallback', { id: recording.channelId })}
-                description={
-                    <div className="space-y-3">
-                        <div className="space-y-3">
-                            <p>
-                                {t('dashboard.recordingDetail.requestedBy', { requester: recording.requesterName ?? recording.requesterId, requesterId: recording.requesterId, date: formatDateTime(recording.requestedAt) })}
-                                {' '}{t('dashboard.recordingDetail.reason')}: <span className="font-semibold text-base-content/80">{recording.reason}</span>
-                            </p>
-                            <div className="flex flex-wrap items-center gap-3">
-                                <RecordingMetaChip
-                                    label={t('dashboard.recordingDetail.chipDuration')}
-                                    toneClassName="border-[#00a86b]/80 bg-[#00a86b]/10 text-[#00a86b]"
-                                >
-                                    <span>{`${actualDurationSeconds ? formatDuration(actualDurationSeconds) : t('dashboard.recordingDetail.durationUnavailable')} / ${formatDuration(recording.durationSeconds)}`}</span>
-                                </RecordingMetaChip>
-                                <RecordingMetaChip
-                                    label={t('dashboard.recordingDetail.chipVoiceRoom')}
-                                    toneClassName="border-[#1520a6]/30 bg-[#1520a6]/12 text-[#1520a6]"
-                                >
-                                    <span>{recording.voiceRoomId ? `#${recording.voiceRoomId}` : t('dashboard.recordingDetail.noVoiceRoom')}</span>
-                                </RecordingMetaChip>
-                                <RecordingMetaChip
-                                    label={t('dashboard.recordingDetail.chipParticipants')}
-                                    toneClassName="border-[#5865F2]/30 bg-[#5865F2]/12 text-[#5865F2]"
-                                    leading={
-                                        <div className="-ml-[5px] flex -space-x-1.5">
-                                            {allParticipants.slice(0, 6).map((participant) => (
-                                                <div key={participant.userId} className="avatar">
-                                                    <div className="h-8 w-8 rounded-full border border-[#5865F2]/30 bg-base-200 text-[9px] font-black text-base-content shadow-none">
-                                                        {participant.avatarUrl ? (
-                                                            <img src={participant.avatarUrl} alt={participant.username} loading="lazy" crossOrigin="anonymous" />
-                                                        ) : (
-                                                            <div className="flex h-full w-full items-center justify-center uppercase">
-                                                                {(participant.username[0] ?? '?').toUpperCase()}
-                                                            </div>
-                                                        )}
-                                                    </div>
-                                                </div>
-                                            ))}
-                                        </div>
-                                    }
-                                >
-                                    <span>{allParticipants.length}</span>
-                                </RecordingMetaChip>
-                                <RecordingMetaChip
-                                    label={t('dashboard.recordingDetail.chipSegments')}
-                                    toneClassName="border-[#c35500]/80 bg-[#c35500]/10 text-[#c35500]"
-                                >
-                                    <span>{recording.outputFiles.length}</span>
-                                </RecordingMetaChip>
-                                <RecordingMetaChip
-                                    label={t('dashboard.recordingDetail.chipStatus')}
-                                    toneClassName={stopReasonToneClassName(recording.stopReason ?? null)}
-                                >
-                                    <span>{formatStopReason(recording.stopReason ?? null, t)}</span>
-                                </RecordingMetaChip>
-                            </div>
-                        </div>
-                    </div>
-                }
-                backButton={<BackToRecordingsLink />}
+        <section className="flex flex-col gap-4 bg-base-100 px-4 py-6 sm:px-6 lg:px-8">
+            <BackToRecordingsLink className="self-start" />
+
+            <RecordingSummaryCard
+                recording={recording}
+                userGroups={userGroups}
+                headingLevel="h1"
                 actions={
                     <ButtonOne
                         label={areTracksPrepared ? t('dashboard.recordingDetail.tracksLoaded') : t('dashboard.recordingDetail.loadTracks')}
@@ -381,9 +312,17 @@ function RecordingDetailView({ source, recording, errorKey }: RecordingDetailDat
                         disabled={areTracksPrepared || recording.outputFiles.length === 0}
                     />
                 }
+                extraChips={
+                    <RecordingMetaChip
+                        label={t('dashboard.recordingDetail.chipStatus')}
+                        toneClassName={stopReasonToneClassName(recording.stopReason ?? null)}
+                    >
+                        {formatStopReason(recording.stopReason ?? null, t)}
+                    </RecordingMetaChip>
+                }
             />
 
-            {displayedError ? <DashboardAlert tone="warning" icon={<ExclamationTriangleIcon className="h-5 w-5" />} className="mx-6 mt-6 lg:mx-8">{displayedError}</DashboardAlert> : null}
+            {displayedError ? <DashboardAlert tone="warning" icon={<ExclamationTriangleIcon className="h-5 w-5" />}>{displayedError}</DashboardAlert> : null}
 
             <RecordingSessionTracksPlayer
                 recording={recording}
@@ -397,9 +336,9 @@ function RecordingDetailView({ source, recording, errorKey }: RecordingDetailDat
                 downloadLoadingUserId={downloadLoadingKey}
             />
 
-            {hasApproximateSync ? <div className="mx-6 mt-6 rounded-2xl border border-warning/30 bg-warning/10 p-4 text-sm text-warning-content/80 lg:mx-8">{t('dashboard.recordingDetail.approximateSync')}</div> : null}
+            {hasApproximateSync ? <div className="rounded-2xl border border-warning/30 bg-warning/10 p-4 text-sm text-body">{t('dashboard.recordingDetail.approximateSync')}</div> : null}
 
-            {recording.errorMessage ? <div className="mx-6 mt-6 rounded-2xl border border-error/30 bg-error/8 p-4 text-sm text-error lg:mx-8"><div className="flex items-center gap-2 font-semibold"><XCircleIcon className="h-5 w-5" />{t('dashboard.recordingDetail.processingFailed')}</div><p className="mt-2 text-error/85">{recording.errorMessage}</p></div> : null}
+            {recording.errorMessage ? <div className="rounded-2xl border border-error/30 bg-error/8 p-4 text-sm text-error"><div className="flex items-center gap-2 font-semibold"><XCircleIcon className="h-5 w-5" />{t('dashboard.recordingDetail.processingFailed')}</div><p className="mt-2 text-error/85">{recording.errorMessage}</p></div> : null}
         </section>
     )
 }

@@ -12,6 +12,8 @@
     "validate:i18n": "node validate-i18n.ts"
   },
   "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^6.0.0",
+    "@fontsource-variable/inter": "^6.0.0",
     "@heroicons/react": "^2.2.0",
     "@tailwindcss/vite": "^4.3.5",
     "@wavesurfer/react": "^1.0.14",

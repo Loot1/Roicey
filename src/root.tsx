@@ -1,6 +1,8 @@
 import { Links, Meta, Outlet, Scripts, ScrollRestoration, useLocation } from 'react-router'
 import type { LinksFunction } from 'react-router'
 import stylesheet from './assets/css/index.css?url'
+import bodyFont from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url'
+import displayFont from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2?url'
 import i18n, { initI18n } from './config/i18n'
 import { THEME_COLOR } from './config/seoRoutes'
 import { resolveLocaleForPath } from './hooks/useLocale'
@@ -27,6 +29,9 @@ const apiOrigin = (() => {
 
 export const links: LinksFunction = () => [
     ...(apiOrigin ? [{ rel: 'preconnect', href: apiOrigin, crossOrigin: 'use-credentials' as const }] : []),
+    // Both draw the first screen of every page. Preloading spares them the wait for the stylesheet.
+    { rel: 'preload', href: bodyFont, as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' },
+    { rel: 'preload', href: displayFont, as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' },
     { rel: 'stylesheet', href: stylesheet },
     { rel: 'icon', href: '/favicon.ico', sizes: '32x32' },
     { rel: 'icon', type: 'image/png', href: '/favicon-32.png', sizes: '32x32' },

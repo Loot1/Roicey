@@ -12,24 +12,20 @@ type DocsTableProps<Row> = {
     columns: DocsTableColumn<Row>[]
     rows: Row[]
     rowKey?: (row: Row, index: number) => string
-    wrapperClassName?: string
-    tableClassName?: string
 }
 
 export function DocsTable<Row>({
     columns,
     rows,
     rowKey,
-    wrapperClassName = 'overflow-x-auto',
-    tableClassName = 'table w-full',
 }: DocsTableProps<Row>) {
     return (
-        <div className={wrapperClassName}>
-            <table className={tableClassName}>
+        <div className="overflow-x-auto rounded-2xl border border-line bg-surface">
+            <table className="w-full text-left text-[15px]">
                 <thead>
                     <tr>
                         {columns.map((column) => (
-                            <th key={column.key} scope="col" className={column.headerClassName}>
+                            <th key={column.key} scope="col" className={`eyebrow border-b border-line bg-inset px-5 py-3.5 text-xs text-muted ${column.headerClassName ?? ''}`}>
                                 {column.header}
                             </th>
                         ))}
@@ -37,9 +33,9 @@ export function DocsTable<Row>({
                 </thead>
                 <tbody>
                     {rows.map((row, rowIndex) => (
-                        <tr key={rowKey ? rowKey(row, rowIndex) : rowIndex}>
+                        <tr className="border-rule not-last:border-b" key={rowKey ? rowKey(row, rowIndex) : rowIndex}>
                             {columns.map((column) => (
-                                <td key={column.key} className={column.cellClassName}>
+                                <td key={column.key} className={`px-5 py-4 text-soft ${column.cellClassName ?? ''}`}>
                                     {column.render(row)}
                                 </td>
                             ))}

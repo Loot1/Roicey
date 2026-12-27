@@ -19,15 +19,13 @@ export function DocsStep({
     const { t } = useTranslation()
 
     return (
-        <div className="card border border-base-300 bg-base-200/50">
-            <div className="card-body">
-                <h3 className="card-title text-lg">
-                    {typeof step === 'number' ? <>{t('docs.step')} {step} : {title}</> : title}
-                </h3>
-                {description ? <p className={`text-sm text-base-content/70 ${action ? 'mb-3' : ''}`}>{description}</p> : null}
-                {action}
-                {children}
-            </div>
+        <div className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-5.5 text-[15px] text-body">
+            <h3 className="text-lg font-bold text-base-content">
+                {typeof step === 'number' ? <><span className="text-coral">{t('docs.step')} {step} :</span> {title}</> : title}
+            </h3>
+            {description ? <p>{description}</p> : null}
+            {action}
+            {children}
         </div>
     )
 }

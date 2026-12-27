@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { ChevronDownIcon } from '@heroicons/react/24/outline'
 
 type DocsCollapseProps = {
     /** Groups the panels: opening one closes its siblings, like a radio set. */
@@ -28,12 +29,13 @@ export function DocsCollapse({
         <details
             name={name}
             open={defaultOpen}
-            className="collapse collapse-arrow border border-base-300 bg-base-200/50"
+            className="group rounded-[14px] border border-edge bg-surface px-5.5"
         >
-            <summary className="collapse-title">
+            <summary className="flex min-h-15 cursor-pointer list-none items-center justify-between gap-4 py-3 text-[17px] [&::-webkit-details-marker]:hidden">
                 <h3 className="font-semibold">{title}</h3>
+                <ChevronDownIcon className="h-5 w-5 shrink-0 text-muted transition-transform group-open:rotate-180" strokeWidth={2} aria-hidden="true" />
             </summary>
-            <div className="collapse-content text-sm">{children}</div>
+            <div className="max-w-[70ch] pb-5 text-body">{children}</div>
         </details>
     )
 }

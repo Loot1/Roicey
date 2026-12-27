@@ -11,7 +11,7 @@
  */
 export const SITE_URL = 'https://voicey.fr'
 export const SITE_NAME = 'Voicey'
-export const THEME_COLOR = '#cf2d2d'
+export const THEME_COLOR = '#0b1220'
 
 /** Public profiles used as `sameAs` in the JSON-LD. Env-free, so build scripts can read them. */
 export const VOICEY_HELP_DISCORD_URL = 'https://discord.gg/QY37xT9cGW'
