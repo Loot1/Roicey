@@ -28,7 +28,7 @@ export function ButtonOne({
     const variantClassName = variant === 'primary'
         ? 'btn-primary'
         : variant === 'danger'
-            ? 'border-0 bg-error text-error-content hover:bg-error/90 disabled:bg-error/70'
+            ? 'border-edge bg-danger-tint text-danger hover:border-danger'
             : 'btn-ghost border-edge'
     const sizeClassName = size === 'sm' ? 'btn-sm' : ''
 

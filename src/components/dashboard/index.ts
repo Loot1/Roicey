@@ -1,7 +1,12 @@
+export { ConfirmDialog } from './ConfirmDialog'
 export { DashboardAlert } from './DashboardAlert'
-export { DashboardPageHeader } from './DashboardPageHeader'
+export { DashboardCard } from './DashboardCard'
+export { DashboardField } from './DashboardField'
+export { DashboardPage } from './DashboardPage'
+export { DashboardSearchField } from './DashboardSearchField'
 export { DashboardSelectField } from './DashboardSelectField'
 export { DashboardStateCard } from './DashboardStateCard'
+export { ParticipantAvatar } from './ParticipantAvatar'
 export { RecordingMetaChip } from './RecordingMetaChip'
 export { RecordingSummaryCard } from './RecordingSummaryCard'
 

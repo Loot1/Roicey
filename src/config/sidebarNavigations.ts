@@ -1,10 +1,14 @@
-import { AdjustmentsHorizontalIcon, BoltIcon, CommandLineIcon, MicrophoneIcon, QuestionMarkCircleIcon, ShieldCheckIcon, SpeakerWaveIcon } from '@heroicons/react/24/outline'
+import { AdjustmentsHorizontalIcon, BoltIcon, ClipboardDocumentListIcon, CommandLineIcon, MicrophoneIcon, NoSymbolIcon, QuestionMarkCircleIcon, ShieldCheckIcon, SpeakerWaveIcon, Squares2X2Icon } from '@heroicons/react/24/outline'
 
 type SidebarNavigationItem = {
     id: string
     title: string
     href: string
     end?: boolean
+}
+
+type SidebarDashboardNavigationItem = SidebarNavigationItem & {
+    icon: typeof CommandLineIcon
 }
 
 type SidebarDocumentationNavigationItem = SidebarNavigationItem & {
@@ -20,29 +24,34 @@ export const DASHBOARD_SIDEBAR_NAVIGATION = [
         id: 'overview',
         title: 'dashboard.layout.nav.overview',
         href: '/dashboard',
+        icon: Squares2X2Icon,
         end: true,
     },
     {
         id: 'settings',
         title: 'dashboard.layout.nav.settings',
         href: '/dashboard/settings',
+        icon: AdjustmentsHorizontalIcon,
     },
     {
         id: 'logs',
         title: 'dashboard.layout.nav.logs',
         href: '/dashboard/logs',
+        icon: ClipboardDocumentListIcon,
     },
     {
         id: 'recordings',
         title: 'dashboard.layout.nav.recordings',
         href: '/dashboard/recordings',
+        icon: SpeakerWaveIcon,
     },
     {
         id: 'record-restrictions',
         title: 'dashboard.layout.nav.recordRestrictions',
         href: '/dashboard/record-restrictions',
+        icon: NoSymbolIcon,
     },
-] as const satisfies SidebarNavigationItem[]
+] as const satisfies SidebarDashboardNavigationItem[]
 
 export const DOCS_SIDEBAR_NAVIGATION = [
     {

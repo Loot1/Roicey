@@ -1,25 +1,17 @@
-import type { ReactNode } from 'react'
+import type { ComponentType, ReactNode, SVGProps } from 'react'
+import { IconTile } from '../ui'
 
 type DashboardStateCardProps = {
     children: ReactNode
-    tone?: 'default' | 'muted' | 'dashed'
-    className?: string
+    Icon: ComponentType<SVGProps<SVGSVGElement>>
 }
 
-export function DashboardStateCard({
-    children,
-    tone = 'default',
-    className,
-}: DashboardStateCardProps) {
-    const toneClassName = tone === 'muted'
-        ? 'border border-base-300 bg-base-200/40'
-        : tone === 'dashed'
-            ? 'border border-dashed border-line bg-surface'
-            : 'border border-line bg-surface'
-
+/** Stands in for content that is empty or unavailable. */
+export function DashboardStateCard({ children, Icon }: DashboardStateCardProps) {
     return (
-        <div className={['rounded-[1.5rem] p-8 shadow-sm', toneClassName, className].filter(Boolean).join(' ')}>
-            {children}
+        <div className="flex flex-col items-center gap-4 rounded-2xl border border-dashed border-edge px-6 py-12 text-center text-[15px] text-body">
+            <IconTile Icon={Icon} />
+            <p className="max-w-[480px]">{children}</p>
         </div>
     )
 }

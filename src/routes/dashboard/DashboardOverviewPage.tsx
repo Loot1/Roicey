@@ -1,7 +1,8 @@
-import { Cog6ToothIcon, GlobeAltIcon, ShieldCheckIcon, SparklesIcon } from '@heroicons/react/24/outline'
+import { Cog6ToothIcon, KeyIcon, ShieldCheckIcon, SparklesIcon } from '@heroicons/react/24/outline'
 import { useOutletContext } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { DashboardPageHeader } from '../../components/dashboard'
+import { DashboardPage } from '../../components/dashboard'
+import { IconTile } from '../../components/ui'
 import type { DashboardLayoutContextValue } from '../../types'
 
 function checkPermissions(permissions: string): { hasPerm: boolean; reason: string } {
@@ -46,28 +47,32 @@ export function DashboardOverviewPage() {
     const stats = [
         {
             id: 'status',
-            icon: <ShieldCheckIcon className="h-5 w-5" />,
+            needsAttention: false,
+            Icon: ShieldCheckIcon,
             label: t('dashboard.overview.statStatusLabel'),
             value: guild.owner ? t('dashboard.overview.statStatusOwner') : t('dashboard.overview.statStatusManager'),
             description: t('dashboard.overview.statStatusDesc'),
         },
         {
             id: 'bot',
-            icon: <SparklesIcon className="h-5 w-5" />,
+            needsAttention: !guild.botInGuild,
+            Icon: SparklesIcon,
             label: t('dashboard.overview.statBotLabel'),
             value: guild.botInGuild ? t('dashboard.overview.statBotPresent') : t('dashboard.overview.statBotAbsent'),
             description: guild.botInGuild ? t('dashboard.overview.statBotPresentDesc') : t('dashboard.overview.statBotAbsentDesc'),
         },
         {
             id: 'permissions',
-            icon: <GlobeAltIcon className="h-5 w-5" />,
+            needsAttention: !hasPerm,
+            Icon: KeyIcon,
             label: t('dashboard.overview.statPermLabel'),
             value: hasPerm ? t('dashboard.overview.statPermOk') : t('dashboard.overview.statPermFail'),
             description: hasPerm ? t('dashboard.overview.statPermOkDesc') : t('dashboard.overview.statPermFailDesc'),
         },
         {
             id: 'access',
-            icon: <Cog6ToothIcon className="h-5 w-5" />,
+            needsAttention: false,
+            Icon: Cog6ToothIcon,
             label: t('dashboard.overview.statAccessLabel'),
             value: t('dashboard.overview.statAccessValue'),
             description: t('dashboard.overview.statAccessDesc'),
@@ -75,27 +80,23 @@ export function DashboardOverviewPage() {
     ]
 
     return (
-        <section className="space-y-0 bg-base-100">
-            <DashboardPageHeader
-                title={t('dashboard.overview.title')}
-                description={guild.owner ? t('dashboard.overview.descOwner') : t('dashboard.overview.descManager')}
-            />
-
-            <div className="px-6 py-6 lg:px-8">
-                <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-                    {stats.map((stat) => (
-                        <div key={stat.id} className="rounded-[1.4rem] border border-line bg-surface p-5 shadow-sm">
-                            <div className="mb-3 flex items-center gap-3 text-primary">
-                                {stat.icon}
-                                <p className="text-sm font-semibold uppercase tracking-[0.16em] text-muted">{stat.label}</p>
-                            </div>
-                            <p className="text-2xl font-black">{stat.value}</p>
-                            <div className="mt-1 text-sm text-body">{stat.description}</div>
+        <DashboardPage
+            title={t('dashboard.overview.title')}
+            description={guild.owner ? t('dashboard.overview.descOwner') : t('dashboard.overview.descManager')}
+        >
+            <div className="grid gap-4 sm:grid-cols-2 2xl:grid-cols-4">
+                {stats.map((stat) => (
+                    <div key={stat.id} className="flex items-start gap-4 rounded-2xl border border-line bg-surface p-4 sm:p-6">
+                        <IconTile Icon={stat.Icon} tone={stat.needsAttention ? 'coral' : 'sky'} />
+                        <div className="flex min-w-0 flex-col gap-1">
+                            <p className="eyebrow text-xs text-muted">{stat.label}</p>
+                            <p className="text-[22px] font-bold leading-snug">{stat.value}</p>
+                            <p className="text-sm text-body">{stat.description}</p>
                         </div>
-                    ))}
-                </div>
+                    </div>
+                ))}
             </div>
-        </section>
+        </DashboardPage>
     )
 }
 

@@ -3,7 +3,7 @@
         "layout": {
             "loadingTitle": "Connexion au dashboard",
             "noSession": "Aucune session Discord active.",
-            "authError": "La connexion Discord a échoué. Réessaie pour continuer.",
+            "authError": "La connexion Discord a échoué. Réessayez pour continuer.",
             "loadError": "Impossible de charger les données du dashboard pour le moment.",
             "addVoicey": "Ajouter Voicey",
             "nav": {
@@ -13,23 +13,23 @@
                 "recordings": "Enregistrements",
                 "recordRestrictions": "Restrictions d'enregistrement"
             },
-            "loadingDesc": "Chargement de ta session Discord en cours...",
-            "authCancelled": "Connexion Discord annulée. Relance la connexion si tu veux accéder au dashboard.",
+            "loadingDesc": "Chargement de votre session Discord en cours...",
+            "authCancelled": "Connexion Discord annulée. Relancez la connexion si vous voulez accéder au dashboard.",
             "serverSection": "Serveur",
             "noServer": "Aucun serveur gérable trouvé.",
             "addVoiceyDesc": "Inviter le bot sur un serveur",
             "roleOwner": "Propriétaire",
             "roleMember": "Membre",
             "navSection": "Navigation",
-            "selectServer": "Sélectionne un serveur dans la sidebar pour accéder à cette section du dashboard.",
+            "selectServer": "Sélectionnez un serveur dans le menu latéral pour accéder à cette section du dashboard.",
             "mobileTitle": "Dashboard",
             "noGuild": "Aucun serveur",
             "reconnectButton": "Reconnecter Discord"
         },
         "overview": {
             "title": "Vue d'ensemble",
-            "descOwner": "Tu es propriétaire de cette guilde.",
-            "descManager": "Tu disposes d'un accès de gestion sur cette guilde.",
+            "descOwner": "Vous êtes propriétaire de cette guilde.",
+            "descManager": "Vous disposez d'un accès de gestion sur cette guilde.",
             "statStatusLabel": "Statut",
             "statStatusOwner": "Propriétaire",
             "statStatusManager": "Gestionnaire",
@@ -40,13 +40,13 @@
             "statBotPresentDesc": "Le bot est déjà connecté à cette guilde.",
             "statBotAbsentDesc": "Le bot doit rejoindre cette guilde avant la configuration.",
             "statPermLabel": "Permissions",
-            "statPermOk": "✓ Complètes",
-            "statPermFail": "✗ Insuffisantes",
+            "statPermOk": "Complètes",
+            "statPermFail": "Insuffisantes",
             "statPermOkDesc": "Le bot dispose de toutes les permissions nécessaires.",
             "statPermFailDesc": "Le bot manque de permissions pour fonctionner correctement.",
             "statAccessLabel": "Accès",
             "statAccessValue": "Dashboard prêt",
-            "statAccessDesc": "Passe à la configuration pour modifier les paramètres du serveur."
+            "statAccessDesc": "Passez à la configuration pour modifier les paramètres du serveur."
         },
         "settings": {
             "title": "Configuration",
@@ -60,14 +60,14 @@
             "logChannelPlaceholder": "Aucun salon",
             "noRoles": "Aucun rôle disponible pour ce serveur.",
             "saveSuccess": "Configuration sauvegardée avec succès.",
-            "saveError": "La sauvegarde a échoué. Vérifie les valeurs puis réessaie.",
+            "saveError": "La sauvegarde a échoué. Vérifiez les valeurs puis réessayez.",
             "loadError": "Impossible de charger la configuration de ce serveur.",
             "noAccessDesc": "Cette section est réservée aux administrateurs de la guilde.",
-            "noAccessText": "Tu dois avoir la permission Administrateur sur ce serveur pour modifier la configuration.",
-            "description": "Ajuste les paramètres du serveur, les salons utilisés par Voicey et les rôles autorisés à gérer les salons vocaux.",
+            "noAccessText": "Vous devez avoir la permission Administrateur sur ce serveur pour modifier la configuration.",
+            "description": "Ajustez les paramètres du serveur, les salons utilisés par Voicey et les rôles autorisés à gérer les salons vocaux.",
             "saveButton": "Sauvegarder",
             "docsText": "Envie d'en savoir plus sur les paramètres de configuration et leurs effets ?",
-            "docsButton": "Consulte la documentation",
+            "docsButton": "Consulter la documentation",
             "channelsSectionBadge": "Canaux",
             "channelsSection": "Structure vocale",
             "maxMembersLabel": "Limite par défaut (1-99)",
@@ -77,13 +77,13 @@
             "invalidMaxMembers": "Le nombre de places par défaut doit être compris entre 1 et 99.",
             "invalidDuration": "La durée d'enregistrement par défaut doit être comprise entre 10 et 180 secondes.",
             "unsavedTitle": "Modifications non sauvegardées",
-            "unsavedMessage": "Tu as des modifications non sauvegardées. Si tu quittes cette page, elles seront perdues.",
+            "unsavedMessage": "Vous avez des modifications non sauvegardées. Si vous quittez cette page, elles seront perdues.",
             "unsavedConfirm": "Quitter sans sauvegarder",
             "unsavedCancel": "Rester sur la page"
         },
         "logs": {
             "title": "Logs",
-            "description": "Consulte l'historique des événements et actions liées à ce serveur.",
+            "description": "Consultez l'historique des événements et actions liées à ce serveur.",
             "placeholder": "L'interface des logs sera disponible ici."
         },
         "restrictions": {
@@ -92,6 +92,7 @@
             "loading": "Chargement des sanctions...",
             "activeCount_one": "{{count}} sanction active",
             "activeCount_other": "{{count}} sanctions actives",
+            "searchLabel": "Rechercher une sanction",
             "searchPlaceholder": "Rechercher un utilisateur banni par ID Discord",
             "addedBy": "Ajoutée par {{executor}} ({{executorId}}) le {{date}} • Motif : {{reason}}",
             "loadError": "Impossible de charger les sanctions d'enregistrement pour ce serveur.",
@@ -109,12 +110,13 @@
         },
         "recordings": {
             "title": "Recherche d'enregistrement",
-            "description": "Colle un lien de message Discord ou l'URL de la pièce jointe ZIP pour ouvrir la relecture détaillée.",
+            "description": "Collez un lien de message Discord ou l'URL de la pièce jointe ZIP pour ouvrir la relecture détaillée.",
             "placeholder": "https://discord.com/channels/... ou https://cdn.discordapp.com/attachments/.../recording-123.zip",
             "hint": "Une seule source est nécessaire pour ouvrir la relecture détaillée.",
+            "sourceLabel": "Lien du message ou de l'archive",
             "clearSource": "Effacer la source",
             "openButton": "Ouvrir le détail",
-            "invalidSource": "Colle un lien Discord de message ou une URL de pièce jointe ZIP."
+            "invalidSource": "Collez un lien Discord de message ou une URL de pièce jointe ZIP."
         },
         "recordingDetail": {
             "backButton": "Retour aux enregistrements",
@@ -144,7 +146,6 @@
             "approximateSync": "Certains segments ne possèdent pas encore d'offset exact. La timeline reste lisible, mais la synchronisation peut être approximative sur les anciens enregistrements.",
             "processingFailed": "Échec de traitement"
         },
-        "avatarAlt": "Avatar de {{name}}",
         "dateUnavailable": "Pas encore disponible"
     },
     "demo": {

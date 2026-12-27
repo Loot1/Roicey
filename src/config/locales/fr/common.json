@@ -50,8 +50,8 @@
         },
         "setup": {
             "title": "Prêt en 3 étapes.",
-            "step1": "Invite le bot",
-            "step2": "Configure avec <command>/config</command>",
+            "step1": "Invitez le bot",
+            "step2": "Configurez avec <command>/config</command>",
             "step3": "C'est parti !",
             "faq": {
                 "q1": "Qui peut voir les enregistrements ?",
@@ -62,14 +62,14 @@
                 "a3": "Oui, dès qu'un salon temporaire est vide, Voicey le supprime.",
                 "title": "Questions fréquentes"
             },
-            "step1Desc": "Un clic sur « Ajouter Voicey », puis choisis ton serveur.",
+            "step1Desc": "Un clic sur « Ajouter Voicey », puis choisissez votre serveur.",
             "step2Desc": "Salon générateur, salon de logs, rôles de modération.",
-            "step3Desc": "Tes membres rejoignent le salon générateur, Voicey s'occupe du reste.",
+            "step3Desc": "Vos membres rejoignent le salon générateur, Voicey s'occupe du reste.",
             "link": "Suivre le démarrage rapide"
         },
         "cta": {
-            "title": "Prêt à fluidifier ton vocal Discord ?",
-            "description": "Installe Voicey et donne à tes membres des salons vocaux simples à utiliser, avec une vraie boîte à outils de modération.",
+            "title": "Prêt à fluidifier votre vocal Discord ?",
+            "description": "Installez Voicey et donnez à vos membres des salons vocaux simples à utiliser, avec une vraie boîte à outils de modération.",
             "docs": "Lire la documentation"
         },
         "dataError": "Impossible de charger les données publiques de Voicey pour le moment.",

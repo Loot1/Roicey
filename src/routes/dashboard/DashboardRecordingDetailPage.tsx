@@ -280,9 +280,9 @@ function RecordingDetailView({ source, recording, errorKey }: RecordingDetailDat
 
     if (!recording) {
         return (
-            <section className="space-y-4 bg-base-100 px-6 py-8 lg:px-8">
+            <section className="flex flex-col gap-4 bg-base-100 px-4 py-6 sm:px-6 lg:px-8">
                 <BackToRecordingsLink className="self-start" />
-                <DashboardStateCard className="text-body"><div className="flex items-start gap-3 text-body"><ExclamationTriangleIcon className="mt-0.5 h-5 w-5 text-warning" /><span>{displayedError ?? t('dashboard.recordingDetail.notFound')}</span></div></DashboardStateCard>
+                <DashboardStateCard Icon={ExclamationTriangleIcon}>{displayedError ?? t('dashboard.recordingDetail.notFound')}</DashboardStateCard>
             </section>
         )
     }
@@ -322,7 +322,7 @@ function RecordingDetailView({ source, recording, errorKey }: RecordingDetailDat
                 }
             />
 
-            {displayedError ? <DashboardAlert tone="warning" icon={<ExclamationTriangleIcon className="h-5 w-5" />}>{displayedError}</DashboardAlert> : null}
+            {displayedError ? <DashboardAlert tone="warning">{displayedError}</DashboardAlert> : null}
 
             <RecordingSessionTracksPlayer
                 recording={recording}
