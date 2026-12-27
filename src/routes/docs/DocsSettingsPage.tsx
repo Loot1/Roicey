@@ -84,6 +84,28 @@ export function DocsSettingsPage() {
             description: t('docs.settings.s5Desc'),
             type: t('docs.settings.typeDuration'),
         },
+        {
+            id: 'room-name',
+            setting: t('docs.settings.s6Name'),
+            description: (
+                <>
+                    {t('docs.settings.s6DescPre')} <DocsCode>{'{username}'}</DocsCode> {t('docs.settings.s6DescPost')}
+                </>
+            ),
+            type: t('docs.settings.typeText'),
+        },
+        {
+            id: 'room-rename',
+            setting: t('docs.settings.s7Name'),
+            description: t('docs.settings.s7Desc'),
+            type: t('docs.settings.typeToggle'),
+        },
+        {
+            id: 'room-delete',
+            setting: t('docs.settings.s8Name'),
+            description: t('docs.settings.s8Desc'),
+            type: t('docs.settings.typeToggle'),
+        },
     ]
 
     return (

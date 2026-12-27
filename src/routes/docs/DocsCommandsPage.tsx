@@ -1,6 +1,6 @@
 import type { ComponentType, SVGProps } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ArrowsRightLeftIcon, HandRaisedIcon, LockClosedIcon, MicrophoneIcon, NoSymbolIcon, UsersIcon } from '@heroicons/react/24/outline'
+import { ArrowsRightLeftIcon, HandRaisedIcon, LockClosedIcon, MicrophoneIcon, NoSymbolIcon, PencilSquareIcon, TrashIcon, UsersIcon } from '@heroicons/react/24/outline'
 import { DocsCode } from '../../components/docs/DocsCode'
 import { DocsPageHeader } from '../../components/docs/DocsPageHeader'
 import { DocsTable } from '../../components/docs/DocsTable'
@@ -80,6 +80,8 @@ export function DocsCommandsPage() {
         { title: t('docs.commands.btn3Title'), description: t('docs.commands.btn3Desc'), Icon: ArrowsRightLeftIcon },
         { title: t('docs.commands.btn4Title'), description: t('docs.commands.btn4Desc'), Icon: NoSymbolIcon, className: 'bg-danger-tint text-danger' },
         { title: t('docs.commands.btn5Title'), description: t('docs.commands.btn5Desc'), Icon: MicrophoneIcon, className: 'bg-primary text-primary-content' },
+        { title: t('docs.commands.btn6Title'), description: t('docs.commands.btn6Desc'), Icon: PencilSquareIcon },
+        { title: t('docs.commands.btn7Title'), description: t('docs.commands.btn7Desc'), Icon: TrashIcon, className: 'bg-danger-tint text-danger' },
     ]
 
     return (

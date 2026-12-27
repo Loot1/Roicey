@@ -23,6 +23,10 @@ export interface GuildDashboardConfig {
     logChannelId: string | null
     defaultMaxMembers: number
     defaultRecordingDurationSeconds: number
+    /** `null`: the bot's default name */
+    defaultVoiceRoomName: string | null
+    renameEnabled: boolean
+    deleteEnabled: boolean
     adminRolesIds: string[]
 }
 

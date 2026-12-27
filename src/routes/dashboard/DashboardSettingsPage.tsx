@@ -17,6 +17,9 @@ interface ConfigFormState {
     logChannelId: string
     defaultMaxMembers: string
     defaultRecordingDurationSeconds: string
+    defaultVoiceRoomName: string
+    renameEnabled: boolean
+    deleteEnabled: boolean
     adminRolesIds: string[]
 }
 
@@ -26,6 +29,9 @@ const defaultFormValues: ConfigFormState = {
     logChannelId: '',
     defaultMaxMembers: '7',
     defaultRecordingDurationSeconds: '60',
+    defaultVoiceRoomName: '',
+    renameEnabled: false,
+    deleteEnabled: false,
     adminRolesIds: [],
 }
 
@@ -100,6 +106,9 @@ function toFormState(config: GuildDashboardConfig | null): ConfigFormState {
         logChannelId: config.logChannelId ?? '',
         defaultMaxMembers: String(config.defaultMaxMembers),
         defaultRecordingDurationSeconds: String(config.defaultRecordingDurationSeconds),
+        defaultVoiceRoomName: config.defaultVoiceRoomName ?? '',
+        renameEnabled: config.renameEnabled,
+        deleteEnabled: config.deleteEnabled,
         adminRolesIds: config.adminRolesIds,
     }
 }
@@ -233,6 +242,9 @@ function SettingsForm({ guildId, settings: { config, options, loadFailed } }: { 
                 logChannelId: data.logChannelId,
                 defaultMaxMembers: maxMembers,
                 defaultRecordingDurationSeconds: recordingDurationSeconds,
+                defaultVoiceRoomName: data.defaultVoiceRoomName.trim(),
+                renameEnabled: data.renameEnabled,
+                deleteEnabled: data.deleteEnabled,
                 adminRolesIds: data.adminRolesIds,
             },
         } satisfies SaveRequest, { method: 'put', encType: 'application/json' })
@@ -328,6 +340,40 @@ function SettingsForm({ guildId, settings: { config, options, loadFailed } }: { 
                                 disabled={isDisabled}
                             />
                         </DashboardField>
+                    </div>
+                </DashboardCard>
+
+                <DashboardCard eyebrow={t('dashboard.settings.roomsSectionBadge')} title={t('dashboard.settings.roomsSection')}>
+                    <div className="flex flex-col gap-4">
+                        <DashboardField label={t('dashboard.settings.roomNameLabel')}>
+                            <input
+                                type="text"
+                                maxLength={100}
+                                placeholder={t('dashboard.settings.roomNamePlaceholder')}
+                                aria-describedby="room-name-hint"
+                                className="input w-full border-edge"
+                                {...form.register('defaultVoiceRoomName')}
+                                disabled={isDisabled}
+                            />
+                            <span id="room-name-hint" className="text-sm text-muted">{t('dashboard.settings.roomNameHint')}</span>
+                        </DashboardField>
+
+                        <div className="flex flex-col gap-0.5 rounded-[14px] border border-line bg-inset p-2">
+                            {([
+                                ['renameEnabled', t('dashboard.settings.renameEnabledLabel')],
+                                ['deleteEnabled', t('dashboard.settings.deleteEnabledLabel')],
+                            ] as const).map(([name, label]) => (
+                                <label key={name} className="flex min-h-11 cursor-pointer items-center gap-3 rounded-[10px] px-3 text-[15px] transition-colors hover:bg-chip">
+                                    <input
+                                        type="checkbox"
+                                        className="checkbox checkbox-primary checkbox-sm border-edge"
+                                        {...form.register(name)}
+                                        disabled={isDisabled}
+                                    />
+                                    <span className="min-w-0">{label}</span>
+                                </label>
+                            ))}
+                        </div>
                     </div>
                 </DashboardCard>
 
