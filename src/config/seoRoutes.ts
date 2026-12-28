@@ -75,6 +75,7 @@ export const SHELL_ROUTES = [
     '/dashboard',
     '/dashboard/settings',
     '/dashboard/logs',
+    '/dashboard/stats',
     '/dashboard/recordings',
     '/dashboard/recordings/detail',
     '/dashboard/record-restrictions',

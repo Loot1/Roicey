@@ -8,6 +8,7 @@ interface SelectOption {
 
 interface DashboardSelectFieldProps<TFieldValues extends FieldValues> {
     label: string
+    hint?: string
     control: Control<TFieldValues>
     name: Path<TFieldValues>
     disabled?: boolean
@@ -17,19 +18,23 @@ interface DashboardSelectFieldProps<TFieldValues extends FieldValues> {
 
 export function DashboardSelectField<TFieldValues extends FieldValues>({
     label,
+    hint,
     control,
     name,
     disabled = false,
     placeholder,
     options,
 }: DashboardSelectFieldProps<TFieldValues>) {
+    const hintId = hint ? `${name}-hint` : undefined
+
     return (
         <Controller
             control={control}
             name={name}
             render={({ field }) => (
-                <DashboardField label={label}>
+                <DashboardField label={label} hint={hint} hintId={hintId}>
                     <select
+                        aria-describedby={hintId}
                         className="select w-full border-edge"
                         value={field.value}
                         onChange={field.onChange}

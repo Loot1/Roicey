@@ -57,6 +57,7 @@ export default [
                 index('./routes/dashboard/DashboardOverviewPage.tsx'),
                 route('settings', './routes/dashboard/DashboardSettingsPage.tsx'),
                 route('logs', './routes/dashboard/DashboardLogsViewerPage.tsx'),
+                route('stats', './routes/dashboard/DashboardStatsPage.tsx'),
                 route('record-restrictions', './routes/dashboard/DashboardRecordRestrictionsPage.tsx'),
                 route('recordings', './routes/dashboard/DashboardRecordingsPage.tsx'),
                 route('recordings/detail', './routes/dashboard/DashboardRecordingDetailPage.tsx'),
