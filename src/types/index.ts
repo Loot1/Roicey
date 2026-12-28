@@ -1,6 +1,7 @@
 export type { DashboardLayoutContextValue } from './dashboard-layout-context-value'
 export type { DashboardLogEvent, DashboardLogMember, DashboardLogRoom, DashboardLogsFilters, DashboardLogsPage, VoiceRoomDeletionReason } from './dashboard-log'
 export type { DashboardRecording, DashboardRecordingFile, DashboardRecordingParticipant, RecordingStopReason } from './dashboard-recording'
+export type { DashboardStats, DashboardStatsActivity, DashboardStatsBannedMember, DashboardStatsMember, DashboardStatsRank, DashboardStatsTotal } from './dashboard-stats'
 export type { DiscordGuild } from './discord-guild'
 export type { DiscordUser } from './discord-user'
 export type { FeaturedServer } from './featured-server'

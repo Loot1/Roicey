@@ -21,7 +21,7 @@ export type DashboardLogEvent = {
     | {
         type: 'room_created'
         room: DashboardLogRoom
-        /** Current or last owner: the creator is not kept after a transfer */
+        /** Current or last owner, not the creator after a transfer */
         owner: DashboardLogMember
         /** `null`: open, or closed before deletions were dated */
         deletedAt: string | null

@@ -1,4 +1,4 @@
-import type { DashboardLogsFilters, DashboardLogsPage, DashboardRecordRestriction, DashboardRecording, DiscordGuild, DiscordUser, FeaturedServer, GuildDashboardConfigInput, GuildDashboardOptions } from '../types'
+import type { DashboardLogsFilters, DashboardLogsPage, DashboardRecordRestriction, DashboardRecording, DashboardStats, DiscordGuild, DiscordUser, FeaturedServer, GuildDashboardConfigInput, GuildDashboardOptions } from '../types'
 
 const AUTH_CHANGED_EVENT = 'voicey-auth-changed'
 
@@ -63,6 +63,10 @@ interface ResolveRecordingResponse {
 
 interface GuildLogsResponse {
     logs: DashboardLogsPage
+}
+
+interface GuildStatsResponse {
+    stats: DashboardStats
 }
 
 interface GuildRecordRestrictionsResponse {
@@ -221,6 +225,13 @@ export async function getGuildDashboardLogs(guildId: string, filters: DashboardL
     const params = Object.fromEntries(Object.entries({ ...filters, before: before ?? '' }).filter(([, value]) => value))
     const data = await requestJson<GuildLogsResponse>(`/dashboard/guilds/${guildId}/logs`, { params })
     return data.logs
+}
+
+/** The server's statistics over the last `days` days, or since the beginning. Days and hours follow the visitor's timezone. */
+export async function getGuildDashboardStats(guildId: string, days: string | null): Promise<DashboardStats> {
+    const { timeZone } = new Intl.DateTimeFormat().resolvedOptions()
+    const data = await requestJson<GuildStatsResponse>(`/dashboard/guilds/${guildId}/stats`, { params: { timezone: timeZone, ...(days ? { days } : {}) } })
+    return data.stats
 }
 
 export async function getGuildDashboardRecordRestrictions(guildId: string): Promise<DashboardRecordRestriction[]> {

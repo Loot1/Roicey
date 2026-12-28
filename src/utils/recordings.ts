@@ -44,7 +44,11 @@ export function formatDuration(seconds: number): string {
 
 /** How long a voice room lasted: `2 h 43 min`, `12 min`, `< 1 min`. */
 export function formatRoomLifetime(createdAt: string, deletedAt: string): string {
-    const totalMinutes = Math.floor((new Date(deletedAt).getTime() - new Date(createdAt).getTime()) / 60_000)
+    return formatLifetime((new Date(deletedAt).getTime() - new Date(createdAt).getTime()) / 1_000)
+}
+
+export function formatLifetime(seconds: number): string {
+    const totalMinutes = Math.floor(seconds / 60)
 
     if (totalMinutes < 1) {
         return '< 1 min'
