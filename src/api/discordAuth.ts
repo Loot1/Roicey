@@ -1,4 +1,4 @@
-import type { DashboardRecordRestriction, DashboardRecording, DiscordGuild, DiscordUser, FeaturedServer, GuildDashboardConfigInput, GuildDashboardOptions } from '../types'
+import type { DashboardLogsFilters, DashboardLogsPage, DashboardRecordRestriction, DashboardRecording, DiscordGuild, DiscordUser, FeaturedServer, GuildDashboardConfigInput, GuildDashboardOptions } from '../types'
 
 const AUTH_CHANGED_EVENT = 'voicey-auth-changed'
 
@@ -59,6 +59,10 @@ let publicHomeStatsInflight: Promise<PublicHomeStats> | null = null
 
 interface ResolveRecordingResponse {
     recording: DashboardRecording
+}
+
+interface GuildLogsResponse {
+    logs: DashboardLogsPage
 }
 
 interface GuildRecordRestrictionsResponse {
@@ -210,6 +214,13 @@ export async function saveGuildDashboardConfig(
 export async function getGuildDashboardOptions(guildId: string): Promise<GuildDashboardOptions> {
     const data = await requestJson<GuildOptionsResponse>(`/dashboard/guilds/${guildId}/options`)
     return data.options
+}
+
+/** One page of the server's history, newest first. `before` is the previous page's `nextBefore`. */
+export async function getGuildDashboardLogs(guildId: string, filters: DashboardLogsFilters, before?: string): Promise<DashboardLogsPage> {
+    const params = Object.fromEntries(Object.entries({ ...filters, before: before ?? '' }).filter(([, value]) => value))
+    const data = await requestJson<GuildLogsResponse>(`/dashboard/guilds/${guildId}/logs`, { params })
+    return data.logs
 }
 
 export async function getGuildDashboardRecordRestrictions(guildId: string): Promise<DashboardRecordRestriction[]> {

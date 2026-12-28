@@ -42,6 +42,19 @@ export function formatDuration(seconds: number): string {
     return `${minutes} min ${remainingSeconds}s`
 }
 
+/** How long a voice room lasted: `2 h 43 min`, `12 min`, `< 1 min`. */
+export function formatRoomLifetime(createdAt: string, deletedAt: string): string {
+    const totalMinutes = Math.floor((new Date(deletedAt).getTime() - new Date(createdAt).getTime()) / 60_000)
+
+    if (totalMinutes < 1) {
+        return '< 1 min'
+    }
+
+    const hours = Math.floor(totalMinutes / 60)
+    const minutes = totalMinutes % 60
+    return [hours ? `${hours} h` : '', minutes ? `${minutes} min` : ''].filter(Boolean).join(' ')
+}
+
 /**
  * `1,5 Mo` in French, `1.5 MB` in English. Starts at the kilobyte: Intl has no
  * short English form for bytes (`512 byte`), and a track is never that small.
