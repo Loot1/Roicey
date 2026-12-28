@@ -1,0 +1,1 @@
+import{t}from"./discordAuth-DpRXxC_l.js";async function e({request:e}){let{guildId:n,restrictionId:r}=await e.json();try{return await t(n,r),{deleted:!0}}catch{return{deleted:!1}}}export{e as clientAction};

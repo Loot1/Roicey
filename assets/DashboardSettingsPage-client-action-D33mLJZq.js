@@ -1,0 +1,1 @@
+import{g as e}from"./discordAuth-DpRXxC_l.js";async function t({request:t}){let{guildId:n,config:r}=await t.json();try{return await e(n,r),{saved:!0}}catch{return{saved:!1}}}export{t as clientAction};
