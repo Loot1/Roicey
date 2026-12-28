@@ -290,80 +290,60 @@ function SettingsForm({ guildId, settings: { config, options, loadFailed } }: { 
             ) : null}
 
             <form id={formId} onSubmit={form.handleSubmit(handleSaveConfig)} className="flex flex-col gap-4">
-                <DashboardCard eyebrow={t('dashboard.settings.channelsSectionBadge')} title={t('dashboard.settings.channelsSection')}>
-                    <div className="grid gap-4 md:grid-cols-2">
-                        <DashboardSelectField
-                            control={form.control}
-                            name="categoryId"
-                            label={t('dashboard.settings.categoryLabel')}
-                            placeholder={t('dashboard.settings.categoryPlaceholder')}
-                            options={options.categories}
-                            disabled={isDisabled}
-                        />
-
-                        <DashboardSelectField
-                            control={form.control}
-                            name="createChannelId"
-                            label={t('dashboard.settings.createChannelLabel')}
-                            placeholder={t('dashboard.settings.createChannelPlaceholder')}
-                            options={options.voiceChannels}
-                            disabled={isDisabled}
-                        />
-
-                        <DashboardSelectField
-                            control={form.control}
-                            name="logChannelId"
-                            label={t('dashboard.settings.logChannelLabel')}
-                            placeholder={t('dashboard.settings.logChannelPlaceholder')}
-                            options={options.logChannels}
-                            disabled={isDisabled}
-                        />
-
-                        <DashboardField label={t('dashboard.settings.maxMembersLabel')}>
-                            <input
-                                type="number"
-                                min={1}
-                                max={99}
-                                className="input w-full border-edge"
-                                {...form.register('defaultMaxMembers')}
-                                disabled={isDisabled}
-                            />
-                        </DashboardField>
-
-                        <DashboardField label={t('dashboard.settings.durationLabel')}>
-                            <input
-                                type="number"
-                                min={10}
-                                max={180}
-                                className="input w-full border-edge"
-                                {...form.register('defaultRecordingDurationSeconds')}
-                                disabled={isDisabled}
-                            />
-                        </DashboardField>
-                    </div>
-                </DashboardCard>
-
                 <DashboardCard eyebrow={t('dashboard.settings.roomsSectionBadge')} title={t('dashboard.settings.roomsSection')}>
-                    <div className="flex flex-col gap-4">
-                        <DashboardField label={t('dashboard.settings.roomNameLabel')}>
-                            <input
-                                type="text"
-                                maxLength={100}
-                                placeholder={t('dashboard.settings.roomNamePlaceholder')}
-                                aria-describedby="room-name-hint"
-                                className="input w-full border-edge"
-                                {...form.register('defaultVoiceRoomName')}
+                    <div className="flex flex-col gap-1">
+                        <div className="grid gap-4 md:grid-cols-2">
+                            <DashboardSelectField
+                                control={form.control}
+                                name="categoryId"
+                                label={t('dashboard.settings.categoryLabel')}
+                                hint={t('dashboard.settings.categoryHint')}
+                                placeholder={t('dashboard.settings.categoryPlaceholder')}
+                                options={options.categories}
                                 disabled={isDisabled}
                             />
-                            <span id="room-name-hint" className="text-sm text-muted">{t('dashboard.settings.roomNameHint')}</span>
-                        </DashboardField>
 
-                        <div className="flex flex-col gap-0.5 rounded-[14px] border border-line bg-inset p-2">
+                            <DashboardSelectField
+                                control={form.control}
+                                name="createChannelId"
+                                label={t('dashboard.settings.createChannelLabel')}
+                                hint={t('dashboard.settings.createChannelHint')}
+                                placeholder={t('dashboard.settings.createChannelPlaceholder')}
+                                options={options.voiceChannels}
+                                disabled={isDisabled}
+                            />
+
+                            <DashboardField label={t('dashboard.settings.maxMembersLabel')} hint={t('dashboard.settings.maxMembersHint')} hintId="max-members-hint">
+                                <input
+                                    type="number"
+                                    min={1}
+                                    max={99}
+                                    aria-describedby="max-members-hint"
+                                    className="input w-full border-edge"
+                                    {...form.register('defaultMaxMembers')}
+                                    disabled={isDisabled}
+                                />
+                            </DashboardField>
+
+                            <DashboardField label={t('dashboard.settings.roomNameLabel')} hint={t('dashboard.settings.roomNameHint')} hintId="room-name-hint">
+                                <input
+                                    type="text"
+                                    maxLength={100}
+                                    placeholder={t('dashboard.settings.roomNamePlaceholder')}
+                                    aria-describedby="room-name-hint"
+                                    className="input w-full border-edge"
+                                    {...form.register('defaultVoiceRoomName')}
+                                    disabled={isDisabled}
+                                />
+                            </DashboardField>
+                        </div>
+
+                        <div className="flex flex-col">
                             {([
                                 ['renameEnabled', t('dashboard.settings.renameEnabledLabel')],
                                 ['deleteEnabled', t('dashboard.settings.deleteEnabledLabel')],
                             ] as const).map(([name, label]) => (
-                                <label key={name} className="flex min-h-11 cursor-pointer items-center gap-3 rounded-[10px] px-3 text-[15px] transition-colors hover:bg-chip">
+                                <label key={name} className="flex min-h-11 w-fit cursor-pointer items-center gap-3 text-[15px]">
                                     <input
                                         type="checkbox"
                                         className="checkbox checkbox-primary checkbox-sm border-edge"
@@ -374,6 +354,32 @@ function SettingsForm({ guildId, settings: { config, options, loadFailed } }: { 
                                 </label>
                             ))}
                         </div>
+                    </div>
+                </DashboardCard>
+
+                <DashboardCard eyebrow={t('dashboard.settings.trackingSectionBadge')} title={t('dashboard.settings.trackingSection')}>
+                    <div className="grid gap-4 md:grid-cols-2">
+                        <DashboardSelectField
+                            control={form.control}
+                            name="logChannelId"
+                            label={t('dashboard.settings.logChannelLabel')}
+                            hint={t('dashboard.settings.logChannelHint')}
+                            placeholder={t('dashboard.settings.logChannelPlaceholder')}
+                            options={options.logChannels}
+                            disabled={isDisabled}
+                        />
+
+                        <DashboardField label={t('dashboard.settings.durationLabel')} hint={t('dashboard.settings.durationHint')} hintId="duration-hint">
+                            <input
+                                type="number"
+                                min={10}
+                                max={180}
+                                aria-describedby="duration-hint"
+                                className="input w-full border-edge"
+                                {...form.register('defaultRecordingDurationSeconds')}
+                                disabled={isDisabled}
+                            />
+                        </DashboardField>
                     </div>
                 </DashboardCard>
 
