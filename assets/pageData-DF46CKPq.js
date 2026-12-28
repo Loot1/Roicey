@@ -1,0 +1,1 @@
+async function e(e,t){return{data:function(e){let t=new URL(e.url);return t.pathname===window.location.pathname&&t.search===window.location.search}(e)?await t:t}}export{e as t};

@@ -1,0 +1,1 @@
+import{a}from"./i18nInstance-jEkje31i.js";import{t}from"./jsx-runtime-CE45xz1S.js";var n=a(),r=t();function i(a){let t=n.c(2),{children:i}=a,e;return t[0]===i?e=t[1]:(e=r.jsx(`code`,{className:`whitespace-nowrap rounded-md bg-chip px-2 py-0.5 font-mono text-[0.93em] text-sky`,children:i}),t[0]=i,t[1]=e),e}export{i as t};

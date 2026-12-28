@@ -1,0 +1,1 @@
+import{G as e,q as t}from"./utils-Du1Cr5g5.js";var n=t(e(),1),r=()=>()=>{};function i(){return n.useSyncExternalStore(r,o,a)}function a(){return!1}function o(){return!0}export{i as t};
