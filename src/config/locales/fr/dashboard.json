@@ -12,6 +12,7 @@
                 "logs": "Logs",
                 "stats": "Statistiques",
                 "recordings": "Enregistrements",
+                "transcripts": "Transcriptions",
                 "recordRestrictions": "Restrictions d'enregistrement"
             },
             "loadingDesc": "Chargement de votre session Discord en cours...",
@@ -236,6 +237,40 @@
             "stopDisconnected": "Déconnexion",
             "approximateSync": "Certains segments ne possèdent pas encore d'offset exact. La timeline reste lisible, mais la synchronisation peut être approximative sur les anciens enregistrements.",
             "processingFailed": "Échec de traitement"
+        },
+        "transcripts": {
+            "title": "Recherche de transcription",
+            "description": "Retrouvez la conversation écrite d'un salon vocal supprimé, telle qu'elle apparaissait sur Discord.",
+            "placeholder": "https://discord.com/channels/... ou https://cdn.discordapp.com/attachments/.../transcript-123.zip",
+            "hint": "Collez le lien du message publié par Voicey dans votre salon de logs à la suppression du salon.",
+            "openButton": "Ouvrir la transcription"
+        },
+        "transcriptDetail": {
+            "backButton": "Retour aux transcriptions",
+            "loading": "Chargement de la transcription en cours...",
+            "loadError": "Impossible de charger cette transcription.",
+            "period": "{{guild}} · du {{opened}} au {{closed}}",
+            "chipMessages": "Messages",
+            "chipOwner": "Propriétaire",
+            "empty": "Aucun message n'a été envoyé dans ce salon.",
+            "incomplete": "Cette transcription est incomplète : le salon a été supprimé sans passer par Voicey, ou contenait trop de messages.",
+            "fileUnavailable": "Fichier non conservé",
+            "downloadFile": "Télécharger {{name}}",
+            "spoiler": "Spoiler",
+            "unknownUser": "utilisateur-inconnu",
+            "unknownRole": "rôle-inconnu",
+            "unknownChannel": "inconnu",
+            "edited": "(modifié)",
+            "pinned": "a épinglé un message dans ce salon.",
+            "systemMessage": "Message système",
+            "forwarded": "Transféré",
+            "usedCommand": "a utilisé",
+            "replyUnavailable": "Le message d'origine n'est pas disponible.",
+            "replyAttachment": "Voir le message",
+            "selectPlaceholder": "Faire une sélection",
+            "unsupportedComponent": "Composant non pris en charge",
+            "votes_one": "{{count}} vote",
+            "votes_other": "{{count}} votes"
         },
         "dateUnavailable": "Pas encore disponible"
     },

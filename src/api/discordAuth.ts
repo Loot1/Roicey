@@ -1,4 +1,4 @@
-import type { DashboardLogsFilters, DashboardLogsPage, DashboardRecordRestriction, DashboardRecording, DashboardStats, DiscordGuild, DiscordUser, FeaturedServer, GuildDashboardConfigInput, GuildDashboardOptions } from '../types'
+import type { DashboardLogsFilters, DashboardLogsPage, DashboardRecordRestriction, DashboardRecording, DashboardStats, DashboardTranscript, DiscordGuild, DiscordUser, FeaturedServer, GuildDashboardConfigInput, GuildDashboardOptions } from '../types'
 
 const AUTH_CHANGED_EVENT = 'voicey-auth-changed'
 
@@ -261,6 +261,16 @@ export async function downloadRecordingSourceMix(source: string, excludedUserIds
         method: 'POST',
         body: { source, excludedUserIds },
     })
+}
+
+export async function resolveDashboardTranscriptSource(source: string): Promise<DashboardTranscript> {
+    const data = await requestJson<{ transcript: DashboardTranscript }>('/dashboard/transcripts/resolve', { method: 'POST', body: { source } })
+    return data.transcript
+}
+
+/** An image or file kept in a transcript's archive, by its position in `files`. */
+export async function downloadTranscriptFile(source: string, index: number): Promise<Blob> {
+    return await requestBlob(`/dashboard/transcripts/files/${index}`, { method: 'POST', body: { source } })
 }
 
 export async function getPublicStats(): Promise<PublicHomeStats> {

@@ -12,6 +12,7 @@
                 "logs": "Logs",
                 "stats": "Statistics",
                 "recordings": "Recordings",
+                "transcripts": "Conversations",
                 "recordRestrictions": "Recording bans"
             },
             "loadingDesc": "Loading your Discord session...",
@@ -236,6 +237,40 @@
             "stopDisconnected": "Disconnected",
             "approximateSync": "Some segments do not yet have an exact offset. The timeline remains readable, but synchronization may be approximate for older recordings.",
             "processingFailed": "Processing failed"
+        },
+        "transcripts": {
+            "title": "Conversation search",
+            "description": "Find the text chat of a deleted voice room, just as it appeared on Discord.",
+            "placeholder": "https://discord.com/channels/... or https://cdn.discordapp.com/attachments/.../transcript-123.zip",
+            "hint": "Paste the link of the message Voicey posted in your log channel when the room was deleted.",
+            "openButton": "Open conversation"
+        },
+        "transcriptDetail": {
+            "backButton": "Back to conversations",
+            "loading": "Loading conversation...",
+            "loadError": "Unable to load this conversation.",
+            "period": "{{guild}} · from {{opened}} to {{closed}}",
+            "chipMessages": "Messages",
+            "chipOwner": "Owner",
+            "empty": "No message was sent in this room.",
+            "incomplete": "This conversation is incomplete: the room was deleted without Voicey, or held too many messages.",
+            "fileUnavailable": "File not kept",
+            "downloadFile": "Download {{name}}",
+            "spoiler": "Spoiler",
+            "unknownUser": "unknown-user",
+            "unknownRole": "unknown-role",
+            "unknownChannel": "unknown",
+            "edited": "(edited)",
+            "pinned": "pinned a message to this channel.",
+            "systemMessage": "System message",
+            "forwarded": "Forwarded",
+            "usedCommand": "used",
+            "replyUnavailable": "Original message is not available.",
+            "replyAttachment": "See message",
+            "selectPlaceholder": "Make a selection",
+            "unsupportedComponent": "Unsupported component",
+            "votes_one": "{{count}} vote",
+            "votes_other": "{{count}} votes"
         },
         "dateUnavailable": "Not available yet"
     },

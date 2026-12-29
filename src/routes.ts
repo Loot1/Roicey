@@ -61,6 +61,8 @@ export default [
                 route('record-restrictions', './routes/dashboard/DashboardRecordRestrictionsPage.tsx'),
                 route('recordings', './routes/dashboard/DashboardRecordingsPage.tsx'),
                 route('recordings/detail', './routes/dashboard/DashboardRecordingDetailPage.tsx'),
+                route('transcripts', './routes/dashboard/DashboardTranscriptsPage.tsx'),
+                route('transcripts/detail', './routes/dashboard/DashboardTranscriptDetailPage.tsx'),
             ]),
 
             route('*', './routes/NotFoundPage.tsx'),

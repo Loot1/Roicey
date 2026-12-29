@@ -1,4 +1,4 @@
-import { AdjustmentsHorizontalIcon, BoltIcon, ChartBarIcon, ClipboardDocumentListIcon, CommandLineIcon, MicrophoneIcon, NoSymbolIcon, QuestionMarkCircleIcon, ShieldCheckIcon, SpeakerWaveIcon, Squares2X2Icon } from '@heroicons/react/24/outline'
+import { AdjustmentsHorizontalIcon, BoltIcon, ChartBarIcon, ChatBubbleLeftRightIcon, ClipboardDocumentListIcon, CommandLineIcon, MicrophoneIcon, NoSymbolIcon, QuestionMarkCircleIcon, ShieldCheckIcon, SpeakerWaveIcon, Squares2X2Icon } from '@heroicons/react/24/outline'
 
 type SidebarNavigationItem = {
     id: string
@@ -50,6 +50,12 @@ export const DASHBOARD_SIDEBAR_NAVIGATION = [
         title: 'dashboard.layout.nav.recordings',
         href: '/dashboard/recordings',
         icon: SpeakerWaveIcon,
+    },
+    {
+        id: 'transcripts',
+        title: 'dashboard.layout.nav.transcripts',
+        href: '/dashboard/transcripts',
+        icon: ChatBubbleLeftRightIcon,
     },
     {
         id: 'record-restrictions',
