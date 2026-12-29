@@ -280,21 +280,34 @@
     "demo": {
         "layout": {
             "sidebarTitle": "Démo publique",
-            "sidebarDesc": "Aperçu du dashboard avec un enregistrement d'exemple.",
+            "sidebarDesc": "Aperçu du dashboard avec des données d'exemple.",
             "navSection": "Navigation",
             "frameAria": "Aperçu du dashboard",
-            "navAria": "Navigation du dashboard",
-            "restrictions": "Restrictions",
-            "loginRequired": "Connexion"
+            "navAria": "Navigation du dashboard"
         },
         "recordings": {
+            "title": "Réécoutez un vocal <accent>piste par piste.</accent>",
+            "description": "Voici ce que voient vos modérateurs dans le dashboard : chaque participant sur sa propre piste, synchronisée, avec ses prises de parole.",
             "notice": "Cette démo lit uniquement des fichiers audio statiques stockés sur le site. Le téléchargement du mix récupère le master public de référence."
+        },
+        "transcripts": {
+            "title": "Relisez un salon <accent>message par message.</accent>",
+            "description": "Une fois le salon vocal supprimé, vos modérateurs retrouvent sa conversation écrite dans le dashboard, telle qu'elle apparaissait sur Discord.",
+            "notice": "Conversation fictive, tirée du même salon que l'enregistrement de la démo. Sur votre serveur, Voicey publie la transcription dans le salon de logs et seule votre équipe de modération peut l'ouvrir dans le dashboard."
+        },
+        "stats": {
+            "title": "Repérez vos <accent>heures de pointe.</accent>",
+            "description": "Salons créés, créneaux les plus actifs, bannissements : le dashboard montre à votre équipe quand la modération compte le plus.",
+            "notice": "Serveur fictif : les membres et les chiffres sont inventés, et correspondent à ceux de la page Logs. Changez la période pour voir les graphiques évoluer."
+        },
+        "logs": {
+            "title": "Retrouvez <accent>qui a fait quoi.</accent>",
+            "description": "Créations et suppressions de salons, bannissements, interdictions d'enregistrement : tout l'historique, filtrable en quelques secondes.",
+            "notice": "Serveur fictif : les membres et les événements sont inventés, et correspondent à ceux de la page Statistiques. Essayez de chercher « Zed » ou « insultes »."
         },
         "intro": {
             "tag": "Démo publique",
-            "badge": "Sans connexion Discord ni installation",
-            "title": "Réécoutez un vocal <accent>piste par piste.</accent>",
-            "description": "Voici ce que voient vos modérateurs dans le dashboard : chaque participant sur sa propre piste, synchronisée, avec ses prises de parole."
+            "badge": "Sans connexion Discord ni installation"
         },
         "cta": {
             "title": "La même chose, sur votre serveur.",

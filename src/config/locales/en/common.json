@@ -37,6 +37,11 @@
                 "link": "Explore the moderation tools"
             },
             "eyebrow": "Features",
+            "transcripts": {
+                "title": "Conversation transcripts",
+                "description": "When a channel is deleted, its text chat lands in your logs, ready to read in the dashboard just as it was on Discord.",
+                "link": "Discover conversations"
+            },
             "cleanup": {
                 "title": "Automatic cleanup",
                 "description": "Temporary channels disappear as soon as they are empty. Your channel list stays readable.",
@@ -91,19 +96,22 @@
             "voiceChannels": "Voice channels",
             "joinToCreate": "Join to create",
             "createdIn": "Channel created in < 1 s",
-            "logsAria": "Example of the #voice-logs channel: a 2 min 14 recording of Mila's channel, started by Noah, then an alert: Sacha was banned from Mila's channel by Mila, third voice ban.",
+            "logsAria": "Example of the #voice-logs channel: a 2 min 14 recording of Mila's channel, started by Noah, then an alert: Sacha was banned from Mila's channel by Mila, third voice ban, and finally the conversation of the channel once deleted: 48 messages, 5 participants.",
             "logsChannel": "voice-logs",
             "recordingTitle": "Recording — Mila's channel",
             "recordingMeta": "Started by @Noah · length 02:14",
             "banTitle": "Voice ban",
             "banText": "@Sacha was banned from \"Mila's channel\" by @Mila.",
-            "banMeta": "3rd voice ban · view history"
+            "banMeta": "3rd voice ban · view history",
+            "transcriptTitle": "Conversation — Mila's channel",
+            "transcriptMeta": "48 messages · 5 participants · open for 1 h 12",
+            "transcriptButton": "Open in dashboard"
         },
         "moderation": {
             "eyebrow": "Moderation",
             "title": "Evidence, right where you need it.",
             "description": "When a voice chat goes wrong, your moderators no longer have to take anyone's word for it: everything lands in Discord.",
-            "point0": "Recordings published in your log channel",
+            "point0": "Recordings and conversations published in your log channel",
             "point1": "Voice ban history kept",
             "point2": "Moderation-only dashboard",
             "point3": "Access based on roles and channel permissions",
@@ -245,11 +253,11 @@
         "subtitle": "The framework for transparent, proportionate use of a Discord bot designed for voice moderation.",
         "quote": "With great power comes <accent>great responsibility.</accent>",
         "transparencyTitle": "Transparency",
-        "transparencyText": "A server using Voicey does not hide from its members how voice channels and the dashboard work, or that recordings may exist.",
+        "transparencyText": "A server using Voicey does not hide from its members how voice channels and the dashboard work, that recordings may exist, or that a channel's text chat is sent to the moderators when it is deleted.",
         "moderationTitle": "Moderation-only use",
         "moderationText": "The tools serve a single purpose: preserving the community space. Any use that does not aim to document an incident or facilitate a decision is prohibited.",
         "accessTitle": "Limited dashboard access",
-        "accessText": "Only the server's authorized moderators and administrators access the dashboard and sensitive elements.",
+        "accessText": "Only the server's authorized moderators and administrators access the dashboard and sensitive elements. The same goes for the log channel, where recordings and the text version of conversations can be opened directly.",
         "harassmentTitle": "No surveillance, discrimination or harassment",
         "harassmentText": "Voicey must never be used to monitor members, build personal files or fuel harassment.",
         "noncomplianceTitle": "Non-compliance with guidelines",

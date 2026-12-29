@@ -47,6 +47,20 @@ export function DocsFAQPage() {
                         {t('docs.faq.q5TextPre')} <DocsCode>{t('docs.faq.q5Command')}</DocsCode> {t('docs.faq.q5TextPost')}
                     </p>
                 </DocsCollapse>
+
+                <DocsCollapse name="faq" title={t('docs.faq.q6Title')}>
+                    <p>{t('docs.faq.q6Text')}</p>
+                </DocsCollapse>
+
+                <DocsCollapse name="faq" title={t('docs.faq.q7Title')}>
+                    <p>
+                        {t('docs.faq.q7TextPre')} <DocsCode>{t('docs.faq.q7Command')}</DocsCode> {t('docs.faq.q7TextPost')}
+                    </p>
+                </DocsCollapse>
+
+                <DocsCollapse name="faq" title={t('docs.faq.q8Title')}>
+                    <p>{t('docs.faq.q8Text')}</p>
+                </DocsCollapse>
             </div>
         </div>
     )

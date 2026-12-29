@@ -37,6 +37,11 @@
                 "link": "Découvrir les outils de modération"
             },
             "eyebrow": "Fonctionnalités",
+            "transcripts": {
+                "title": "Transcription des salons",
+                "description": "Quand un salon est supprimé, sa conversation écrite part dans vos logs, à relire dans le dashboard comme sur Discord.",
+                "link": "Découvrir les transcriptions"
+            },
             "cleanup": {
                 "title": "Nettoyage automatique",
                 "description": "Les salons temporaires disparaissent dès qu'ils sont vides. Votre liste de salons reste lisible.",
@@ -91,19 +96,22 @@
             "voiceChannels": "Salons vocaux",
             "joinToCreate": "Rejoindre pour créer",
             "createdIn": "Salon créé en < 1 s",
-            "logsAria": "Exemple du salon #logs-vocal : un enregistrement de 2 min 14 du Salon de Mila, déclenché par Noah, puis une alerte : Sacha a été banni du Salon de Mila par Mila, troisième bannissement vocal.",
+            "logsAria": "Exemple du salon #logs-vocal : un enregistrement de 2 min 14 du Salon de Mila, déclenché par Noah, puis une alerte : Sacha a été banni du Salon de Mila par Mila, troisième bannissement vocal, et enfin la transcription du salon une fois supprimé : 48 messages, 5 participants.",
             "logsChannel": "logs-vocal",
             "recordingTitle": "Enregistrement — Salon de Mila",
             "recordingMeta": "Déclenché par @Noah · durée 02:14",
             "banTitle": "Bannissement vocal",
             "banText": "@Sacha a été banni de « Salon de Mila » par @Mila.",
-            "banMeta": "3e bannissement vocal · voir l'historique"
+            "banMeta": "3e bannissement vocal · voir l'historique",
+            "transcriptTitle": "Transcription — Salon de Mila",
+            "transcriptMeta": "48 messages · 5 participants · ouvert 1 h 12",
+            "transcriptButton": "Ouvrir dans le dashboard"
         },
         "moderation": {
             "eyebrow": "Modération",
             "title": "La preuve, au bon endroit.",
             "description": "Quand un vocal dérape, vos modérateurs n'ont plus à croire sur parole : tout arrive dans Discord.",
-            "point0": "Enregistrements publiés dans votre salon de logs",
+            "point0": "Enregistrements et transcriptions publiés dans votre salon de logs",
             "point1": "Historique des bannissements vocaux conservé",
             "point2": "Dashboard réservé à la modération",
             "point3": "Accès selon les rôles et les permissions des salons",
@@ -245,11 +253,11 @@
         "subtitle": "Le cadre d'un usage transparent et proportionné d'un bot Discord pensé pour la modération vocale.",
         "quote": "Un grand pouvoir implique de <accent>grandes responsabilités.</accent>",
         "transparencyTitle": "Transparence",
-        "transparencyText": "Un serveur qui utilise Voicey ne cache pas à ses membres le fonctionnement des salons vocaux, du dashboard, ni l'existence possible d'enregistrements.",
+        "transparencyText": "Un serveur qui utilise Voicey ne cache pas à ses membres le fonctionnement des salons vocaux et du dashboard, l'existence possible d'enregistrements, ni l'envoi de la conversation écrite d'un salon à la modération lorsqu'il est supprimé.",
         "moderationTitle": "Usage à seule fin de modération",
         "moderationText": "Les outils servent un seul objectif : préserver l'espace communautaire. Tout usage qui ne vise pas à documenter un incident ou à faciliter une décision est à proscrire.",
         "accessTitle": "Accès limité au dashboard",
-        "accessText": "Seuls les modérateurs et responsables habilités du serveur accèdent au dashboard et aux éléments sensibles.",
+        "accessText": "Seuls les modérateurs et responsables habilités du serveur accèdent au dashboard et aux éléments sensibles. Il en va de même du salon de logs, où les enregistrements et la version texte des transcriptions peuvent être consultés directement.",
         "harassmentTitle": "Ni surveillance, ni discrimination, ni harcèlement",
         "harassmentText": "Voicey ne doit jamais servir à surveiller des membres, à constituer des dossiers personnels ou à nourrir du harcèlement.",
         "noncomplianceTitle": "Non-respect de la charte",

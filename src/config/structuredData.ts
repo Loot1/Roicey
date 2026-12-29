@@ -33,6 +33,8 @@ const DOCS_TITLE_KEYS: Record<string, keyof LocaleStrings['docs']> = {
     docs: 'gettingStarted',
     docsCommands: 'commands',
     docsRecording: 'recording',
+    docsTranscripts: 'transcripts',
+    docsDashboard: 'dashboard',
     docsSettings: 'settings',
     docsModeration: 'moderation',
     docsFaq: 'faq',
@@ -128,6 +130,12 @@ function pageName(locale: Locale, routeId: string): string {
             return common.nav.about
         case 'demo':
             return common.nav.demo
+        case 'demoTranscripts':
+            return common.dashboard.layout.nav.transcripts
+        case 'demoStats':
+            return common.dashboard.layout.nav.stats
+        case 'demoLogs':
+            return common.dashboard.layout.nav.logs
         case 'guidelines':
             return common.nav.guidelines
         case 'legal':
@@ -144,10 +152,14 @@ function breadcrumb(locale: Locale, route: SeoRoute): JsonLd {
 
     const trail = [{ name: seo.breadcrumbHome, item: canonicalUrl('/', locale) }]
 
-    // Docs pages hang under a shared section page; every other page sits one
-    // level below the home page.
+    // Docs and demo pages hang under a shared section page; every other page
+    // sits one level below the home page.
     if (route.path.startsWith('/docs')) {
         trail.push({ name: seo.breadcrumbDocs, item: canonicalUrl('/docs', locale) })
+    }
+
+    if (route.path.startsWith('/demo/')) {
+        trail.push({ name: pageName(locale, 'demo'), item: canonicalUrl('/demo', locale) })
     }
 
     if (route.id !== 'docs' && route.path !== '/') {

@@ -35,12 +35,17 @@ function publicRoutes(locale: Locale) {
 
         route(path('/demo'), './components/layouts/DemoLayout.tsx', { id: id('demo') }, [
             index('./routes/demo/DemoRecordingsPage.tsx', { id: id('demo-recordings') }),
+            route('transcripts', './routes/demo/DemoTranscriptsPage.tsx', { id: id('demo-transcripts') }),
+            route('stats', './routes/demo/DemoStatsPage.tsx', { id: id('demo-stats') }),
+            route('logs', './routes/demo/DemoLogsPage.tsx', { id: id('demo-logs') }),
         ]),
 
         route(path('/docs'), './components/layouts/DocsLayout.tsx', { id: id('docs') }, [
             index('./routes/docs/DocsGettingStartedPage.tsx', { id: id('docs-index') }),
             route('commands', './routes/docs/DocsCommandsPage.tsx', { id: id('docs-commands') }),
             route('recording', './routes/docs/DocsRecordingPage.tsx', { id: id('docs-recording') }),
+            route('transcripts', './routes/docs/DocsTranscriptsPage.tsx', { id: id('docs-transcripts') }),
+            route('dashboard', './routes/docs/DocsDashboardPage.tsx', { id: id('docs-dashboard') }),
             route('settings', './routes/docs/DocsSettingsPage.tsx', { id: id('docs-settings') }),
             route('moderation', './routes/docs/DocsModerationPage.tsx', { id: id('docs-moderation') }),
             route('faq', './routes/docs/DocsFAQPage.tsx', { id: id('docs-faq') }),

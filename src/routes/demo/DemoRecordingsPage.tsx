@@ -1,9 +1,10 @@
-import { ArrowDownTrayIcon, InformationCircleIcon } from '@heroicons/react/24/outline'
+import { ArrowDownTrayIcon } from '@heroicons/react/24/outline'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ButtonOne } from '../../components/ButtonOne'
 import { RecordingSummaryCard } from '../../components/dashboard'
 import { RecordingSessionTracksPlayer } from '../../components/dashboard/RecordingSessionTracksPlayer'
+import { DemoNotice } from '../../components/layouts/DemoNotice'
 import { demoRecording, demoRecordingMixPath, demoRecordingUserTrackPaths } from '../../config'
 import { groupFilesByUser, type PreparedAudioSource } from '../../utils'
 import { seoMeta } from '../../config/seoMeta'
@@ -95,10 +96,7 @@ export function DemoRecordingsPage() {
                 downloadLoadingUserId={downloadLoadingUserId}
             />
 
-            <p className="flex items-start gap-3 rounded-xl border border-dashed border-edge px-4.5 py-3.5 text-sm text-muted">
-                <InformationCircleIcon className="h-5 w-5 shrink-0 text-sky" strokeWidth={2} aria-hidden="true" />
-                {t('demo.recordings.notice')}
-            </p>
+            <DemoNotice>{t('demo.recordings.notice')}</DemoNotice>
         </div>
     )
 }

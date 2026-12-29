@@ -97,6 +97,18 @@ export const DOCS_SIDEBAR_NAVIGATION = [
         icon: MicrophoneIcon,
     },
     {
+        id: 'transcripts',
+        title: 'docs.layout.nav.transcripts',
+        href: '/docs/transcripts',
+        icon: ChatBubbleLeftRightIcon,
+    },
+    {
+        id: 'dashboard',
+        title: 'docs.layout.nav.dashboard',
+        href: '/docs/dashboard',
+        icon: ChartBarIcon,
+    },
+    {
         id: 'faq',
         title: 'docs.layout.nav.faq',
         href: '/docs/faq',
@@ -110,6 +122,27 @@ export const DEMO_SIDEBAR_NAVIGATION = [
         title: 'dashboard.layout.nav.recordings',
         href: '/demo',
         icon: SpeakerWaveIcon,
+        end: true,
+    },
+    {
+        id: 'transcripts',
+        title: 'dashboard.layout.nav.transcripts',
+        href: '/demo/transcripts',
+        icon: ChatBubbleLeftRightIcon,
+        end: true,
+    },
+    {
+        id: 'stats',
+        title: 'dashboard.layout.nav.stats',
+        href: '/demo/stats',
+        icon: ChartBarIcon,
+        end: true,
+    },
+    {
+        id: 'logs',
+        title: 'dashboard.layout.nav.logs',
+        href: '/demo/logs',
+        icon: ClipboardDocumentListIcon,
         end: true,
     },
 ] as const satisfies SidebarDemoNavigationItem[]

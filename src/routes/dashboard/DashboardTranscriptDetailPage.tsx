@@ -3,12 +3,10 @@ import { Suspense } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Await, Link, useLoaderData, useSearchParams, type ClientLoaderFunctionArgs, type ShouldRevalidateFunctionArgs } from 'react-router'
 import { getDiscordSession, resolveDashboardTranscriptSource } from '../../api/discordAuth'
-import { DashboardAlert, DashboardStateCard, RecordingMetaChip } from '../../components/dashboard'
+import { DashboardAlert, DashboardStateCard, TranscriptSummaryCard } from '../../components/dashboard'
 import { DiscordTranscript } from '../../components/transcript/DiscordTranscript'
 import { useDashboardPath } from '../../hooks/useDashboardPath'
-import { useFormatDateTime } from '../../hooks/useFormatDateTime'
 import type { DashboardTranscript } from '../../types'
-import { formatRoomLifetime } from '../../utils'
 import { pageData, type PageData } from '../../utils/pageData'
 
 const sourceFromUrl = (url: URL) => url.searchParams.get('source')?.trim() ?? ''
@@ -88,35 +86,14 @@ function TranscriptSkeleton() {
 
 function TranscriptDetailView({ transcript, errorKey }: TranscriptDetailData) {
     const { t } = useTranslation()
-    const formatDateTime = useFormatDateTime()
 
     if (!transcript) {
         return <DashboardStateCard Icon={ExclamationTriangleIcon}>{t(errorKey ?? 'dashboard.transcriptDetail.loadError')}</DashboardStateCard>
     }
 
-    const participants = new Set(transcript.messages.map((message) => message.authorId).filter((id) => !transcript.users[id]?.bot))
-    const owner = transcript.ownerId ? transcript.users[transcript.ownerId] : undefined
-
     return (
         <>
-            <div className="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-4 sm:p-6">
-                <div className="flex min-w-0 flex-col gap-1.5">
-                    <h1 className="display text-[32px] wrap-anywhere">{transcript.voiceRoomName}</h1>
-                    <p className="text-[15px] text-body">
-                        {t('dashboard.transcriptDetail.period', {
-                            guild: transcript.guildName,
-                            opened: formatDateTime(transcript.openedAt),
-                            closed: formatDateTime(transcript.closedAt),
-                        })}
-                    </p>
-                </div>
-                <div className="flex flex-wrap gap-2.5">
-                    <RecordingMetaChip label={t('dashboard.transcriptDetail.chipMessages')}>{transcript.messages.length}</RecordingMetaChip>
-                    <RecordingMetaChip label={t('dashboard.recordingDetail.chipParticipants')}>{participants.size}</RecordingMetaChip>
-                    <RecordingMetaChip label={t('dashboard.recordingDetail.chipDuration')}>{formatRoomLifetime(transcript.openedAt, transcript.closedAt)}</RecordingMetaChip>
-                    {owner ? <RecordingMetaChip label={t('dashboard.transcriptDetail.chipOwner')}>{owner.displayName}</RecordingMetaChip> : null}
-                </div>
-            </div>
+            <TranscriptSummaryCard transcript={transcript} headingLevel="h1" />
 
             {transcript.incomplete ? <DashboardAlert tone="warning">{t('dashboard.transcriptDetail.incomplete')}</DashboardAlert> : null}
 

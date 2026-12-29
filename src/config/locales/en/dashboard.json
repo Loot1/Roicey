@@ -280,21 +280,34 @@
     "demo": {
         "layout": {
             "sidebarTitle": "Public demo",
-            "sidebarDesc": "Preview of the dashboard with a sample recording.",
+            "sidebarDesc": "Preview of the dashboard with sample data.",
             "navSection": "Navigation",
             "frameAria": "Dashboard preview",
-            "navAria": "Dashboard navigation",
-            "restrictions": "Recording bans",
-            "loginRequired": "Login"
+            "navAria": "Dashboard navigation"
         },
         "recordings": {
+            "title": "Replay a voice chat <accent>track by track.</accent>",
+            "description": "This is what your moderators see in the dashboard: each participant on their own synchronized track, with everything they said.",
             "notice": "This demo only reads static audio files stored on the site. The mix download retrieves the public reference master."
+        },
+        "transcripts": {
+            "title": "Read a room again <accent>message by message.</accent>",
+            "description": "Once the voice room is deleted, your moderators find its text chat in the dashboard, just as it appeared on Discord.",
+            "notice": "Fictional conversation, from the same room as the demo recording. On your server, Voicey posts the conversation in the log channel, and only your moderation team can open it in the dashboard."
+        },
+        "stats": {
+            "title": "Spot your <accent>busiest hours.</accent>",
+            "description": "Rooms created, peak hours, bans: the dashboard shows your team when moderation matters most.",
+            "notice": "Fictional server: members and figures are made up, and match those of the Logs page. Change the period to see the charts update."
+        },
+        "logs": {
+            "title": "Find out <accent>who did what.</accent>",
+            "description": "Rooms created and deleted, voice bans, recording bans: the full history, filtered in seconds.",
+            "notice": "Fictional server: members and events are made up, and match those of the Statistics page. Try searching for \"Zed\" or \"insults\"."
         },
         "intro": {
             "tag": "Public demo",
-            "badge": "No Discord login, no installation",
-            "title": "Replay a voice chat <accent>track by track.</accent>",
-            "description": "This is what your moderators see in the dashboard: each participant on their own synchronized track, with everything they said."
+            "badge": "No Discord login, no installation"
         },
         "cta": {
             "title": "The same thing, on your server.",

@@ -1,14 +1,24 @@
 import { NavLink, Outlet } from 'react-router'
-import { NoSymbolIcon, PlayCircleIcon, PlusIcon } from '@heroicons/react/24/outline'
+import { PlayCircleIcon, PlusIcon } from '@heroicons/react/24/outline'
 import { Trans, useTranslation } from 'react-i18next'
 import { ActionLink, CtaPanel, IconTile, PageBadge } from '../ui'
 import { DEMO_SIDEBAR_NAVIGATION, VOICEY_INVITE_URL } from '../../config'
-import { useLocalizedPath } from '../../hooks/useLocale'
+import { useLocale, useLocalizedPath } from '../../hooks/useLocale'
+
+/** What each page shows, by path. */
+const INTROS = {
+    '/demo': { title: 'demo.recordings.title', description: 'demo.recordings.description' },
+    '/demo/transcripts': { title: 'demo.transcripts.title', description: 'demo.transcripts.description' },
+    '/demo/stats': { title: 'demo.stats.title', description: 'demo.stats.description' },
+    '/demo/logs': { title: 'demo.logs.title', description: 'demo.logs.description' },
+} as const
 
 /** Public preview of the dashboard: the app frame, with its own intro and closing panel. */
 export function DemoLayout() {
     const { t } = useTranslation()
     const localizedPath = useLocalizedPath()
+    const { basePath } = useLocale()
+    const page = basePath in INTROS ? basePath as keyof typeof INTROS : '/demo'
 
     return (
         <>
@@ -16,9 +26,9 @@ export function DemoLayout() {
                 <div className="flex min-w-0 flex-[1_1_560px] flex-col gap-4 max-sm:basis-full">
                     <PageBadge tag={t('demo.intro.tag')}>{t('demo.intro.badge')}</PageBadge>
                     <h1 className="display text-[clamp(36px,4.4vw,56px)] leading-[1.04] tracking-[-0.035em]">
-                        <Trans i18nKey="demo.intro.title" components={{ accent: <span className="text-coral" /> }} />
+                        <Trans i18nKey={INTROS[page].title} components={{ accent: <span className="text-coral" /> }} />
                     </h1>
-                    <p className="max-w-[620px] text-lg text-body">{t('demo.intro.description')}</p>
+                    <p className="max-w-[620px] text-lg text-body">{t(INTROS[page].description)}</p>
                 </div>
                 <ActionLink href={VOICEY_INVITE_URL} Icon={PlusIcon}>{t('nav.addBot')}</ActionLink>
             </section>
@@ -44,19 +54,17 @@ export function DemoLayout() {
                                         key={item.id}
                                         to={localizedPath(item.href)}
                                         end={item.end}
-                                        className="flex min-h-11 items-center gap-2.5 rounded-[10px] bg-coral-tint px-3 text-[15px] font-semibold text-live"
+                                        className={({ isActive }) => `flex min-h-11 items-center gap-2.5 rounded-[10px] px-3 text-[15px] transition-colors ${
+                                            isActive
+                                                ? 'bg-coral-tint font-semibold text-live'
+                                                : 'text-soft hover:text-coral'
+                                        }`}
                                     >
                                         <IconComponent className="h-[18px] w-[18px] shrink-0" strokeWidth={2} aria-hidden="true" />
                                         {t(item.title)}
                                     </NavLink>
                                 )
                             })}
-                            {/* Part of the real dashboard, which needs a session: shown, not linked. */}
-                            <p className="flex min-h-11 items-center gap-2.5 px-3 text-[15px] text-muted">
-                                <NoSymbolIcon className="h-[18px] w-[18px] shrink-0" strokeWidth={2} aria-hidden="true" />
-                                {t('demo.layout.restrictions')}
-                                <span className="ml-auto rounded-full bg-chip px-2 py-0.5 text-[11px] font-bold">{t('demo.layout.loginRequired')}</span>
-                            </p>
                         </nav>
                     </aside>
 
