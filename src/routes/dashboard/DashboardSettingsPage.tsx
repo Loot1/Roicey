@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useState } from 'react'
+import { Suspense, useEffect, useState, type ComponentProps } from 'react'
 import { useForm, useWatch } from 'react-hook-form'
 import { Await, Link, useBlocker, useFetcher, useLoaderData, useNavigation, useOutletContext, type ClientActionFunctionArgs, type ClientLoaderFunctionArgs, type ShouldRevalidateFunctionArgs } from 'react-router'
 import { useTranslation } from 'react-i18next'
@@ -20,6 +20,9 @@ interface ConfigFormState {
     defaultVoiceRoomName: string
     renameEnabled: boolean
     deleteEnabled: boolean
+    audioMessageEnabled: boolean
+    transcriptEnabled: boolean
+    transcriptTextEnabled: boolean
     adminRolesIds: string[]
 }
 
@@ -32,6 +35,9 @@ const defaultFormValues: ConfigFormState = {
     defaultVoiceRoomName: '',
     renameEnabled: false,
     deleteEnabled: false,
+    audioMessageEnabled: true,
+    transcriptEnabled: true,
+    transcriptTextEnabled: true,
     adminRolesIds: [],
 }
 
@@ -109,6 +115,9 @@ function toFormState(config: GuildDashboardConfig | null): ConfigFormState {
         defaultVoiceRoomName: config.defaultVoiceRoomName ?? '',
         renameEnabled: config.renameEnabled,
         deleteEnabled: config.deleteEnabled,
+        audioMessageEnabled: config.audioMessageEnabled,
+        transcriptEnabled: config.transcriptEnabled,
+        transcriptTextEnabled: config.transcriptTextEnabled,
         adminRolesIds: config.adminRolesIds,
     }
 }
@@ -183,6 +192,26 @@ function SettingsSkeleton() {
     )
 }
 
+type SettingsCheckboxProps = ComponentProps<'input'> & {
+    label: string
+    /** The setting has no effect because of another one: greyed out, its value is kept. */
+    unavailable?: boolean
+}
+
+function SettingsCheckbox({ label, unavailable = false, disabled, ...inputProps }: SettingsCheckboxProps) {
+    return (
+        <label className={`flex min-h-11 w-fit items-center gap-3 text-[15px] ${unavailable ? 'cursor-not-allowed text-muted opacity-60' : 'cursor-pointer'}`}>
+            <input
+                type="checkbox"
+                className="checkbox checkbox-primary checkbox-sm border-edge"
+                {...inputProps}
+                disabled={disabled || unavailable}
+            />
+            <span className="min-w-0">{label}</span>
+        </label>
+    )
+}
+
 function SettingsForm({ guildId, settings: { config, options, loadFailed } }: { guildId: string | null, settings: SettingsData }) {
     // React Compiler off for this component: memoized, react-hook-form's
     // `handleSubmit` hands the save the values the form was loaded with, not
@@ -245,12 +274,16 @@ function SettingsForm({ guildId, settings: { config, options, loadFailed } }: { 
                 defaultVoiceRoomName: data.defaultVoiceRoomName.trim(),
                 renameEnabled: data.renameEnabled,
                 deleteEnabled: data.deleteEnabled,
+                audioMessageEnabled: data.audioMessageEnabled,
+                transcriptEnabled: data.transcriptEnabled,
+                transcriptTextEnabled: data.transcriptTextEnabled,
                 adminRolesIds: data.adminRolesIds,
             },
         } satisfies SaveRequest, { method: 'put', encType: 'application/json' })
     }
 
     const adminRolesIds = useWatch({ control: form.control, name: 'adminRolesIds' })
+    const transcriptEnabled = useWatch({ control: form.control, name: 'transcriptEnabled' })
     const isLoading = navigation.state === 'loading'
     const isSaving = fetcher.state !== 'idle'
     const isDisabled = isLoading || isSaving
@@ -343,43 +376,50 @@ function SettingsForm({ guildId, settings: { config, options, loadFailed } }: { 
                                 ['renameEnabled', t('dashboard.settings.renameEnabledLabel')],
                                 ['deleteEnabled', t('dashboard.settings.deleteEnabledLabel')],
                             ] as const).map(([name, label]) => (
-                                <label key={name} className="flex min-h-11 w-fit cursor-pointer items-center gap-3 text-[15px]">
-                                    <input
-                                        type="checkbox"
-                                        className="checkbox checkbox-primary checkbox-sm border-edge"
-                                        {...form.register(name)}
-                                        disabled={isDisabled}
-                                    />
-                                    <span className="min-w-0">{label}</span>
-                                </label>
+                                <SettingsCheckbox key={name} label={label} {...form.register(name)} disabled={isDisabled} />
                             ))}
                         </div>
                     </div>
                 </DashboardCard>
 
                 <DashboardCard eyebrow={t('dashboard.settings.trackingSectionBadge')} title={t('dashboard.settings.trackingSection')}>
-                    <div className="grid gap-4 md:grid-cols-2">
-                        <DashboardSelectField
-                            control={form.control}
-                            name="logChannelId"
-                            label={t('dashboard.settings.logChannelLabel')}
-                            hint={t('dashboard.settings.logChannelHint')}
-                            placeholder={t('dashboard.settings.logChannelPlaceholder')}
-                            options={options.logChannels}
-                            disabled={isDisabled}
-                        />
-
-                        <DashboardField label={t('dashboard.settings.durationLabel')} hint={t('dashboard.settings.durationHint')} hintId="duration-hint">
-                            <input
-                                type="number"
-                                min={10}
-                                max={180}
-                                aria-describedby="duration-hint"
-                                className="input w-full border-edge"
-                                {...form.register('defaultRecordingDurationSeconds')}
+                    <div className="flex flex-col gap-1">
+                        <div className="grid gap-4 md:grid-cols-2">
+                            <DashboardSelectField
+                                control={form.control}
+                                name="logChannelId"
+                                label={t('dashboard.settings.logChannelLabel')}
+                                hint={t('dashboard.settings.logChannelHint')}
+                                placeholder={t('dashboard.settings.logChannelPlaceholder')}
+                                options={options.logChannels}
                                 disabled={isDisabled}
                             />
-                        </DashboardField>
+
+                            <DashboardField label={t('dashboard.settings.durationLabel')} hint={t('dashboard.settings.durationHint')} hintId="duration-hint">
+                                <input
+                                    type="number"
+                                    min={10}
+                                    max={180}
+                                    aria-describedby="duration-hint"
+                                    className="input w-full border-edge"
+                                    {...form.register('defaultRecordingDurationSeconds')}
+                                    disabled={isDisabled}
+                                />
+                            </DashboardField>
+                        </div>
+
+                        <div className="flex flex-col">
+                            <SettingsCheckbox label={t('dashboard.settings.audioMessageEnabledLabel')} {...form.register('audioMessageEnabled')} disabled={isDisabled} />
+                            <SettingsCheckbox label={t('dashboard.settings.transcriptEnabledLabel')} {...form.register('transcriptEnabled')} disabled={isDisabled} />
+                            <div className="pl-8">
+                                <SettingsCheckbox
+                                    label={t('dashboard.settings.transcriptTextEnabledLabel')}
+                                    {...form.register('transcriptTextEnabled')}
+                                    disabled={isDisabled}
+                                    unavailable={!transcriptEnabled}
+                                />
+                            </div>
+                        </div>
                     </div>
                 </DashboardCard>
 

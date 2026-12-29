@@ -8,5 +8,8 @@ export interface GuildDashboardConfigInput {
     defaultVoiceRoomName: string
     renameEnabled: boolean
     deleteEnabled: boolean
+    audioMessageEnabled: boolean
+    transcriptEnabled: boolean
+    transcriptTextEnabled: boolean
     adminRolesIds: string[]
 }
