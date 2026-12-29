@@ -12,6 +12,7 @@
                 "logs": "Logs",
                 "stats": "Statistics",
                 "recordings": "Recordings",
+                "transcripts": "Conversations",
                 "recordRestrictions": "Recording bans"
             },
             "loadingDesc": "Loading your Discord session...",
@@ -60,7 +61,7 @@
             "createChannelHint": "Joining it creates a temporary channel.",
             "createChannelPlaceholder": "No channel",
             "logChannelLabel": "Log channel",
-            "logChannelHint": "Receives bans and recordings. Required to record.",
+            "logChannelHint": "Receives bans, recordings and conversations. Required to record.",
             "logChannelPlaceholder": "No channel",
             "noRoles": "No roles available for this server.",
             "saveSuccess": "Configuration saved successfully.",
@@ -83,6 +84,9 @@
             "roomNameHint": "{username} is replaced by the owner's name. Leave empty to keep the default name.",
             "renameEnabledLabel": "Show the button to rename the channel",
             "deleteEnabledLabel": "Show the button to delete the channel",
+            "audioMessageEnabledLabel": "Send an audio message after each recording",
+            "transcriptEnabledLabel": "Send the text chat of deleted channels",
+            "transcriptTextEnabledLabel": "Attach a text version (.txt), readable without the dashboard",
             "trackingSectionBadge": "Tracking",
             "trackingSection": "Logs and recordings",
             "rolesSectionBadge": "Access",
@@ -237,26 +241,73 @@
             "approximateSync": "Some segments do not yet have an exact offset. The timeline remains readable, but synchronization may be approximate for older recordings.",
             "processingFailed": "Processing failed"
         },
+        "transcripts": {
+            "title": "Conversation search",
+            "description": "Find the text chat of a deleted voice room, just as it appeared on Discord.",
+            "placeholder": "https://discord.com/channels/... or https://cdn.discordapp.com/attachments/.../transcript-123.zip",
+            "hint": "Paste the link of the message Voicey posted in your log channel when the room was deleted.",
+            "openButton": "Open conversation"
+        },
+        "transcriptDetail": {
+            "backButton": "Back to conversations",
+            "loading": "Loading conversation...",
+            "loadError": "Unable to load this conversation.",
+            "period": "{{guild}} · from {{opened}} to {{closed}}",
+            "chipMessages": "Messages",
+            "chipOwner": "Owner",
+            "empty": "No message was sent in this room.",
+            "incomplete": "This conversation is incomplete: the room was deleted without Voicey, or held too many messages.",
+            "fileUnavailable": "File not kept",
+            "downloadFile": "Download {{name}}",
+            "spoiler": "Spoiler",
+            "unknownUser": "unknown-user",
+            "unknownRole": "unknown-role",
+            "unknownChannel": "unknown",
+            "edited": "(edited)",
+            "pinned": "pinned a message to this channel.",
+            "systemMessage": "System message",
+            "forwarded": "Forwarded",
+            "usedCommand": "used",
+            "replyUnavailable": "Original message is not available.",
+            "replyAttachment": "See message",
+            "selectPlaceholder": "Make a selection",
+            "unsupportedComponent": "Unsupported component",
+            "votes_one": "{{count}} vote",
+            "votes_other": "{{count}} votes"
+        },
         "dateUnavailable": "Not available yet"
     },
     "demo": {
         "layout": {
             "sidebarTitle": "Public demo",
-            "sidebarDesc": "Preview of the dashboard with a sample recording.",
+            "sidebarDesc": "Preview of the dashboard with sample data.",
             "navSection": "Navigation",
             "frameAria": "Dashboard preview",
-            "navAria": "Dashboard navigation",
-            "restrictions": "Recording bans",
-            "loginRequired": "Login"
+            "navAria": "Dashboard navigation"
         },
         "recordings": {
+            "title": "Replay a voice chat <accent>track by track.</accent>",
+            "description": "This is what your moderators see in the dashboard: each participant on their own synchronized track, with everything they said.",
             "notice": "This demo only reads static audio files stored on the site. The mix download retrieves the public reference master."
+        },
+        "transcripts": {
+            "title": "Read a room again <accent>message by message.</accent>",
+            "description": "Once the voice room is deleted, your moderators find its text chat in the dashboard, just as it appeared on Discord.",
+            "notice": "Fictional conversation, from the same room as the demo recording. On your server, Voicey posts the conversation in the log channel, and only your moderation team can open it in the dashboard."
+        },
+        "stats": {
+            "title": "Spot your <accent>busiest hours.</accent>",
+            "description": "Rooms created, peak hours, bans: the dashboard shows your team when moderation matters most.",
+            "notice": "Fictional server: members and figures are made up, and match those of the Logs page. Change the period to see the charts update."
+        },
+        "logs": {
+            "title": "Find out <accent>who did what.</accent>",
+            "description": "Rooms created and deleted, voice bans, recording bans: the full history, filtered in seconds.",
+            "notice": "Fictional server: members and events are made up, and match those of the Statistics page. Try searching for \"Zed\" or \"insults\"."
         },
         "intro": {
             "tag": "Public demo",
-            "badge": "No Discord login, no installation",
-            "title": "Replay a voice chat <accent>track by track.</accent>",
-            "description": "This is what your moderators see in the dashboard: each participant on their own synchronized track, with everything they said."
+            "badge": "No Discord login, no installation"
         },
         "cta": {
             "title": "The same thing, on your server.",

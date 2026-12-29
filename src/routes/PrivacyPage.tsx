@@ -47,6 +47,15 @@ export function PrivacyPage() {
             </section>
 
             <section className="page-column mt-5">
+                <article className="rounded-[20px] border border-line bg-surface p-6 sm:p-8">
+                    <h2 className="text-[22px] font-bold">{t('privacy.transcriptsTitle')}</h2>
+                    <p className="mt-3 text-body">{t('privacy.transcriptsText1')}</p>
+                    <p className="mt-3 text-body">{t('privacy.transcriptsText2')}</p>
+                    <p className="mt-3 text-body">{t('privacy.transcriptsText3')}</p>
+                </article>
+            </section>
+
+            <section className="page-column mt-5">
                 <div className="grid gap-5 lg:grid-cols-2">
                     <article className="rounded-[20px] border border-line bg-surface p-6 sm:p-8">
                         <h2 className="text-[22px] font-bold">{t('privacy.accessTitle')}</h2>

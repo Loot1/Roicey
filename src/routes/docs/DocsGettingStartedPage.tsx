@@ -33,6 +33,7 @@ export function DocsGettingStartedPage() {
                         <li>{t('docs.gettingStarted.step2List1')}</li>
                         <li>{t('docs.gettingStarted.step2List2')}</li>
                         <li>{t('docs.gettingStarted.step2List3')}</li>
+                        <li>{t('docs.gettingStarted.step2List4')}</li>
                     </ul>
                 </DocsStep>
 

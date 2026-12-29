@@ -25,6 +25,14 @@
             "title": "Record a Discord Voice Channel - Voicey Guide",
             "description": "How to trigger, publish and use a Discord voice recording with Voicey: separate tracks, log channel publication and the rules that apply."
         },
+        "docsTranscripts": {
+            "title": "Discord Voice Channel Transcripts - Voicey Guide",
+            "description": "Voicey sends the text chat of a deleted Discord voice channel to your logs: what transcripts contain, who can read them, limits and settings."
+        },
+        "docsDashboard": {
+            "title": "Voicey Dashboard - Voice Statistics and Logs",
+            "description": "The Voicey dashboard page by page: Discord voice channel statistics, event history, search, filters and who can access them."
+        },
         "docsSettings": {
             "title": "Configure Voicey - Settings Guide",
             "description": "Every Voicey setting: generator channel, temporary channel naming, log channel, allowed roles and per-user recording restrictions."
@@ -40,6 +48,18 @@
         "demo": {
             "title": "Voicey Demo - Public Dashboard Preview",
             "description": "Try the Voicey dashboard without installing the bot: play a multi-track Discord voice recording straight from your browser."
+        },
+        "demoTranscripts": {
+            "title": "Voicey Demo - Voice Channel Transcript",
+            "description": "Browse a sample Voicey transcript: the text chat of a deleted Discord voice channel, with its replies, reactions and images."
+        },
+        "demoStats": {
+            "title": "Voicey Demo - Voice Channel Statistics",
+            "description": "Explore Voicey's statistics without installing the bot: voice channels created, busiest hours, most active members and bans."
+        },
+        "demoLogs": {
+            "title": "Voicey Demo - Discord Voice Channel Logs",
+            "description": "Browse Voicey's logs without installing the bot: voice channels created and deleted, bans, search by member or by reason."
         },
         "guidelines": {
             "title": "Voicey Usage Guidelines",

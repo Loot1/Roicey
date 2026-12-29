@@ -12,6 +12,7 @@
                 "logs": "Logs",
                 "stats": "Statistiques",
                 "recordings": "Enregistrements",
+                "transcripts": "Transcriptions",
                 "recordRestrictions": "Restrictions d'enregistrement"
             },
             "loadingDesc": "Chargement de votre session Discord en cours...",
@@ -60,7 +61,7 @@
             "createChannelHint": "Le rejoindre crée un salon temporaire.",
             "createChannelPlaceholder": "Aucun salon",
             "logChannelLabel": "Salon de logs",
-            "logChannelHint": "Reçoit les bannissements et les enregistrements. Requis pour enregistrer.",
+            "logChannelHint": "Reçoit les bannissements, les enregistrements et les transcriptions. Requis pour enregistrer.",
             "logChannelPlaceholder": "Aucun salon",
             "noRoles": "Aucun rôle disponible pour ce serveur.",
             "saveSuccess": "Configuration sauvegardée avec succès.",
@@ -83,6 +84,9 @@
             "roomNameHint": "{username} est remplacé par le nom du propriétaire. Laissez vide pour garder le nom par défaut.",
             "renameEnabledLabel": "Afficher le bouton pour renommer le salon",
             "deleteEnabledLabel": "Afficher le bouton pour supprimer le salon",
+            "audioMessageEnabledLabel": "Envoyer un message audio après chaque enregistrement",
+            "transcriptEnabledLabel": "Envoyer la conversation écrite des salons supprimés",
+            "transcriptTextEnabledLabel": "Joindre une version texte (.txt), lisible sans le dashboard",
             "trackingSectionBadge": "Suivi",
             "trackingSection": "Logs et enregistrements",
             "rolesSectionBadge": "Accès",
@@ -237,26 +241,73 @@
             "approximateSync": "Certains segments ne possèdent pas encore d'offset exact. La timeline reste lisible, mais la synchronisation peut être approximative sur les anciens enregistrements.",
             "processingFailed": "Échec de traitement"
         },
+        "transcripts": {
+            "title": "Recherche de transcription",
+            "description": "Retrouvez la conversation écrite d'un salon vocal supprimé, telle qu'elle apparaissait sur Discord.",
+            "placeholder": "https://discord.com/channels/... ou https://cdn.discordapp.com/attachments/.../transcript-123.zip",
+            "hint": "Collez le lien du message publié par Voicey dans votre salon de logs à la suppression du salon.",
+            "openButton": "Ouvrir la transcription"
+        },
+        "transcriptDetail": {
+            "backButton": "Retour aux transcriptions",
+            "loading": "Chargement de la transcription en cours...",
+            "loadError": "Impossible de charger cette transcription.",
+            "period": "{{guild}} · du {{opened}} au {{closed}}",
+            "chipMessages": "Messages",
+            "chipOwner": "Propriétaire",
+            "empty": "Aucun message n'a été envoyé dans ce salon.",
+            "incomplete": "Cette transcription est incomplète : le salon a été supprimé sans passer par Voicey, ou contenait trop de messages.",
+            "fileUnavailable": "Fichier non conservé",
+            "downloadFile": "Télécharger {{name}}",
+            "spoiler": "Spoiler",
+            "unknownUser": "utilisateur-inconnu",
+            "unknownRole": "rôle-inconnu",
+            "unknownChannel": "inconnu",
+            "edited": "(modifié)",
+            "pinned": "a épinglé un message dans ce salon.",
+            "systemMessage": "Message système",
+            "forwarded": "Transféré",
+            "usedCommand": "a utilisé",
+            "replyUnavailable": "Le message d'origine n'est pas disponible.",
+            "replyAttachment": "Voir le message",
+            "selectPlaceholder": "Faire une sélection",
+            "unsupportedComponent": "Composant non pris en charge",
+            "votes_one": "{{count}} vote",
+            "votes_other": "{{count}} votes"
+        },
         "dateUnavailable": "Pas encore disponible"
     },
     "demo": {
         "layout": {
             "sidebarTitle": "Démo publique",
-            "sidebarDesc": "Aperçu du dashboard avec un enregistrement d'exemple.",
+            "sidebarDesc": "Aperçu du dashboard avec des données d'exemple.",
             "navSection": "Navigation",
             "frameAria": "Aperçu du dashboard",
-            "navAria": "Navigation du dashboard",
-            "restrictions": "Restrictions",
-            "loginRequired": "Connexion"
+            "navAria": "Navigation du dashboard"
         },
         "recordings": {
+            "title": "Réécoutez un vocal <accent>piste par piste.</accent>",
+            "description": "Voici ce que voient vos modérateurs dans le dashboard : chaque participant sur sa propre piste, synchronisée, avec ses prises de parole.",
             "notice": "Cette démo lit uniquement des fichiers audio statiques stockés sur le site. Le téléchargement du mix récupère le master public de référence."
+        },
+        "transcripts": {
+            "title": "Relisez un salon <accent>message par message.</accent>",
+            "description": "Une fois le salon vocal supprimé, vos modérateurs retrouvent sa conversation écrite dans le dashboard, telle qu'elle apparaissait sur Discord.",
+            "notice": "Conversation fictive, tirée du même salon que l'enregistrement de la démo. Sur votre serveur, Voicey publie la transcription dans le salon de logs et seule votre équipe de modération peut l'ouvrir dans le dashboard."
+        },
+        "stats": {
+            "title": "Repérez vos <accent>heures de pointe.</accent>",
+            "description": "Salons créés, créneaux les plus actifs, bannissements : le dashboard montre à votre équipe quand la modération compte le plus.",
+            "notice": "Serveur fictif : les membres et les chiffres sont inventés, et correspondent à ceux de la page Logs. Changez la période pour voir les graphiques évoluer."
+        },
+        "logs": {
+            "title": "Retrouvez <accent>qui a fait quoi.</accent>",
+            "description": "Créations et suppressions de salons, bannissements, interdictions d'enregistrement : tout l'historique, filtrable en quelques secondes.",
+            "notice": "Serveur fictif : les membres et les événements sont inventés, et correspondent à ceux de la page Statistiques. Essayez de chercher « Zed » ou « insultes »."
         },
         "intro": {
             "tag": "Démo publique",
-            "badge": "Sans connexion Discord ni installation",
-            "title": "Réécoutez un vocal <accent>piste par piste.</accent>",
-            "description": "Voici ce que voient vos modérateurs dans le dashboard : chaque participant sur sa propre piste, synchronisée, avec ses prises de parole."
+            "badge": "Sans connexion Discord ni installation"
         },
         "cta": {
             "title": "La même chose, sur votre serveur.",

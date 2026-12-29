@@ -17,6 +17,7 @@
     "@heroicons/react": "^2.2.0",
     "@tailwindcss/vite": "^4.3.5",
     "@wavesurfer/react": "^1.0.14",
+    "highlight.js": "^11.13.0",
     "i18next": "^27.2.17",
     "isbot": "^5.2.10",
     "react": "^19.3.1",

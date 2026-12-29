@@ -123,6 +123,11 @@ export function RecordingSessionParticipantCard({
     const { t, i18n } = useTranslation()
     const intlLocale = i18n.language.startsWith('fr') ? 'fr-FR' : 'en-US'
     const isSpeaking = isActive && !isMuted
+    const statuses = [
+        { label: t('recordingParticipantCard.statusMuted'), isCurrent: isMuted },
+        { label: t('recordingParticipantCard.statusSpeaking'), isCurrent: isSpeaking },
+        { label: t('recordingParticipantCard.statusWaiting'), isCurrent: !isMuted && !isActive },
+    ]
     const laneOpacity = isMuted ? 0.25 : isActive ? 1 : 0.75
     const color = laneColor(index)
 
@@ -206,8 +211,11 @@ export function RecordingSessionParticipantCard({
             </div>
 
             <div className="order-2 col-span-full flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[13px] text-muted md:pl-13">
-                <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${isSpeaking ? 'bg-live-tint text-live' : 'bg-chip'}`}>
-                    {isMuted ? t('recordingParticipantCard.statusMuted') : isActive ? t('recordingParticipantCard.statusSpeaking') : t('recordingParticipantCard.statusWaiting')}
+                {/* Every status is laid out in the same cell, so the badge keeps the width of the longest and the row never shifts. */}
+                <span className={`grid rounded-full px-2.5 py-0.5 text-center text-xs font-bold ${isSpeaking ? 'bg-live-tint text-live' : 'bg-chip'}`}>
+                    {statuses.map(({ label, isCurrent }) => (
+                        <span key={label} className={`col-start-1 row-start-1 ${isCurrent ? '' : 'invisible'}`}>{label}</span>
+                    ))}
                 </span>
                 <span>{t('recordingParticipantCard.speakingTime')} <strong className="text-soft">{formatPlaybackClock(metrics?.speakingDurationSeconds ?? 0)}</strong></span>
                 <span>{t('recordingParticipantCard.sizeLabel')} <strong className="text-soft">{formatSize(metrics?.totalSizeBytes ?? 0, intlLocale)}</strong></span>

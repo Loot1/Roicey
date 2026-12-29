@@ -106,6 +106,24 @@ export function DocsSettingsPage() {
             description: t('docs.settings.s8Desc'),
             type: t('docs.settings.typeToggle'),
         },
+        {
+            id: 'audio-message',
+            setting: t('docs.settings.s9Name'),
+            description: t('docs.settings.s9Desc'),
+            type: t('docs.settings.typeToggle'),
+        },
+        {
+            id: 'transcripts',
+            setting: t('docs.settings.s10Name'),
+            description: t('docs.settings.s10Desc'),
+            type: t('docs.settings.typeToggle'),
+        },
+        {
+            id: 'transcript-text',
+            setting: t('docs.settings.s11Name'),
+            description: t('docs.settings.s11Desc'),
+            type: t('docs.settings.typeToggle'),
+        },
     ]
 
     return (

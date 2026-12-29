@@ -1,4 +1,4 @@
-import { AdjustmentsHorizontalIcon, BoltIcon, ChartBarIcon, ClipboardDocumentListIcon, CommandLineIcon, MicrophoneIcon, NoSymbolIcon, QuestionMarkCircleIcon, ShieldCheckIcon, SpeakerWaveIcon, Squares2X2Icon } from '@heroicons/react/24/outline'
+import { AdjustmentsHorizontalIcon, BoltIcon, ChartBarIcon, ChatBubbleLeftRightIcon, ClipboardDocumentListIcon, CommandLineIcon, MicrophoneIcon, NoSymbolIcon, QuestionMarkCircleIcon, ShieldCheckIcon, SpeakerWaveIcon, Squares2X2Icon } from '@heroicons/react/24/outline'
 
 type SidebarNavigationItem = {
     id: string
@@ -52,6 +52,12 @@ export const DASHBOARD_SIDEBAR_NAVIGATION = [
         icon: SpeakerWaveIcon,
     },
     {
+        id: 'transcripts',
+        title: 'dashboard.layout.nav.transcripts',
+        href: '/dashboard/transcripts',
+        icon: ChatBubbleLeftRightIcon,
+    },
+    {
         id: 'record-restrictions',
         title: 'dashboard.layout.nav.recordRestrictions',
         href: '/dashboard/record-restrictions',
@@ -91,6 +97,18 @@ export const DOCS_SIDEBAR_NAVIGATION = [
         icon: MicrophoneIcon,
     },
     {
+        id: 'transcripts',
+        title: 'docs.layout.nav.transcripts',
+        href: '/docs/transcripts',
+        icon: ChatBubbleLeftRightIcon,
+    },
+    {
+        id: 'dashboard',
+        title: 'docs.layout.nav.dashboard',
+        href: '/docs/dashboard',
+        icon: ChartBarIcon,
+    },
+    {
         id: 'faq',
         title: 'docs.layout.nav.faq',
         href: '/docs/faq',
@@ -104,6 +122,27 @@ export const DEMO_SIDEBAR_NAVIGATION = [
         title: 'dashboard.layout.nav.recordings',
         href: '/demo',
         icon: SpeakerWaveIcon,
+        end: true,
+    },
+    {
+        id: 'transcripts',
+        title: 'dashboard.layout.nav.transcripts',
+        href: '/demo/transcripts',
+        icon: ChatBubbleLeftRightIcon,
+        end: true,
+    },
+    {
+        id: 'stats',
+        title: 'dashboard.layout.nav.stats',
+        href: '/demo/stats',
+        icon: ChartBarIcon,
+        end: true,
+    },
+    {
+        id: 'logs',
+        title: 'dashboard.layout.nav.logs',
+        href: '/demo/logs',
+        icon: ClipboardDocumentListIcon,
         end: true,
     },
 ] as const satisfies SidebarDemoNavigationItem[]

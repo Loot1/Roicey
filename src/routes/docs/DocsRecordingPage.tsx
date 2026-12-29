@@ -1,5 +1,5 @@
 ﻿import { Link } from 'react-router'
-import { useTranslation } from 'react-i18next'
+import { Trans, useTranslation } from 'react-i18next'
 import { DocsCard } from '../../components/docs/DocsCard'
 import { useLocalizedPath } from '../../hooks/useLocale'
 import { DocsCode } from '../../components/docs/DocsCode'
@@ -21,7 +21,10 @@ export function DocsRecordingPage() {
                         <>{t('docs.recording.triggerDescPre')} <DocsCode>/record</DocsCode>.</>
                     }
                 />
-                <DocsCard title={t('docs.recording.card1Title')} description={t('docs.recording.card1Desc')} />
+                <DocsCard title={t('docs.recording.card1Title')}>
+                    <p>{t('docs.recording.card1Desc')}</p>
+                    <p><Trans i18nKey="docs.recording.card1Audio" components={{ command: <DocsCode>{null}</DocsCode> }} /></p>
+                </DocsCard>
                 <DocsCard title={t('docs.recording.card2Title')} description={t('docs.recording.card2Desc')} />
                 <DocsCard title={t('docs.recording.card3Title')} description={t('docs.recording.card3Desc')} />
             </div>

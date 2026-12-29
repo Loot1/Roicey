@@ -19,6 +19,16 @@ type RoadmapStep = {
     periodClassName: string
 }
 
+function RoadmapList({ items }: { items: string[] }) {
+    return (
+        <ul className="flex flex-col gap-2 text-[15px] text-soft">
+            {items.map((item) => (
+                <li key={item} className="flex gap-2.5"><span aria-hidden="true" className="text-sky">→</span>{item}</li>
+            ))}
+        </ul>
+    )
+}
+
 export function AboutPage() {
     const { t } = useTranslation()
     const localizedPath = useLocalizedPath()
@@ -36,15 +46,15 @@ export function AboutPage() {
             content: <p className="text-body">{t('about.roadmap0Text')}</p>,
             lineClassName: 'bg-primary',
             numberClassName: 'bg-primary text-primary-content',
-            cardClassName: 'border-cta-line',
-            periodClassName: 'bg-live-tint text-live',
+            cardClassName: 'border-line',
+            periodClassName: 'bg-sky-tint text-sky',
         },
         {
             title: t('about.roadmap1Title'),
             period: t('about.roadmap1Period'),
             content: <p className="text-body">{t('about.roadmap1Text')}</p>,
-            lineClassName: 'bg-edge',
-            numberClassName: 'border-2 border-sky bg-pill text-sky',
+            lineClassName: 'bg-primary',
+            numberClassName: 'bg-primary text-primary-content',
             cardClassName: 'border-line',
             periodClassName: 'bg-sky-tint text-sky',
         },
@@ -52,16 +62,33 @@ export function AboutPage() {
             title: t('about.roadmap2Title'),
             period: t('about.roadmap2Period'),
             content: (
-                <ul className="flex flex-col gap-2 text-[15px] text-soft">
-                    {[t('about.roadmap2Item0'), t('about.roadmap2Item1'), t('about.roadmap2Item2')].map((item) => (
-                        <li key={item} className="flex gap-2.5"><span aria-hidden="true" className="text-sky">→</span>{item}</li>
-                    ))}
-                </ul>
+                <RoadmapList
+                    items={[
+                        t('about.roadmap2Item0'),
+                        t('about.roadmap2Item1'),
+                        t('about.roadmap2Item2'),
+                        t('about.roadmap2Item3'),
+                        t('about.roadmap2Item4'),
+                    ]}
+                />
+            ),
+            lineClassName: 'bg-primary',
+            numberClassName: 'bg-primary text-primary-content',
+            cardClassName: 'border-line',
+            periodClassName: 'bg-sky-tint text-sky',
+        },
+        {
+            title: t('about.roadmap3Title'),
+            period: t('about.roadmap3Period'),
+            content: (
+                <RoadmapList
+                    items={[t('about.roadmap3Item0'), t('about.roadmap3Item1'), t('about.roadmap3Item2'), t('about.roadmap3Item3')]}
+                />
             ),
             lineClassName: 'bg-line',
-            numberClassName: 'border-2 border-edge bg-pill text-muted',
-            cardClassName: 'border-line',
-            periodClassName: 'bg-chip text-muted',
+            numberClassName: 'bg-primary text-primary-content',
+            cardClassName: 'border-cta-line',
+            periodClassName: 'bg-live-tint text-live',
         },
     ]
 
@@ -135,7 +162,7 @@ export function AboutPage() {
                     <p className="eyebrow text-sm text-coral">{t('about.roadmapBadge')}</p>
                     <h2 className={SECTION_TITLE_CLASS_NAME}>{t('about.roadmapTitle')}</h2>
                 </div>
-                <ol className="grid gap-8 md:grid-cols-3 md:gap-5">
+                <ol className="grid gap-8 md:grid-cols-2 md:gap-5 xl:grid-cols-4">
                     {roadmapSteps.map((step, index) => (
                         <li key={step.title} className="flex min-w-0 flex-col gap-4.5">
                             <div aria-hidden="true" className="flex items-center gap-3">

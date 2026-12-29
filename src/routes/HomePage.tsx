@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
-import { CheckIcon, MicrophoneIcon, PlusIcon, RectangleStackIcon, ShieldCheckIcon, TrashIcon, UserPlusIcon } from '@heroicons/react/24/outline'
+import { ChatBubbleLeftRightIcon, CheckIcon, MicrophoneIcon, PlusIcon, RectangleStackIcon, ShieldCheckIcon, TrashIcon, UserPlusIcon } from '@heroicons/react/24/outline'
 import logoSansFond from '../assets/images/voicey-logo-640.webp'
 import { FeaturedServers } from '../components/FeaturedServers'
 import { DocsCode } from '../components/docs/DocsCode'
@@ -75,6 +75,7 @@ export function HomePage() {
     const moderationPoints = [t('home.moderation.point0'), t('home.moderation.point1'), t('home.moderation.point2'), t('home.moderation.point3'), t('home.moderation.point4')]
 
     const smallFeatures = [
+        { Icon: ChatBubbleLeftRightIcon, title: t('home.features.transcripts.title'), description: t('home.features.transcripts.description'), link: t('home.features.transcripts.link'), to: '/docs/transcripts' },
         { Icon: ShieldCheckIcon, title: t('home.features.bans.title'), description: t('home.features.bans.description'), link: t('home.features.bans.link'), to: '/docs/moderation' },
         { Icon: TrashIcon, title: t('home.features.cleanup.title'), description: t('home.features.cleanup.description'), link: t('home.features.cleanup.link'), to: '/docs/settings' },
         { Icon: UserPlusIcon, title: t('home.features.permissions.title'), description: t('home.features.permissions.description'), link: t('home.features.permissions.link'), to: '/docs/settings' },
@@ -153,7 +154,7 @@ export function HomePage() {
                     </article>
 
                     {smallFeatures.map(({ Icon, title, description, link, to }) => (
-                        <article key={title} className={`${CARD_CLASS_NAME} lg:col-span-2`}>
+                        <article key={title} className={`${CARD_CLASS_NAME} lg:col-span-3`}>
                             <IconTile Icon={Icon} />
                             <h3 className="text-xl font-bold">{title}</h3>
                             <p className="text-body">{description}</p>

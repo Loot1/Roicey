@@ -18,7 +18,7 @@ import {
 /**
  * Date of the last commit that touched the site itself.
  *
- * A `lastmod` recomputed at every build tells search engines that all 24 URLs
+ * A `lastmod` recomputed at every build tells search engines that every URL
  * changed whenever anything is rebuilt, which is exactly the signal Google
  * learns to ignore. Pinning it to the last content commit means a rebuild with
  * no source change re-publishes the same date.
