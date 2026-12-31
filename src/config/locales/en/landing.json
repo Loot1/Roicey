@@ -1,0 +1,49 @@
+{
+    "landing": {
+        "autoVoiceChannels": {
+            "name": "Auto voice channels",
+            "discover": "Discover auto voice channels",
+            "title": "Auto voice channels for Discord, <accent>created on demand.</accent>",
+            "description": "No more lists of empty channels. Members join one channel, Voicey creates a temporary voice channel for them and deletes it once it is empty.",
+            "setupLink": "See the setup",
+            "stepsTitle": "How it works",
+            "step0Title": "Join",
+            "step0Text": "A member enters your \"Join to create\" channel.",
+            "step1Title": "Talk",
+            "step1Text": "Voicey moves them to a channel in their name, which they own.",
+            "step2Title": "Leave",
+            "step2Text": "The last member goes, the channel is deleted.",
+            "setupTitle": "Set them up in 3 steps",
+            "setup0Title": "Invite Voicey",
+            "setup0Text": "Add the bot to your server, no Administrator permission needed.",
+            "setup1Title": "Run <command>/config</command>",
+            "setup1Text": "Pick the channel to join, the category for new channels and the log channel.",
+            "setup2Title": "Try it",
+            "setup2Text": "Join the channel: Voicey creates yours and moves you there.",
+            "buttonsTitle": "Everyone runs their own channel.",
+            "buttonsText": "Lock, set a limit, kick, ban or transfer: it is all buttons, with no commands to remember.",
+            "compareTitle": "Fixed or automatic channels?",
+            "compareFixed": "Fixed channels",
+            "compareAuto": "Automatic channels",
+            "compare0Fixed": "Stay listed even when empty",
+            "compare0Auto": "Exist only while in use",
+            "compare1Fixed": "Number set in advance",
+            "compare1Auto": "One channel per group, on demand",
+            "compare2Fixed": "Run by staff",
+            "compare2Auto": "Run by their owner",
+            "moderationTitle": "Automatic, not unattended.",
+            "moderationText": "Channel owners cannot kick your moderators. Bans, transcripts and recordings (10 seconds to 3 minutes) all land in your log channel.",
+            "faq": {
+                "q1": "What is the difference between auto and temporary voice channels?",
+                "a1": "None in practice: the channel is created automatically, and it is temporary because it is deleted once empty.",
+                "q2": "Does Voicey need the Administrator permission?",
+                "a2": "No, only the permissions it needs to work.",
+                "q3": "Can I choose channel names and sizes?",
+                "a3": "Yes. The default limit is 7 members, and renaming by members can be enabled in the settings.",
+                "q4": "What happens if the channel owner leaves?",
+                "a4": "It stays open while members are in it. Another member can take over with the Claim button."
+            },
+            "ctaTitle": "Give every group its own channel."
+        }
+    }
+}

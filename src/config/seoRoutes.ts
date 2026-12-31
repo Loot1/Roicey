@@ -31,7 +31,7 @@ export type Locale = (typeof LOCALES)[number]
 export const DEFAULT_LOCALE: Locale = 'fr'
 
 /** Locale advertised as `x-default` in the hreflang tags. */
-export const X_DEFAULT_LOCALE: Locale = 'fr'
+export const X_DEFAULT_LOCALE: Locale = 'en'
 
 /** One share card per language, because the tagline it carries is translated. */
 export const OG_IMAGE_PATHS: Record<Locale, string> = {
@@ -54,6 +54,7 @@ export type SeoRoute = {
 
 export const SEO_ROUTES = [
     { id: 'home', path: '/', structuredData: ['softwareApplication', 'website', 'faq'] },
+    { id: 'autoVoiceChannels', path: '/auto-voice-channels', structuredData: ['breadcrumb', 'faq'] },
     { id: 'about', path: '/about', structuredData: ['breadcrumb'] },
     { id: 'docs', path: '/docs', structuredData: ['breadcrumb'] },
     { id: 'docsCommands', path: '/docs/commands', structuredData: ['breadcrumb'] },

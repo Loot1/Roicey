@@ -6,8 +6,12 @@
         "breadcrumbHome": "Home",
         "breadcrumbDocs": "Documentation",
         "home": {
-            "title": "Voicey - Discord Bot for Temporary Voice Channels",
+            "title": "Voicey - Discord Voice Bot for Temporary Channels",
             "description": "Voicey creates temporary voice channels on Discord, makes them controllable with buttons, and records voice chat so moderators get usable evidence."
+        },
+        "autoVoiceChannels": {
+            "title": "Auto Voice Channels for Discord - Voicey Bot",
+            "description": "A member joins, their voice channel is created. Everyone leaves, it is deleted. Add auto voice channels to your Discord server with Voicey."
         },
         "about": {
             "title": "About Voicey - A Bot Built for Voice Moderation",

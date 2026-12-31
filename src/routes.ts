@@ -28,6 +28,7 @@ function publicRoutes(locale: Locale) {
 
     return layout(LOCALE_RESOURCES[locale], { id: id('resources') }, [
         home,
+        route(path('/auto-voice-channels'), './routes/landing/AutoVoiceChannelsPage.tsx', { id: id('auto-voice-channels') }),
         route(path('/about'), './routes/AboutPage.tsx', { id: id('about') }),
         route(path('/guidelines'), './routes/GuidelinesPage.tsx', { id: id('guidelines') }),
         route(path('/privacy-policy'), './routes/PrivacyPage.tsx', { id: id('privacy') }),

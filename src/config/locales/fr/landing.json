@@ -1,0 +1,49 @@
+{
+    "landing": {
+        "autoVoiceChannels": {
+            "name": "Salons vocaux automatiques",
+            "discover": "Découvrir les salons automatiques",
+            "title": "Des salons vocaux automatiques, <accent>créés à la demande.</accent>",
+            "description": "Fini les listes de salons vides. Vos membres rejoignent un salon, Voicey leur crée un salon vocal temporaire et le supprime quand il est vide.",
+            "setupLink": "Voir l'installation",
+            "stepsTitle": "Comment ça marche",
+            "step0Title": "Rejoindre",
+            "step0Text": "Le membre entre dans votre salon « Rejoindre pour créer ».",
+            "step1Title": "Parler",
+            "step1Text": "Voicey le déplace dans un salon à son nom, dont il est propriétaire.",
+            "step2Title": "Partir",
+            "step2Text": "Le dernier membre sort, le salon est supprimé.",
+            "setupTitle": "Installez-les en 3 étapes",
+            "setup0Title": "Invitez Voicey",
+            "setup0Text": "Ajoutez le bot à votre serveur, sans permission Administrateur.",
+            "setup1Title": "Lancez <command>/config</command>",
+            "setup1Text": "Choisissez le salon à rejoindre, la catégorie où créer les salons et le salon de logs.",
+            "setup2Title": "Testez",
+            "setup2Text": "Rejoignez le salon : Voicey crée le vôtre et vous y déplace.",
+            "buttonsTitle": "Chacun gère son salon.",
+            "buttonsText": "Verrouiller, limiter les places, expulser, bannir ou transférer : tout se fait par boutons, sans commande à retenir.",
+            "compareTitle": "Salons fixes ou automatiques ?",
+            "compareFixed": "Salons fixes",
+            "compareAuto": "Salons automatiques",
+            "compare0Fixed": "Restent affichés même vides",
+            "compare0Auto": "Existent seulement quand on les utilise",
+            "compare1Fixed": "Nombre à prévoir d'avance",
+            "compare1Auto": "Un salon par groupe, à la demande",
+            "compare2Fixed": "Gérés par l'équipe",
+            "compare2Auto": "Gérés par leur propriétaire",
+            "moderationTitle": "Automatiques, mais pas sans surveillance.",
+            "moderationText": "Vos modérateurs ne peuvent pas être expulsés par un propriétaire de salon. Ils retrouvent bannissements, transcriptions et enregistrements (de 10 secondes à 3 minutes) dans le salon de logs.",
+            "faq": {
+                "q1": "Quelle différence entre un salon vocal automatique et temporaire ?",
+                "a1": "Aucune en pratique : le salon est créé automatiquement, et il est temporaire puisqu'il disparaît une fois vide.",
+                "q2": "Voicey a-t-il besoin de la permission Administrateur ?",
+                "a2": "Non, seulement des permissions utiles à son fonctionnement.",
+                "q3": "Peut-on choisir le nom et la taille des salons ?",
+                "a3": "Oui. La limite est de 7 places par défaut, et le renommage par les membres s'active dans la configuration.",
+                "q4": "Que devient le salon si son propriétaire part ?",
+                "a4": "Il reste ouvert tant qu'il y a du monde. Un autre membre peut en reprendre le contrôle avec le bouton Réclamer."
+            },
+            "ctaTitle": "Offrez un salon à chaque groupe."
+        }
+    }
+}
