@@ -2,7 +2,7 @@
     "home": {
         "hero": {
             "badge": "Salons vocaux temporaires & modération",
-            "title": "Le vocal Discord, <accent>sans le chaos.</accent>",
+            "title": "Le bot vocal Discord, <accent>sans le chaos.</accent>",
             "description": "Voicey crée un salon vocal dès qu'un membre arrive, lui donne un panneau de contrôle à boutons et le supprime quand il est vide. Vos modérateurs, eux, gardent la preuve.",
             "joinDiscord": "Rejoindre le Discord",
             "logoAlt": "Voicey, le bot Discord de salons vocaux temporaires",

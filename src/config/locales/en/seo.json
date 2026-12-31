@@ -6,7 +6,7 @@
         "breadcrumbHome": "Home",
         "breadcrumbDocs": "Documentation",
         "home": {
-            "title": "Voicey - Discord Bot for Temporary Voice Channels",
+            "title": "Voicey - Auto Voice Channels Bot for Discord",
             "description": "Voicey creates temporary voice channels on Discord, makes them controllable with buttons, and records voice chat so moderators get usable evidence."
         },
         "about": {

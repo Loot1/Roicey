@@ -6,7 +6,7 @@
         "breadcrumbHome": "Accueil",
         "breadcrumbDocs": "Documentation",
         "home": {
-            "title": "Voicey - Bot Discord de salons vocaux temporaires",
+            "title": "Voicey - Bot vocal Discord et salons vocaux temporaires",
             "description": "Voicey crée des salons vocaux temporaires sur Discord, pilotables par boutons, et enregistre le vocal pour donner des preuves à vos modérateurs."
         },
         "about": {
