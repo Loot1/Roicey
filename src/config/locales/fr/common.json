@@ -45,7 +45,7 @@
             "cleanup": {
                 "title": "Nettoyage automatique",
                 "description": "Les salons temporaires disparaissent dès qu'ils sont vides. Votre liste de salons reste lisible.",
-                "link": "Configurer les salons temporaires"
+                "link": "Découvrir les salons automatiques"
             },
             "permissions": {
                 "title": "Permissions fines",

@@ -9,6 +9,10 @@
             "title": "Voicey - Bot vocal Discord et salons vocaux temporaires",
             "description": "Voicey crée des salons vocaux temporaires sur Discord, pilotables par boutons, et enregistre le vocal pour donner des preuves à vos modérateurs."
         },
+        "autoVoiceChannels": {
+            "title": "Salons vocaux automatiques Discord - Bot Voicey",
+            "description": "Un membre rejoint, son salon vocal est créé. Il part, le salon disparaît. Ajoutez des salons vocaux automatiques à votre serveur Discord avec Voicey."
+        },
         "about": {
             "title": "À propos de Voicey - Un bot pensé pour la modération",
             "description": "Modérer un salon vocal Discord sans preuve est un casse-tête. Voicey est né de ce constat : les principes du projet et sa feuille de route."

@@ -54,6 +54,7 @@ export type SeoRoute = {
 
 export const SEO_ROUTES = [
     { id: 'home', path: '/', structuredData: ['softwareApplication', 'website', 'faq'] },
+    { id: 'autoVoiceChannels', path: '/auto-voice-channels', structuredData: ['breadcrumb', 'faq'] },
     { id: 'about', path: '/about', structuredData: ['breadcrumb'] },
     { id: 'docs', path: '/docs', structuredData: ['breadcrumb'] },
     { id: 'docsCommands', path: '/docs/commands', structuredData: ['breadcrumb'] },

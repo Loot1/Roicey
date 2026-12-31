@@ -23,6 +23,9 @@ export function Footer() {
 
                 <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-sm">
                     <nav aria-label={t('nav.footerAria')} className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
+                        <Link to={localizedPath('/auto-voice-channels')} className={LINK_CLASS_NAME}>
+                            {t('landing.autoVoiceChannels.name')}
+                        </Link>
                         <Link to={localizedPath('/legal')} className={LINK_CLASS_NAME}>
                             {t('footer.legal')}
                         </Link>

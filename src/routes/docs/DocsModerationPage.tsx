@@ -22,6 +22,11 @@ export function DocsModerationPage() {
                     <p>
                         {t('docs.moderation.card0Text2')}
                     </p>
+                    <div className="mt-4">
+                        <Link to={localizedPath('/auto-voice-channels')} className="btn btn-ghost border-edge">
+                            {t('landing.autoVoiceChannels.discover')}
+                        </Link>
+                    </div>
                 </DocsCard>
 
                 <DocsCard title={t('docs.moderation.card1Title')}>

@@ -143,7 +143,8 @@ src/
 │   └── navigation/   # Header, Footer, navigation
 ├── routes/           # Page route modules (component + meta export)
 │   ├── dashboard/    # Dashboard pages
-│   └── docs/         # Documentation pages
+│   ├── docs/         # Documentation pages
+│   └── landing/      # Landing pages
 ├── config/
 │   ├── seoRoutes.ts      # Public URL table: routes, locales, canonicals
 │   ├── seoMeta.ts        # Builds each page's head from that table

@@ -2,7 +2,7 @@
     "home": {
         "hero": {
             "badge": "Temporary voice channels & moderation",
-            "title": "Discord auto voice channels, <accent>without the chaos.</accent>",
+            "title": "The Discord voice bot, <accent>without the chaos.</accent>",
             "description": "Voicey creates a voice channel as soon as a member joins, gives it a button control panel and deletes it once it is empty. Your moderators keep the evidence.",
             "joinDiscord": "Join the Discord",
             "logoAlt": "Voicey, the Discord bot for temporary voice channels",
@@ -45,7 +45,7 @@
             "cleanup": {
                 "title": "Automatic cleanup",
                 "description": "Temporary channels disappear as soon as they are empty. Your channel list stays readable.",
-                "link": "Set up temporary channels"
+                "link": "Discover auto voice channels"
             },
             "permissions": {
                 "title": "Fine-grained permissions",

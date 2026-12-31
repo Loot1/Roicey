@@ -84,9 +84,10 @@ function softwareApplication(locale: Locale): JsonLd {
 function faqEntries(locale: Locale, routeId: string) {
     const { common, docs } = messages(locale)
 
-    if (routeId === 'home') {
-        const faq = common.home.setup.faq as Record<string, string>
-        return [1, 2, 3].map((n) => ({ question: faq[`q${n}`], answer: faq[`a${n}`] }))
+    if (routeId === 'home' || routeId === 'autoVoiceChannels') {
+        const faq: Record<string, string> = routeId === 'home' ? common.home.setup.faq : common.landing.autoVoiceChannels.faq
+        const numbers = routeId === 'home' ? [1, 2, 3] : [1, 2, 3, 4]
+        return numbers.map((n) => ({ question: faq[`q${n}`], answer: faq[`a${n}`] }))
     }
 
     const faq = docs.docs.faq as Record<string, string>
@@ -126,6 +127,8 @@ function pageName(locale: Locale, routeId: string): string {
     }
 
     switch (routeId) {
+        case 'autoVoiceChannels':
+            return common.landing.autoVoiceChannels.name
         case 'about':
             return common.nav.about
         case 'demo':

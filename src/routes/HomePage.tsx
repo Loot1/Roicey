@@ -77,7 +77,7 @@ export function HomePage() {
     const smallFeatures = [
         { Icon: ChatBubbleLeftRightIcon, title: t('home.features.transcripts.title'), description: t('home.features.transcripts.description'), link: t('home.features.transcripts.link'), to: '/docs/transcripts' },
         { Icon: ShieldCheckIcon, title: t('home.features.bans.title'), description: t('home.features.bans.description'), link: t('home.features.bans.link'), to: '/docs/moderation' },
-        { Icon: TrashIcon, title: t('home.features.cleanup.title'), description: t('home.features.cleanup.description'), link: t('home.features.cleanup.link'), to: '/docs/settings' },
+        { Icon: TrashIcon, title: t('home.features.cleanup.title'), description: t('home.features.cleanup.description'), link: t('home.features.cleanup.link'), to: '/auto-voice-channels' },
         { Icon: UserPlusIcon, title: t('home.features.permissions.title'), description: t('home.features.permissions.description'), link: t('home.features.permissions.link'), to: '/docs/settings' },
     ]
 
