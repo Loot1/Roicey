@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import { Controller, type Control, type FieldValues, type Path } from 'react-hook-form'
 import { DashboardField } from './DashboardField'
 
@@ -25,6 +26,7 @@ export function DashboardSelectField<TFieldValues extends FieldValues>({
     placeholder,
     options,
 }: DashboardSelectFieldProps<TFieldValues>) {
+    const selectId = useId()
     const hintId = hint ? `${name}-hint` : undefined
 
     return (
@@ -32,8 +34,9 @@ export function DashboardSelectField<TFieldValues extends FieldValues>({
             control={control}
             name={name}
             render={({ field }) => (
-                <DashboardField label={label} hint={hint} hintId={hintId}>
+                <DashboardField label={label} controlId={selectId} hint={hint} hintId={hintId}>
                     <select
+                        id={selectId}
                         aria-describedby={hintId}
                         className="select w-full border-edge"
                         value={field.value}

@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useState, type ComponentProps } from 'react'
+import { Suspense, useEffect, useId, useState, type ComponentProps } from 'react'
 import { useForm, useWatch } from 'react-hook-form'
 import { Await, Link, useBlocker, useFetcher, useLoaderData, useNavigation, useOutletContext, type ClientActionFunctionArgs, type ClientLoaderFunctionArgs, type ShouldRevalidateFunctionArgs } from 'react-router'
 import { useTranslation } from 'react-i18next'
@@ -199,12 +199,15 @@ type SettingsCheckboxProps = ComponentProps<'input'> & {
 }
 
 function SettingsCheckbox({ label, unavailable = false, disabled, ...inputProps }: SettingsCheckboxProps) {
+    const inputId = useId()
+
     return (
-        <label className={`flex min-h-11 w-fit items-center gap-3 text-[15px] ${unavailable ? 'cursor-not-allowed text-muted opacity-60' : 'cursor-pointer'}`}>
+        <label htmlFor={inputId} className={`flex min-h-11 w-fit items-center gap-3 text-[15px] ${unavailable ? 'cursor-not-allowed text-muted opacity-60' : 'cursor-pointer'}`}>
             <input
                 type="checkbox"
                 className="checkbox checkbox-primary checkbox-sm border-edge"
                 {...inputProps}
+                id={inputId}
                 disabled={disabled || unavailable}
             />
             <span className="min-w-0">{label}</span>
@@ -346,11 +349,12 @@ function SettingsForm({ guildId, settings: { config, options, loadFailed } }: { 
                                 disabled={isDisabled}
                             />
 
-                            <DashboardField label={t('dashboard.settings.maxMembersLabel')} hint={t('dashboard.settings.maxMembersHint')} hintId="max-members-hint">
+                            <DashboardField label={t('dashboard.settings.maxMembersLabel')} controlId="max-members" hint={t('dashboard.settings.maxMembersHint')} hintId="max-members-hint">
                                 <input
                                     type="number"
                                     min={1}
                                     max={99}
+                                    id="max-members"
                                     aria-describedby="max-members-hint"
                                     className="input w-full border-edge"
                                     {...form.register('defaultMaxMembers')}
@@ -358,11 +362,12 @@ function SettingsForm({ guildId, settings: { config, options, loadFailed } }: { 
                                 />
                             </DashboardField>
 
-                            <DashboardField label={t('dashboard.settings.roomNameLabel')} hint={t('dashboard.settings.roomNameHint')} hintId="room-name-hint">
+                            <DashboardField label={t('dashboard.settings.roomNameLabel')} controlId="room-name" hint={t('dashboard.settings.roomNameHint')} hintId="room-name-hint">
                                 <input
                                     type="text"
                                     maxLength={100}
                                     placeholder={t('dashboard.settings.roomNamePlaceholder')}
+                                    id="room-name"
                                     aria-describedby="room-name-hint"
                                     className="input w-full border-edge"
                                     {...form.register('defaultVoiceRoomName')}
@@ -395,11 +400,12 @@ function SettingsForm({ guildId, settings: { config, options, loadFailed } }: { 
                                 disabled={isDisabled}
                             />
 
-                            <DashboardField label={t('dashboard.settings.durationLabel')} hint={t('dashboard.settings.durationHint')} hintId="duration-hint">
+                            <DashboardField label={t('dashboard.settings.durationLabel')} controlId="duration" hint={t('dashboard.settings.durationHint')} hintId="duration-hint">
                                 <input
                                     type="number"
                                     min={10}
                                     max={180}
+                                    id="duration"
                                     aria-describedby="duration-hint"
                                     className="input w-full border-edge"
                                     {...form.register('defaultRecordingDurationSeconds')}
@@ -429,8 +435,9 @@ function SettingsForm({ guildId, settings: { config, options, loadFailed } }: { 
                     ) : (
                         <div className="flex max-h-80 flex-col gap-0.5 overflow-y-auto rounded-[14px] border border-line bg-inset p-2">
                             {options.roles.map((role) => (
-                                <label key={role.id} className="flex min-h-11 shrink-0 cursor-pointer items-center gap-3 rounded-[10px] px-3 text-[15px] transition-colors hover:bg-chip">
+                                <label key={role.id} htmlFor={`admin-role-${role.id}`} className="flex min-h-11 shrink-0 cursor-pointer items-center gap-3 rounded-[10px] px-3 text-[15px] transition-colors hover:bg-chip">
                                     <input
+                                        id={`admin-role-${role.id}`}
                                         type="checkbox"
                                         className="checkbox checkbox-primary checkbox-sm border-edge"
                                         checked={adminRolesIds.includes(role.id)}

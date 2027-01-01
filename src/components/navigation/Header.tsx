@@ -79,6 +79,8 @@ export function Header() {
     }
 
     const currentCode = languages.find((l) => l.code === currentLang)?.display ?? 'EN'
+    // The accessible name contains the visible text (RGAA 7.1.3), or voice control cannot find the button.
+    const languageMenuLabel = `${currentCode} – ${t('nav.changeLanguageAria')}`
     const [user, setUser] = useState<DiscordUser | null>(null)
     const [loadingUser, setLoadingUser] = useState(true)
     const currentPath = `${location.pathname}${location.search}`
@@ -208,8 +210,8 @@ export function Header() {
                     <details ref={langDropdownRef} className="dropdown dropdown-end">
                         <summary
                             className="btn btn-ghost border-edge px-3 text-[13px] text-soft"
-                            aria-label={t('nav.changeLanguageAria')}
-                            title={t('nav.changeLanguageAria')}
+                            aria-label={languageMenuLabel}
+                            title={languageMenuLabel}
                         >
                             {currentCode}
                         </summary>
@@ -259,7 +261,7 @@ export function Header() {
                     ) : null}
                     {user ? (
                         <details className="dropdown dropdown-end hidden sm:block">
-                            <summary className="btn btn-ghost px-2" aria-label={t('nav.userMenuAria')}>
+                            <summary className="btn btn-ghost px-2" aria-label={`${user.global_name ?? user.username} – ${t('nav.userMenuAria')}`}>
                                 <img
                                     src={user.avatarUrl}
                                     crossOrigin="anonymous"

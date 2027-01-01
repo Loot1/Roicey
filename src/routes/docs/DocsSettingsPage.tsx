@@ -68,6 +68,7 @@ export function DocsSettingsPage() {
                         <li>{t('docs.settings.s3List2')}</li>
                     </ul>
                     <p className="mt-2">{t('docs.settings.s3Text3')}</p>
+                    <p className="mt-2">{t('docs.settings.s3Text4')}</p>
                 </>
             ),
             type: t('docs.settings.typeRoles'),
