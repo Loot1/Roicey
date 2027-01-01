@@ -99,7 +99,6 @@ function Poll({ poll }: { poll: NonNullable<TranscriptMessage['poll']> }) {
 }
 
 function ReplyPreview({ reply }: { reply: NonNullable<TranscriptMessage['reply']> }) {
-    const { transcript } = useTranscript()
     const { t } = useTranslation()
 
     if (!reply.authorId) {
@@ -107,7 +106,7 @@ function ReplyPreview({ reply }: { reply: NonNullable<TranscriptMessage['reply']
     }
 
     return (
-        <a className="dt-reply" href={`#message-${reply.messageId}`} title={transcript.users[reply.authorId]?.username}>
+        <a className="dt-reply" href={`#message-${reply.messageId}`}>
             <UserAvatar userId={reply.authorId} className="dt-reply-avatar" />
             <AuthorName userId={reply.authorId} small />
             {reply.content

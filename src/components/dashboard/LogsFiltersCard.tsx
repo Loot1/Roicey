@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useId, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { DashboardLogsFilters } from '../../types'
 import { LOGS_CATEGORIES, LOGS_PERIODS } from '../../utils/logsFilters'
@@ -15,6 +15,8 @@ type LogsFiltersCardProps = {
 /** Search, event type and period of the logs. */
 export function LogsFiltersCard({ filters, onChange }: LogsFiltersCardProps) {
     const { t } = useTranslation()
+    const categoryId = useId()
+    const periodId = useId()
 
     return (
         <DashboardCard>
@@ -22,15 +24,15 @@ export function LogsFiltersCard({ filters, onChange }: LogsFiltersCardProps) {
                 {/* Keyed by the applied search, which the Back button can change. */}
                 <LogsSearchForm key={filters.search} search={filters.search} onSearch={(search) => onChange({ search })} />
                 <div className="w-full sm:w-44">
-                    <DashboardField label={t('dashboard.logs.categoryLabel')}>
-                        <select className="select w-full border-edge" value={filters.category} onChange={(event) => onChange({ category: event.target.value as DashboardLogsFilters['category'] })}>
+                    <DashboardField label={t('dashboard.logs.categoryLabel')} controlId={categoryId}>
+                        <select id={categoryId} className="select w-full border-edge" value={filters.category} onChange={(event) => onChange({ category: event.target.value as DashboardLogsFilters['category'] })}>
                             {LOGS_CATEGORIES.map(({ id, label }) => <option key={id} value={id}>{t(label)}</option>)}
                         </select>
                     </DashboardField>
                 </div>
                 <div className="w-full sm:w-44">
-                    <DashboardField label={t('dashboard.logs.periodLabel')}>
-                        <select className="select w-full border-edge" value={filters.days} onChange={(event) => onChange({ days: event.target.value })}>
+                    <DashboardField label={t('dashboard.logs.periodLabel')} controlId={periodId}>
+                        <select id={periodId} className="select w-full border-edge" value={filters.days} onChange={(event) => onChange({ days: event.target.value })}>
                             {LOGS_PERIODS.map(({ days, label }) => <option key={days} value={days}>{t(label)}</option>)}
                         </select>
                     </DashboardField>
