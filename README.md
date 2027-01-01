@@ -125,6 +125,7 @@ touches them.
 | `public/apple-touch-icon.png` | `links` export in `src/root.tsx` |
 | `public/favicon-192.png`, `favicon-512.png` | `public/site.webmanifest` |
 | `public/og-image-fr.jpg`, `og-image-en.jpg` | `OG_IMAGE_PATHS` in `src/config/seoRoutes.ts` |
+| `public/app-directory/*` | the Discord App Directory listing, by URL: do not rename |
 | `src/assets/images/voicey-logo-96.webp` | `Header`, `Footer` |
 | `src/assets/images/voicey-logo-640.webp` | `HomePage` hero |
 
