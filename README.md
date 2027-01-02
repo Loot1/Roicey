@@ -150,7 +150,7 @@ src/
 │   ├── seoRoutes.ts      # Public URL table: routes, locales, canonicals
 │   ├── seoMeta.ts        # Builds each page's head from that table
 │   ├── structuredData.ts # JSON-LD built from the locale files
-│   └── locales/          # Translations, including seo.json per locale
+│   └── locales/          # Translations, including seo.json per locale; docs and dashboard load apart
 ├── contexts/         # React contexts (global state)
 ├── api/              # API calls and auth helpers
 └── assets/           # Images, CSS, and static resources

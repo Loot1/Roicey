@@ -11,6 +11,17 @@ const LOCALE_RESOURCES: Record<Locale, string> = {
     en: './components/layouts/locales/EnglishResources.tsx',
 }
 
+/** The same, for the strings only some sections show: added around those sections. */
+const DOCS_RESOURCES: Record<Locale, string> = {
+    fr: './components/layouts/locales/FrenchDocsResources.tsx',
+    en: './components/layouts/locales/EnglishDocsResources.tsx',
+}
+
+const DASHBOARD_RESOURCES: Record<Locale, string> = {
+    fr: './components/layouts/locales/FrenchDashboardResources.tsx',
+    en: './components/layouts/locales/EnglishDashboardResources.tsx',
+}
+
 /**
  * Public pages are mounted once per locale from the very same modules: French
  * unprefixed (`/docs`), English under `/en` (`/en/docs`). Because a module is
@@ -34,22 +45,29 @@ function publicRoutes(locale: Locale) {
         route(path('/privacy-policy'), './routes/PrivacyPage.tsx', { id: id('privacy') }),
         route(path('/legal'), './routes/LegalPage.tsx', { id: id('legal') }),
 
-        route(path('/demo'), './components/layouts/DemoLayout.tsx', { id: id('demo') }, [
-            index('./routes/demo/DemoRecordingsPage.tsx', { id: id('demo-recordings') }),
-            route('transcripts', './routes/demo/DemoTranscriptsPage.tsx', { id: id('demo-transcripts') }),
-            route('stats', './routes/demo/DemoStatsPage.tsx', { id: id('demo-stats') }),
-            route('logs', './routes/demo/DemoLogsPage.tsx', { id: id('demo-logs') }),
+        layout(DASHBOARD_RESOURCES[locale], { id: id('demo-resources') }, [
+            route(path('/demo'), './components/layouts/DemoLayout.tsx', { id: id('demo') }, [
+                index('./routes/demo/DemoRecordingsPage.tsx', { id: id('demo-recordings') }),
+                route('transcripts', './routes/demo/DemoTranscriptsPage.tsx', { id: id('demo-transcripts') }),
+                route('stats', './routes/demo/DemoStatsPage.tsx', { id: id('demo-stats') }),
+                route('logs', './routes/demo/DemoLogsPage.tsx', { id: id('demo-logs') }),
+            ]),
         ]),
 
-        route(path('/docs'), './components/layouts/DocsLayout.tsx', { id: id('docs') }, [
-            index('./routes/docs/DocsGettingStartedPage.tsx', { id: id('docs-index') }),
-            route('commands', './routes/docs/DocsCommandsPage.tsx', { id: id('docs-commands') }),
-            route('recording', './routes/docs/DocsRecordingPage.tsx', { id: id('docs-recording') }),
-            route('transcripts', './routes/docs/DocsTranscriptsPage.tsx', { id: id('docs-transcripts') }),
-            route('dashboard', './routes/docs/DocsDashboardPage.tsx', { id: id('docs-dashboard') }),
-            route('settings', './routes/docs/DocsSettingsPage.tsx', { id: id('docs-settings') }),
-            route('moderation', './routes/docs/DocsModerationPage.tsx', { id: id('docs-moderation') }),
-            route('faq', './routes/docs/DocsFAQPage.tsx', { id: id('docs-faq') }),
+        layout(DOCS_RESOURCES[locale], { id: id('docs-resources') }, [
+            route(path('/docs'), './components/layouts/DocsLayout.tsx', { id: id('docs') }, [
+                index('./routes/docs/DocsGettingStartedPage.tsx', { id: id('docs-index') }),
+                route('commands', './routes/docs/DocsCommandsPage.tsx', { id: id('docs-commands') }),
+                route('recording', './routes/docs/DocsRecordingPage.tsx', { id: id('docs-recording') }),
+                route('transcripts', './routes/docs/DocsTranscriptsPage.tsx', { id: id('docs-transcripts') }),
+                // This page quotes the dashboard's own labels
+                layout(DASHBOARD_RESOURCES[locale], { id: id('docs-dashboard-resources') }, [
+                    route('dashboard', './routes/docs/DocsDashboardPage.tsx', { id: id('docs-dashboard') }),
+                ]),
+                route('settings', './routes/docs/DocsSettingsPage.tsx', { id: id('docs-settings') }),
+                route('moderation', './routes/docs/DocsModerationPage.tsx', { id: id('docs-moderation') }),
+                route('faq', './routes/docs/DocsFAQPage.tsx', { id: id('docs-faq') }),
+            ]),
         ]),
     ])
 }
@@ -59,16 +77,18 @@ export default [
         ...LOCALES.map(publicRoutes),
 
         layout('./components/layouts/locales/EveryLocaleResources.tsx', [
-            route('dashboard', './routes/dashboard/DashboardRoute.tsx', [
-                index('./routes/dashboard/DashboardOverviewPage.tsx'),
-                route('settings', './routes/dashboard/DashboardSettingsPage.tsx'),
-                route('logs', './routes/dashboard/DashboardLogsViewerPage.tsx'),
-                route('stats', './routes/dashboard/DashboardStatsPage.tsx'),
-                route('record-restrictions', './routes/dashboard/DashboardRecordRestrictionsPage.tsx'),
-                route('recordings', './routes/dashboard/DashboardRecordingsPage.tsx'),
-                route('recordings/detail', './routes/dashboard/DashboardRecordingDetailPage.tsx'),
-                route('transcripts', './routes/dashboard/DashboardTranscriptsPage.tsx'),
-                route('transcripts/detail', './routes/dashboard/DashboardTranscriptDetailPage.tsx'),
+            layout('./components/layouts/locales/EveryLocaleDashboardResources.tsx', [
+                route('dashboard', './routes/dashboard/DashboardRoute.tsx', [
+                    index('./routes/dashboard/DashboardOverviewPage.tsx'),
+                    route('settings', './routes/dashboard/DashboardSettingsPage.tsx'),
+                    route('logs', './routes/dashboard/DashboardLogsViewerPage.tsx'),
+                    route('stats', './routes/dashboard/DashboardStatsPage.tsx'),
+                    route('record-restrictions', './routes/dashboard/DashboardRecordRestrictionsPage.tsx'),
+                    route('recordings', './routes/dashboard/DashboardRecordingsPage.tsx'),
+                    route('recordings/detail', './routes/dashboard/DashboardRecordingDetailPage.tsx'),
+                    route('transcripts', './routes/dashboard/DashboardTranscriptsPage.tsx'),
+                    route('transcripts/detail', './routes/dashboard/DashboardTranscriptDetailPage.tsx'),
+                ]),
             ]),
 
             route('*', './routes/NotFoundPage.tsx'),

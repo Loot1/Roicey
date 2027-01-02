@@ -1,13 +1,13 @@
 import common from './common.json'
-import docs from './docs.json'
-import dashboard from './dashboard.json'
 import landing from './landing.json'
 import seo from './seo.json'
 
 /**
- * Every string this locale needs, in a single module.
+ * The strings any page of this locale can need, in a single module.
  *
- * Importing it from one place lets the bundler put the whole locale in its own
- * chunk, so a page under `/en` downloads these strings and not the others.
+ * Importing them from one place lets the bundler put them in their own chunk,
+ * so a page under `/en` downloads these strings and not the other locale's.
+ * docs.json and dashboard.json are left out: only the sections that show them
+ * load them (see src/routes.ts).
  */
-export default { ...common, ...docs, ...dashboard, ...landing, ...seo }
+export default { ...common, ...landing, ...seo }
